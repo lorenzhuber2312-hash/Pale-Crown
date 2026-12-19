@@ -1,6 +1,6 @@
 // Content checker. Pure: takes a Content object and reports errors (must fix) and warnings (should look at).
 import type { Condition, Content, Effect, GameEvent, Option, Outcome } from '../engine/types.ts';
-import { DEFENSE_KINDS, RARITIES, SLOTS, STAT_KEYS, STRAND_DIFFICULTIES, TIMES, WEATHERS } from '../engine/types.ts';
+import { DEFENSE_KINDS, RARITIES, SLOTS, STAT_KEYS, STRAND_DIFFICULTIES, TIMES, WAVES, WEATHERS } from '../engine/types.ts';
 
 export interface Finding {
   level: 'error' | 'warning';
@@ -9,6 +9,10 @@ export interface Finding {
   message: string;
 }
 
+export const REQUIRED_SONGS = ['travel', 'town', 'battle', 'boss', 'death'];
+const NOTE_TOKEN = /^([A-G]#?[0-8]|\.|-)$/;
+const NOISE_TOKEN = /^[ksh.-]$/;
+export const songTokens = (notes: string) => notes.split(/\s+/).filter((t) => t && t !== '|');
 const EVENT_KEYS = ['id', 'kind', 'title', 'image', 'when', 'weight', 'once', 'cooldown', 'text', 'options', 'story', 'stage', 'strand', 'step', 'file'];
 const OPTION_KEYS = ['text', 'when', 'requires', 'cost', 'check', 'result', 'success', 'failure'];
 const OUTCOME_KEYS = ['text', 'effects', 'next'];
@@ -359,6 +363,23 @@ export function validateContent(c: Content): Finding[] {
 
   for (const h of Object.values(c.heroes)) {
     if (h.gender !== 'm' && h.gender !== 'f') err('heroes.yaml', `Held ${h.id}`, 'gender muss m oder f sein');
+  }
+
+  // ---------- music ----------
+  for (const id of REQUIRED_SONGS) if (!c.music[id]) err('music.yaml', `Musik ${id}`, 'fehlt (wird vom Spiel benutzt)');
+  for (const song of Object.values(c.music)) {
+    const w = `Musik ${song.id}`;
+    if (!(song.tempo >= 40 && song.tempo <= 240)) err('music.yaml', w, 'tempo muss zwischen 40 und 240 liegen');
+    if (!Array.isArray(song.channels) || !song.channels.length) {
+      err('music.yaml', w, 'keine channels');
+      continue;
+    }
+    song.channels.forEach((ch, i) => {
+      if (!(WAVES as readonly string[]).includes(ch.wave)) err('music.yaml', w, `Kanal ${i + 1}: wave "${ch.wave}" unbekannt (${WAVES.join(', ')})`);
+      const bad = songTokens(ch.notes ?? '').filter((t) => !(ch.wave === 'noise' ? NOISE_TOKEN : NOTE_TOKEN).test(t));
+      if (bad.length) err('music.yaml', w, `Kanal ${i + 1}: unbekannte Schritte ${[...new Set(bad)].slice(0, 5).join(' ')}`);
+      if (!songTokens(ch.notes ?? '').length) err('music.yaml', w, `Kanal ${i + 1}: keine Noten`);
+    });
   }
 
   // ---------- supply: enough side events per region ----------

@@ -22,8 +22,8 @@ pale-crown/
     audio/                   synth (pulse/triangle/noise), sfx, music sequencer
     platform/                storage (web/Capacitor), file export/import, haptics
   data/                      authored content (see below)
-  assets/sprites/            generated PNG + Aseprite JSON (editable)
-  assets/palette/            palette .gpl / .hex
+  assets/sprites/            generated PNG + Aseprite JSON from LPC parts (tools/sprites.yaml)
+  assets/palette/            palette .gpl / .hex (UI, scenes, VFX)
   tools/                     build-data, validate, simulate, gen-sprites, screenshots
   tests/                     vitest
   android/                   Capacitor project (stage 7)

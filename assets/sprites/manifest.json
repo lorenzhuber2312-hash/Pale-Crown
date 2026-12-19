@@ -1,0 +1,1894 @@
+{
+ "version": 2,
+ "skinTones": {
+  "pale": "light",
+  "fair": "amber",
+  "tan": "olive",
+  "brown": "bronze",
+  "dark": "brown"
+ },
+ "hairColors": {
+  "straw": "blonde",
+  "black": "black",
+  "white": "white",
+  "red": "red",
+  "brown": "chestnut",
+  "copper": "ginger",
+  "ash": "ash"
+ },
+ "palettes": {
+  "body": {
+   "light": [
+    "#271920",
+    "#271920",
+    "#99423c",
+    "#cc8665",
+    "#E4A47C",
+    "#F9D5BA",
+    "#FAECE7",
+    "#f8f3eb"
+   ],
+   "amber": [
+    "#281716",
+    "#281716",
+    "#9E3E37",
+    "#D28144",
+    "#EA9F54",
+    "#FDD082",
+    "#FBE7A4",
+    "#FBE7A4"
+   ],
+   "olive": [
+    "#271920",
+    "#271920",
+    "#442725",
+    "#7F4C31",
+    "#AE6B3F",
+    "#D38B59",
+    "#E4A47C",
+    "#E4A47C"
+   ],
+   "taupe": [
+    "#271920",
+    "#271920",
+    "#503734",
+    "#785946",
+    "#936849",
+    "#BA8454",
+    "#C7935F",
+    "#C7935F"
+   ],
+   "bronze": [
+    "#1A1213",
+    "#1A1213",
+    "#442725",
+    "#644133",
+    "#7F4C31",
+    "#AE6B3F",
+    "#D38B59",
+    "#D38B59"
+   ],
+   "brown": [
+    "#120E10",
+    "#120E10",
+    "#412B29",
+    "#5F4539",
+    "#76513A",
+    "#9C663E",
+    "#B8773F",
+    "#b8773f"
+   ],
+   "black": [
+    "#000000",
+    "#000000",
+    "#1A1213",
+    "#2E1F1C",
+    "#442725",
+    "#603429",
+    "#7F4C31",
+    "#7f4c31"
+   ],
+   "blue": [
+    "#16171B",
+    "#16171B",
+    "#46425D",
+    "#586B90",
+    "#748DA4",
+    "#A9C9CA",
+    "#C8E8E8",
+    "#f8f3eb"
+   ],
+   "bright_green": [
+    "#02280E",
+    "#02280E",
+    "#06410E",
+    "#255E1D",
+    "#5B8F11",
+    "#75AE23",
+    "#99D248",
+    "#d4d887"
+   ],
+   "dark_green": [
+    "#011708",
+    "#011708",
+    "#02280E",
+    "#06410E",
+    "#255E1D",
+    "#508A48",
+    "#509E59",
+    "#509E59"
+   ],
+   "fur_black": [
+    "#040510",
+    "#040510",
+    "#0A0E1B",
+    "#0D1621",
+    "#14212C",
+    "#1B2C36",
+    "#154259",
+    "#265c78"
+   ],
+   "fur_brown": [
+    "#000000",
+    "#000000",
+    "#1E120E",
+    "#251B19",
+    "#473730",
+    "#624135",
+    "#975B5A",
+    "#d79993"
+   ],
+   "fur_copper": [
+    "#0F0506",
+    "#0F0506",
+    "#300500",
+    "#6A1A00",
+    "#9C3B01",
+    "#CC6901",
+    "#FAA301",
+    "#ffe01e"
+   ],
+   "fur_gold": [
+    "#200808",
+    "#200808",
+    "#552B15",
+    "#AC5D1F",
+    "#E09E2B",
+    "#FCCF56",
+    "#FFE67D",
+    "#f6f6c2"
+   ],
+   "fur_grey": [
+    "#0F0F11",
+    "#0F0F11",
+    "#36363F",
+    "#55585F",
+    "#6A6E74",
+    "#909699",
+    "#B8BBBC",
+    "#d3d9da"
+   ],
+   "fur_tan": [
+    "#222121",
+    "#222121",
+    "#3A200E",
+    "#663A1A",
+    "#975F43",
+    "#B88751",
+    "#DB8E60",
+    "#e9bba0"
+   ],
+   "fur_white": [
+    "#17171A",
+    "#222121",
+    "#36363F",
+    "#484E57",
+    "#8B9498",
+    "#B8BBBC",
+    "#D8DCDC",
+    "#fafafa"
+   ],
+   "green": [
+    "#140C09",
+    "#140C09",
+    "#09320B",
+    "#19541D",
+    "#228236",
+    "#39AA4E",
+    "#53BF71",
+    "#adcca6"
+   ],
+   "lavender": [
+    "#16171B",
+    "#16171B",
+    "#393B44",
+    "#787C8F",
+    "#A0A5BC",
+    "#C9D0EE",
+    "#FBECE6",
+    "#f8f3eb"
+   ],
+   "pale_green": [
+    "#271920",
+    "#271920",
+    "#314829",
+    "#456238",
+    "#5F874D",
+    "#86B278",
+    "#ADCCA6",
+    "#f8f3eb"
+   ],
+   "zombie": [
+    "#281820",
+    "#281820",
+    "#6B5C40",
+    "#928364",
+    "#A79778",
+    "#C5B38F",
+    "#DBCBAB",
+    "#ead7ca"
+   ],
+   "zombie_green": [
+    "#101925",
+    "#101925",
+    "#074337",
+    "#4A7A69",
+    "#839F6E",
+    "#D4D887",
+    "#F2F0C4",
+    "#f8f3eb"
+   ],
+   "source": [
+    "#271920",
+    "#271920",
+    "#99423c",
+    "#cc8665",
+    "#E4A47C",
+    "#F9D5BA",
+    "#FAECE7",
+    "#f8f3eb"
+   ]
+  },
+  "hair": {
+   "orange": [
+    "#260D14",
+    "#6A1108",
+    "#A42600D9",
+    "#A426009C",
+    "#A42600",
+    "#BF4000",
+    "#E55600",
+    "#FF8A00"
+   ],
+   "ash": [
+    "#2D061B",
+    "#642442",
+    "#935065D9",
+    "#9350659C",
+    "#935065",
+    "#C18F8A",
+    "#EDDF95",
+    "#FFF1C1"
+   ],
+   "platinum": [
+    "#1C0E06",
+    "#7D5D5D",
+    "#A87D52D9",
+    "#A87D529C",
+    "#A87D52",
+    "#C0AB81",
+    "#EDDF95",
+    "#F6F6F3"
+   ],
+   "white": [
+    "#1D1D21",
+    "#484E57",
+    "#8B9498D9",
+    "#8B94989C",
+    "#8B9498",
+    "#B8BBBC",
+    "#D8DCDC",
+    "#FFFFFF"
+   ],
+   "gray": [
+    "#0E0E0E",
+    "#292929",
+    "#4B4B4BD9",
+    "#4B4B4B9C",
+    "#4B4B4B",
+    "#777777",
+    "#AAAAAA",
+    "#D9D9D9"
+   ],
+   "blonde": [
+    "#331313",
+    "#552B15",
+    "#AC5D1FD9",
+    "#AC5D1F9C",
+    "#AC5D1F",
+    "#E09E2B",
+    "#FCCF56",
+    "#FFE67D"
+   ],
+   "sandy": [
+    "#1C0E06",
+    "#633E2C",
+    "#99622DD9",
+    "#99622D9C",
+    "#99622D",
+    "#BF9D5A",
+    "#EDDC7E",
+    "#F6F6C2"
+   ],
+   "strawberry": [
+    "#300700",
+    "#6A2800",
+    "#9C5900D9",
+    "#9C59009C",
+    "#9C5900",
+    "#CCA000",
+    "#FAF080",
+    "#F6F6C2"
+   ],
+   "gold": [
+    "#5C0D00",
+    "#902900",
+    "#E47100D9",
+    "#E471009C",
+    "#E47100",
+    "#FFA913",
+    "#FFE453",
+    "#EEFE7E"
+   ],
+   "ginger": [
+    "#300500",
+    "#6A1A00",
+    "#9C3B01D9",
+    "#9C3B019C",
+    "#9C3B01",
+    "#CC6901",
+    "#FAA301",
+    "#FFE01E"
+   ],
+   "carrot": [
+    "#5A1500",
+    "#8A2000",
+    "#AC2800D9",
+    "#AC28009C",
+    "#AC2800",
+    "#EC673E",
+    "#F68764",
+    "#FFB39C"
+   ],
+   "redhead": [
+    "#260D14",
+    "#3E111A",
+    "#73171ED9",
+    "#73171E9C",
+    "#73171E",
+    "#9E1F1F",
+    "#C7341B",
+    "#E74716"
+   ],
+   "red": [
+    "#300000",
+    "#870000",
+    "#A40712D9",
+    "#A407129C",
+    "#A40712",
+    "#CB0000",
+    "#E21414",
+    "#F1583A"
+   ],
+   "light_brown": [
+    "#1A0E04",
+    "#301B07",
+    "#60350FD9",
+    "#60350F9C",
+    "#60350F",
+    "#7D4513",
+    "#AE682A",
+    "#C88D58"
+   ],
+   "chestnut": [
+    "#200C0D",
+    "#3A130E",
+    "#63200BD9",
+    "#63200B9C",
+    "#63200B",
+    "#81310A",
+    "#B6550E",
+    "#D28102"
+   ],
+   "dark_brown": [
+    "#050100",
+    "#160701",
+    "#290E02D9",
+    "#290E029C",
+    "#290E02",
+    "#421603",
+    "#5F1F04",
+    "#792806"
+   ],
+   "dark_gray": [
+    "#000000",
+    "#0E0E0E",
+    "#1B1B1BD9",
+    "#1B1B1B9C",
+    "#1B1B1B",
+    "#3B3B3B",
+    "#7C7C7C",
+    "#C1C1C1"
+   ],
+   "black": [
+    "#000000",
+    "#080A0A",
+    "#101414D9",
+    "#1014149C",
+    "#101414",
+    "#1C2222",
+    "#31313E",
+    "#4A5057"
+   ],
+   "raven": [
+    "#010107",
+    "#040B18",
+    "#061421D9",
+    "#0614219C",
+    "#061421",
+    "#071F2A",
+    "#0D384D",
+    "#1A5369"
+   ],
+   "rose": [
+    "#30051F",
+    "#6A1E4B",
+    "#9C4373D9",
+    "#9C43739C",
+    "#9C4373",
+    "#CC789D",
+    "#FABBC6",
+    "#FAE1E5"
+   ],
+   "pink": [
+    "#330410",
+    "#71043A",
+    "#B60A68D9",
+    "#B60A689C",
+    "#B60A68",
+    "#E941AA",
+    "#E976C4",
+    "#EA95D5"
+   ],
+   "purple": [
+    "#13112D",
+    "#2B225A",
+    "#402E82D9",
+    "#402E829C",
+    "#402E82",
+    "#7141B2",
+    "#A966DD",
+    "#D085ED"
+   ],
+   "violet": [
+    "#1E032E",
+    "#30035C",
+    "#380392D9",
+    "#3803929C",
+    "#380392",
+    "#3C07D8",
+    "#5662F3",
+    "#5792F2"
+   ],
+   "navy": [
+    "#180716",
+    "#20102B",
+    "#281E41D9",
+    "#281E419C",
+    "#281E41",
+    "#322D6A",
+    "#3C49AD",
+    "#466AC9"
+   ],
+   "blue": [
+    "#000027",
+    "#00005E",
+    "#000091D9",
+    "#0000919C",
+    "#000091",
+    "#0041B4",
+    "#0074CB",
+    "#1E85EF"
+   ],
+   "green": [
+    "#000400",
+    "#001400",
+    "#002D00D9",
+    "#002D009C",
+    "#002D00",
+    "#005000",
+    "#007C00",
+    "#00A700"
+   ],
+   "source": [
+    "#260D14",
+    "#6A1108",
+    "#A02600D9",
+    "#A026009C",
+    "#A42600",
+    "#BF4000",
+    "#E55600",
+    "#FF8A00"
+   ]
+  }
+ },
+ "layouts": {
+  "hero": {
+   "tags": [
+    {
+     "name": "idle",
+     "from": 0,
+     "to": 0
+    },
+    {
+     "name": "walk",
+     "from": 1,
+     "to": 8
+    },
+    {
+     "name": "attack",
+     "from": 9,
+     "to": 14
+    },
+    {
+     "name": "thrust",
+     "from": 15,
+     "to": 22
+    },
+    {
+     "name": "shoot",
+     "from": 23,
+     "to": 35
+    },
+    {
+     "name": "cast",
+     "from": 36,
+     "to": 42
+    },
+    {
+     "name": "death",
+     "from": 43,
+     "to": 48
+    },
+    {
+     "name": "hit",
+     "from": 0,
+     "to": 0
+    },
+    {
+     "name": "block",
+     "from": 16,
+     "to": 16
+    },
+    {
+     "name": "dodge",
+     "from": 1,
+     "to": 8
+    }
+   ],
+   "durations": [
+    500,
+    80,
+    80,
+    80,
+    80,
+    80,
+    80,
+    80,
+    80,
+    75,
+    75,
+    75,
+    75,
+    75,
+    75,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    55,
+    55,
+    55,
+    55,
+    55,
+    55,
+    55,
+    55,
+    55,
+    55,
+    55,
+    55,
+    55,
+    90,
+    90,
+    90,
+    90,
+    90,
+    90,
+    90,
+    130,
+    130,
+    130,
+    130,
+    130,
+    130
+   ]
+  },
+  "beast": {
+   "tags": [
+    {
+     "name": "idle",
+     "from": 0,
+     "to": 1
+    },
+    {
+     "name": "attack",
+     "from": 2,
+     "to": 4
+    },
+    {
+     "name": "shoot",
+     "from": 5,
+     "to": 7
+    },
+    {
+     "name": "cast",
+     "from": 8,
+     "to": 10
+    },
+    {
+     "name": "hit",
+     "from": 11,
+     "to": 11
+    },
+    {
+     "name": "block",
+     "from": 12,
+     "to": 12
+    },
+    {
+     "name": "dodge",
+     "from": 13,
+     "to": 14
+    },
+    {
+     "name": "death",
+     "from": 15,
+     "to": 17
+    }
+   ],
+   "durations": [
+    420,
+    420,
+    90,
+    90,
+    180,
+    120,
+    220,
+    160,
+    120,
+    200,
+    160,
+    260,
+    260,
+    110,
+    130,
+    160,
+    260,
+    700
+   ]
+  }
+ },
+ "sheets": {
+  "base_body_m_0": {
+   "file": "hero/base_body_m_0.png",
+   "layout": "hero",
+   "frame": 128,
+   "anchor": [
+    64,
+    94
+   ],
+   "z": 10,
+   "recolor": {
+    "material": "body",
+    "from": "light"
+   }
+  },
+  "base_body_f_0": {
+   "file": "hero/base_body_f_0.png",
+   "layout": "hero",
+   "frame": 128,
+   "anchor": [
+    64,
+    94
+   ],
+   "z": 10,
+   "recolor": {
+    "material": "body",
+    "from": "light"
+   }
+  },
+  "base_head_m_0": {
+   "file": "hero/base_head_m_0.png",
+   "layout": "hero",
+   "frame": 128,
+   "anchor": [
+    64,
+    94
+   ],
+   "z": 100,
+   "recolor": {
+    "material": "body",
+    "from": "light"
+   }
+  },
+  "base_head_f_0": {
+   "file": "hero/base_head_f_0.png",
+   "layout": "hero",
+   "frame": 128,
+   "anchor": [
+    64,
+    94
+   ],
+   "z": 100,
+   "recolor": {
+    "material": "body",
+    "from": "light"
+   }
+  },
+  "base_clothes_m_0": {
+   "file": "hero/base_clothes_m_0.png",
+   "layout": "hero",
+   "frame": 128,
+   "anchor": [
+    64,
+    94
+   ],
+   "z": 20
+  },
+  "base_clothes_m_1": {
+   "file": "hero/base_clothes_m_1.png",
+   "layout": "hero",
+   "frame": 128,
+   "anchor": [
+    64,
+    94
+   ],
+   "z": 15
+  },
+  "base_clothes_m_2": {
+   "file": "hero/base_clothes_m_2.png",
+   "layout": "hero",
+   "frame": 128,
+   "anchor": [
+    64,
+    94
+   ],
+   "z": 35
+  },
+  "base_clothes_f_0": {
+   "file": "hero/base_clothes_f_0.png",
+   "layout": "hero",
+   "frame": 128,
+   "anchor": [
+    64,
+    94
+   ],
+   "z": 20
+  },
+  "base_clothes_f_1": {
+   "file": "hero/base_clothes_f_1.png",
+   "layout": "hero",
+   "frame": 128,
+   "anchor": [
+    64,
+    94
+   ],
+   "z": 15
+  },
+  "base_clothes_f_2": {
+   "file": "hero/base_clothes_f_2.png",
+   "layout": "hero",
+   "frame": 128,
+   "anchor": [
+    64,
+    94
+   ],
+   "z": 35
+  },
+  "hair_short_0": {
+   "file": "hero/hair_short_0.png",
+   "layout": "hero",
+   "frame": 128,
+   "anchor": [
+    64,
+    94
+   ],
+   "z": 120,
+   "recolor": {
+    "material": "hair",
+    "from": "orange"
+   }
+  },
+  "hair_long_0": {
+   "file": "hero/hair_long_0.png",
+   "layout": "hero",
+   "frame": 128,
+   "anchor": [
+    64,
+    94
+   ],
+   "z": 120,
+   "recolor": {
+    "material": "hair",
+    "from": "orange"
+   }
+  },
+  "hair_braid_0": {
+   "file": "hero/hair_braid_0.png",
+   "layout": "hero",
+   "frame": 128,
+   "anchor": [
+    64,
+    94
+   ],
+   "z": 120,
+   "recolor": {
+    "material": "hair",
+    "from": "orange"
+   }
+  },
+  "hair_braid_1": {
+   "file": "hero/hair_braid_1.png",
+   "layout": "hero",
+   "frame": 128,
+   "anchor": [
+    64,
+    94
+   ],
+   "z": 9,
+   "recolor": {
+    "material": "hair",
+    "from": "orange"
+   }
+  },
+  "hair_bun_0": {
+   "file": "hero/hair_bun_0.png",
+   "layout": "hero",
+   "frame": 128,
+   "anchor": [
+    64,
+    94
+   ],
+   "z": 120,
+   "recolor": {
+    "material": "hair",
+    "from": "orange"
+   }
+  },
+  "hair_ponytail_0": {
+   "file": "hero/hair_ponytail_0.png",
+   "layout": "hero",
+   "frame": 128,
+   "anchor": [
+    64,
+    94
+   ],
+   "z": 120,
+   "recolor": {
+    "material": "hair",
+    "from": "orange"
+   }
+  },
+  "hair_ponytail_1": {
+   "file": "hero/hair_ponytail_1.png",
+   "layout": "hero",
+   "frame": 128,
+   "anchor": [
+    64,
+    94
+   ],
+   "z": 9,
+   "recolor": {
+    "material": "hair",
+    "from": "orange"
+   }
+  },
+  "hair_curls_0": {
+   "file": "hero/hair_curls_0.png",
+   "layout": "hero",
+   "frame": 128,
+   "anchor": [
+    64,
+    94
+   ],
+   "z": 120,
+   "recolor": {
+    "material": "hair",
+    "from": "orange"
+   }
+  },
+  "hair_bob_0": {
+   "file": "hero/hair_bob_0.png",
+   "layout": "hero",
+   "frame": 128,
+   "anchor": [
+    64,
+    94
+   ],
+   "z": 120,
+   "recolor": {
+    "material": "hair",
+    "from": "orange"
+   }
+  },
+  "hair_messy_0": {
+   "file": "hero/hair_messy_0.png",
+   "layout": "hero",
+   "frame": 128,
+   "anchor": [
+    64,
+    94
+   ],
+   "z": 120,
+   "recolor": {
+    "material": "hair",
+    "from": "orange"
+   }
+  },
+  "hair_locks_0": {
+   "file": "hero/hair_locks_0.png",
+   "layout": "hero",
+   "frame": 128,
+   "anchor": [
+    64,
+    94
+   ],
+   "z": 120,
+   "recolor": {
+    "material": "hair",
+    "from": "orange"
+   }
+  },
+  "hair_shaved_0": {
+   "file": "hero/hair_shaved_0.png",
+   "layout": "hero",
+   "frame": 128,
+   "anchor": [
+    64,
+    94
+   ],
+   "z": 120,
+   "recolor": {
+    "material": "hair",
+    "from": "orange"
+   }
+  },
+  "hair_receding_0": {
+   "file": "hero/hair_receding_0.png",
+   "layout": "hero",
+   "frame": 128,
+   "anchor": [
+    64,
+    94
+   ],
+   "z": 120,
+   "recolor": {
+    "material": "hair",
+    "from": "orange"
+   }
+  },
+  "feature_beard_0": {
+   "file": "hero/feature_beard_0.png",
+   "layout": "hero",
+   "frame": 128,
+   "anchor": [
+    64,
+    94
+   ],
+   "z": 110,
+   "recolor": {
+    "material": "hair",
+    "from": "orange"
+   }
+  },
+  "feature_fullbeard_m_0": {
+   "file": "hero/feature_fullbeard_m_0.png",
+   "layout": "hero",
+   "frame": 128,
+   "anchor": [
+    64,
+    94
+   ],
+   "z": 110,
+   "recolor": {
+    "material": "hair",
+    "from": "orange"
+   }
+  },
+  "feature_fullbeard_f_0": {
+   "file": "hero/feature_fullbeard_f_0.png",
+   "layout": "hero",
+   "frame": 128,
+   "anchor": [
+    64,
+    94
+   ],
+   "z": 110,
+   "recolor": {
+    "material": "hair",
+    "from": "orange"
+   }
+  },
+  "feature_mustache_0": {
+   "file": "hero/feature_mustache_0.png",
+   "layout": "hero",
+   "frame": 128,
+   "anchor": [
+    64,
+    94
+   ],
+   "z": 111,
+   "recolor": {
+    "material": "hair",
+    "from": "orange"
+   }
+  },
+  "feature_stubble_0": {
+   "file": "hero/feature_stubble_0.png",
+   "layout": "hero",
+   "frame": 128,
+   "anchor": [
+    64,
+    94
+   ],
+   "z": 111,
+   "recolor": {
+    "material": "hair",
+    "from": "orange"
+   }
+  },
+  "armor_gambeson_m_0": {
+   "file": "hero/armor_gambeson_m_0.png",
+   "layout": "hero",
+   "frame": 128,
+   "anchor": [
+    64,
+    94
+   ],
+   "z": 20
+  },
+  "armor_gambeson_m_1": {
+   "file": "hero/armor_gambeson_m_1.png",
+   "layout": "hero",
+   "frame": 128,
+   "anchor": [
+    64,
+    94
+   ],
+   "z": 25
+  },
+  "armor_gambeson_m_2": {
+   "file": "hero/armor_gambeson_m_2.png",
+   "layout": "hero",
+   "frame": 128,
+   "anchor": [
+    64,
+    94
+   ],
+   "z": 35
+  },
+  "armor_gambeson_m_3": {
+   "file": "hero/armor_gambeson_m_3.png",
+   "layout": "hero",
+   "frame": 128,
+   "anchor": [
+    64,
+    94
+   ],
+   "z": 55
+  },
+  "armor_gambeson_f_0": {
+   "file": "hero/armor_gambeson_f_0.png",
+   "layout": "hero",
+   "frame": 128,
+   "anchor": [
+    64,
+    94
+   ],
+   "z": 20
+  },
+  "armor_gambeson_f_1": {
+   "file": "hero/armor_gambeson_f_1.png",
+   "layout": "hero",
+   "frame": 128,
+   "anchor": [
+    64,
+    94
+   ],
+   "z": 25
+  },
+  "armor_gambeson_f_2": {
+   "file": "hero/armor_gambeson_f_2.png",
+   "layout": "hero",
+   "frame": 128,
+   "anchor": [
+    64,
+    94
+   ],
+   "z": 35
+  },
+  "armor_gambeson_f_3": {
+   "file": "hero/armor_gambeson_f_3.png",
+   "layout": "hero",
+   "frame": 128,
+   "anchor": [
+    64,
+    94
+   ],
+   "z": 55
+  },
+  "armor_jerkin_m_0": {
+   "file": "hero/armor_jerkin_m_0.png",
+   "layout": "hero",
+   "frame": 128,
+   "anchor": [
+    64,
+    94
+   ],
+   "z": 20
+  },
+  "armor_jerkin_m_1": {
+   "file": "hero/armor_jerkin_m_1.png",
+   "layout": "hero",
+   "frame": 128,
+   "anchor": [
+    64,
+    94
+   ],
+   "z": 25
+  },
+  "armor_jerkin_m_2": {
+   "file": "hero/armor_jerkin_m_2.png",
+   "layout": "hero",
+   "frame": 128,
+   "anchor": [
+    64,
+    94
+   ],
+   "z": 35
+  },
+  "armor_jerkin_m_3": {
+   "file": "hero/armor_jerkin_m_3.png",
+   "layout": "hero",
+   "frame": 128,
+   "anchor": [
+    64,
+    94
+   ],
+   "z": 60
+  },
+  "armor_jerkin_f_0": {
+   "file": "hero/armor_jerkin_f_0.png",
+   "layout": "hero",
+   "frame": 128,
+   "anchor": [
+    64,
+    94
+   ],
+   "z": 20
+  },
+  "armor_jerkin_f_1": {
+   "file": "hero/armor_jerkin_f_1.png",
+   "layout": "hero",
+   "frame": 128,
+   "anchor": [
+    64,
+    94
+   ],
+   "z": 25
+  },
+  "armor_jerkin_f_2": {
+   "file": "hero/armor_jerkin_f_2.png",
+   "layout": "hero",
+   "frame": 128,
+   "anchor": [
+    64,
+    94
+   ],
+   "z": 35
+  },
+  "armor_jerkin_f_3": {
+   "file": "hero/armor_jerkin_f_3.png",
+   "layout": "hero",
+   "frame": 128,
+   "anchor": [
+    64,
+    94
+   ],
+   "z": 60
+  },
+  "armor_robe_m_0": {
+   "file": "hero/armor_robe_m_0.png",
+   "layout": "hero",
+   "frame": 128,
+   "anchor": [
+    64,
+    94
+   ],
+   "z": 15
+  },
+  "armor_robe_m_1": {
+   "file": "hero/armor_robe_m_1.png",
+   "layout": "hero",
+   "frame": 128,
+   "anchor": [
+    64,
+    94
+   ],
+   "z": 35
+  },
+  "armor_robe_f_0": {
+   "file": "hero/armor_robe_f_0.png",
+   "layout": "hero",
+   "frame": 128,
+   "anchor": [
+    64,
+    94
+   ],
+   "z": 15
+  },
+  "armor_robe_f_1": {
+   "file": "hero/armor_robe_f_1.png",
+   "layout": "hero",
+   "frame": 128,
+   "anchor": [
+    64,
+    94
+   ],
+   "z": 35
+  },
+  "armor_habit_m_0": {
+   "file": "hero/armor_habit_m_0.png",
+   "layout": "hero",
+   "frame": 128,
+   "anchor": [
+    64,
+    94
+   ],
+   "z": 15
+  },
+  "armor_habit_m_1": {
+   "file": "hero/armor_habit_m_1.png",
+   "layout": "hero",
+   "frame": 128,
+   "anchor": [
+    64,
+    94
+   ],
+   "z": 35
+  },
+  "armor_habit_m_2": {
+   "file": "hero/armor_habit_m_2.png",
+   "layout": "hero",
+   "frame": 128,
+   "anchor": [
+    64,
+    94
+   ],
+   "z": 130
+  },
+  "armor_habit_f_0": {
+   "file": "hero/armor_habit_f_0.png",
+   "layout": "hero",
+   "frame": 128,
+   "anchor": [
+    64,
+    94
+   ],
+   "z": 15
+  },
+  "armor_habit_f_1": {
+   "file": "hero/armor_habit_f_1.png",
+   "layout": "hero",
+   "frame": 128,
+   "anchor": [
+    64,
+    94
+   ],
+   "z": 35
+  },
+  "armor_habit_f_2": {
+   "file": "hero/armor_habit_f_2.png",
+   "layout": "hero",
+   "frame": 128,
+   "anchor": [
+    64,
+    94
+   ],
+   "z": 130
+  },
+  "armor_cloak_dark_m_0": {
+   "file": "hero/armor_cloak_dark_m_0.png",
+   "layout": "hero",
+   "frame": 128,
+   "anchor": [
+    64,
+    94
+   ],
+   "z": 20
+  },
+  "armor_cloak_dark_m_1": {
+   "file": "hero/armor_cloak_dark_m_1.png",
+   "layout": "hero",
+   "frame": 128,
+   "anchor": [
+    64,
+    94
+   ],
+   "z": 25
+  },
+  "armor_cloak_dark_m_2": {
+   "file": "hero/armor_cloak_dark_m_2.png",
+   "layout": "hero",
+   "frame": 128,
+   "anchor": [
+    64,
+    94
+   ],
+   "z": 35
+  },
+  "armor_cloak_dark_m_3": {
+   "file": "hero/armor_cloak_dark_m_3.png",
+   "layout": "hero",
+   "frame": 128,
+   "anchor": [
+    64,
+    94
+   ],
+   "z": 85
+  },
+  "armor_cloak_dark_m_4": {
+   "file": "hero/armor_cloak_dark_m_4.png",
+   "layout": "hero",
+   "frame": 128,
+   "anchor": [
+    64,
+    94
+   ],
+   "z": 5
+  },
+  "armor_cloak_dark_f_0": {
+   "file": "hero/armor_cloak_dark_f_0.png",
+   "layout": "hero",
+   "frame": 128,
+   "anchor": [
+    64,
+    94
+   ],
+   "z": 20
+  },
+  "armor_cloak_dark_f_1": {
+   "file": "hero/armor_cloak_dark_f_1.png",
+   "layout": "hero",
+   "frame": 128,
+   "anchor": [
+    64,
+    94
+   ],
+   "z": 25
+  },
+  "armor_cloak_dark_f_2": {
+   "file": "hero/armor_cloak_dark_f_2.png",
+   "layout": "hero",
+   "frame": 128,
+   "anchor": [
+    64,
+    94
+   ],
+   "z": 35
+  },
+  "armor_cloak_dark_f_3": {
+   "file": "hero/armor_cloak_dark_f_3.png",
+   "layout": "hero",
+   "frame": 128,
+   "anchor": [
+    64,
+    94
+   ],
+   "z": 85
+  },
+  "armor_cloak_dark_f_4": {
+   "file": "hero/armor_cloak_dark_f_4.png",
+   "layout": "hero",
+   "frame": 128,
+   "anchor": [
+    64,
+    94
+   ],
+   "z": 5
+  },
+  "weapon_sword_long_0": {
+   "file": "hero/weapon_sword_long_0.png",
+   "layout": "hero",
+   "frame": 128,
+   "anchor": [
+    64,
+    94
+   ],
+   "z": 140
+  },
+  "weapon_sword_long_1": {
+   "file": "hero/weapon_sword_long_1.png",
+   "layout": "hero",
+   "frame": 128,
+   "anchor": [
+    64,
+    94
+   ],
+   "z": 9
+  },
+  "weapon_sword_long_2": {
+   "file": "hero/weapon_sword_long_2.png",
+   "layout": "hero",
+   "frame": 128,
+   "anchor": [
+    64,
+    94
+   ],
+   "z": -1
+  },
+  "weapon_sword_long_3": {
+   "file": "hero/weapon_sword_long_3.png",
+   "layout": "hero",
+   "frame": 128,
+   "anchor": [
+    64,
+    94
+   ],
+   "z": 150
+  },
+  "weapon_sword_long_4": {
+   "file": "hero/weapon_sword_long_4.png",
+   "layout": "hero",
+   "frame": 128,
+   "anchor": [
+    64,
+    94
+   ],
+   "z": 150
+  },
+  "weapon_sword_long_5": {
+   "file": "hero/weapon_sword_long_5.png",
+   "layout": "hero",
+   "frame": 128,
+   "anchor": [
+    64,
+    94
+   ],
+   "z": -1
+  },
+  "weapon_sword_long_6": {
+   "file": "hero/weapon_sword_long_6.png",
+   "layout": "hero",
+   "frame": 128,
+   "anchor": [
+    64,
+    94
+   ],
+   "z": 150
+  },
+  "weapon_dagger_0": {
+   "file": "hero/weapon_dagger_0.png",
+   "layout": "hero",
+   "frame": 128,
+   "anchor": [
+    64,
+    94
+   ],
+   "z": 140
+  },
+  "weapon_dagger_1": {
+   "file": "hero/weapon_dagger_1.png",
+   "layout": "hero",
+   "frame": 128,
+   "anchor": [
+    64,
+    94
+   ],
+   "z": 9
+  },
+  "weapon_mace_0": {
+   "file": "hero/weapon_mace_0.png",
+   "layout": "hero",
+   "frame": 128,
+   "anchor": [
+    64,
+    94
+   ],
+   "z": 140
+  },
+  "weapon_mace_1": {
+   "file": "hero/weapon_mace_1.png",
+   "layout": "hero",
+   "frame": 128,
+   "anchor": [
+    64,
+    94
+   ],
+   "z": 9
+  },
+  "weapon_mace_2": {
+   "file": "hero/weapon_mace_2.png",
+   "layout": "hero",
+   "frame": 128,
+   "anchor": [
+    64,
+    94
+   ],
+   "z": 9
+  },
+  "weapon_mace_3": {
+   "file": "hero/weapon_mace_3.png",
+   "layout": "hero",
+   "frame": 128,
+   "anchor": [
+    64,
+    94
+   ],
+   "z": 150
+  },
+  "weapon_bow_short_0": {
+   "file": "hero/weapon_bow_short_0.png",
+   "layout": "hero",
+   "frame": 128,
+   "anchor": [
+    64,
+    94
+   ],
+   "z": -1
+  },
+  "weapon_bow_short_1": {
+   "file": "hero/weapon_bow_short_1.png",
+   "layout": "hero",
+   "frame": 128,
+   "anchor": [
+    64,
+    94
+   ],
+   "z": 140
+  },
+  "weapon_bow_short_2": {
+   "file": "hero/weapon_bow_short_2.png",
+   "layout": "hero",
+   "frame": 128,
+   "anchor": [
+    64,
+    94
+   ],
+   "z": 150
+  },
+  "weapon_wand_ash_0": {
+   "file": "hero/weapon_wand_ash_0.png",
+   "layout": "hero",
+   "frame": 128,
+   "anchor": [
+    64,
+    94
+   ],
+   "z": 140
+  },
+  "weapon_wand_ash_1": {
+   "file": "hero/weapon_wand_ash_1.png",
+   "layout": "hero",
+   "frame": 128,
+   "anchor": [
+    64,
+    94
+   ],
+   "z": 9
+  },
+  "offhand_shield_round_0": {
+   "file": "hero/offhand_shield_round_0.png",
+   "layout": "hero",
+   "frame": 128,
+   "anchor": [
+    64,
+    94
+   ],
+   "z": 110
+  },
+  "grey_one": {
+   "file": "enemy/grey_one.png",
+   "layout": "hero",
+   "frame": 128,
+   "anchor": [
+    64,
+    94
+   ]
+  },
+  "training_shade": {
+   "file": "enemy/training_shade.png",
+   "layout": "hero",
+   "frame": 128,
+   "anchor": [
+    64,
+    94
+   ]
+  },
+  "moor_rat": {
+   "file": "enemy/moor_rat.png",
+   "layout": "beast",
+   "frame": 64,
+   "anchor": [
+    32,
+    60
+   ]
+  },
+  "will_o_wisp": {
+   "file": "enemy/will_o_wisp.png",
+   "layout": "beast",
+   "frame": 64,
+   "anchor": [
+    32,
+    44
+   ]
+  }
+ },
+ "parts": {
+  "base:body:m": [
+   "base_body_m_0"
+  ],
+  "base:body:f": [
+   "base_body_f_0"
+  ],
+  "base:head:m": [
+   "base_head_m_0"
+  ],
+  "base:head:f": [
+   "base_head_f_0"
+  ],
+  "base:clothes:m": [
+   "base_clothes_m_0",
+   "base_clothes_m_1",
+   "base_clothes_m_2"
+  ],
+  "base:clothes:f": [
+   "base_clothes_f_0",
+   "base_clothes_f_1",
+   "base_clothes_f_2"
+  ],
+  "hair:short:m": [
+   "hair_short_0"
+  ],
+  "hair:short:f": [
+   "hair_short_0"
+  ],
+  "hair:long:m": [
+   "hair_long_0"
+  ],
+  "hair:long:f": [
+   "hair_long_0"
+  ],
+  "hair:braid:m": [
+   "hair_braid_0",
+   "hair_braid_1"
+  ],
+  "hair:braid:f": [
+   "hair_braid_0",
+   "hair_braid_1"
+  ],
+  "hair:bun:m": [
+   "hair_bun_0"
+  ],
+  "hair:bun:f": [
+   "hair_bun_0"
+  ],
+  "hair:ponytail:m": [
+   "hair_ponytail_0",
+   "hair_ponytail_1"
+  ],
+  "hair:ponytail:f": [
+   "hair_ponytail_0",
+   "hair_ponytail_1"
+  ],
+  "hair:curls:m": [
+   "hair_curls_0"
+  ],
+  "hair:curls:f": [
+   "hair_curls_0"
+  ],
+  "hair:bob:m": [
+   "hair_bob_0"
+  ],
+  "hair:bob:f": [
+   "hair_bob_0"
+  ],
+  "hair:messy:m": [
+   "hair_messy_0"
+  ],
+  "hair:messy:f": [
+   "hair_messy_0"
+  ],
+  "hair:locks:m": [
+   "hair_locks_0"
+  ],
+  "hair:locks:f": [
+   "hair_locks_0"
+  ],
+  "hair:shaved:m": [
+   "hair_shaved_0"
+  ],
+  "hair:shaved:f": [
+   "hair_shaved_0"
+  ],
+  "hair:receding:m": [
+   "hair_receding_0"
+  ],
+  "hair:receding:f": [
+   "hair_receding_0"
+  ],
+  "feature:beard:m": [
+   "feature_beard_0"
+  ],
+  "feature:beard:f": [
+   "feature_beard_0"
+  ],
+  "feature:fullbeard:m": [
+   "feature_fullbeard_m_0"
+  ],
+  "feature:fullbeard:f": [
+   "feature_fullbeard_f_0"
+  ],
+  "feature:mustache:m": [
+   "feature_mustache_0"
+  ],
+  "feature:mustache:f": [
+   "feature_mustache_0"
+  ],
+  "feature:stubble:m": [
+   "feature_stubble_0"
+  ],
+  "feature:stubble:f": [
+   "feature_stubble_0"
+  ],
+  "armor:gambeson:m": [
+   "armor_gambeson_m_0",
+   "armor_gambeson_m_1",
+   "armor_gambeson_m_2",
+   "armor_gambeson_m_3"
+  ],
+  "armor:gambeson:f": [
+   "armor_gambeson_f_0",
+   "armor_gambeson_f_1",
+   "armor_gambeson_f_2",
+   "armor_gambeson_f_3"
+  ],
+  "armor:jerkin:m": [
+   "armor_jerkin_m_0",
+   "armor_jerkin_m_1",
+   "armor_jerkin_m_2",
+   "armor_jerkin_m_3"
+  ],
+  "armor:jerkin:f": [
+   "armor_jerkin_f_0",
+   "armor_jerkin_f_1",
+   "armor_jerkin_f_2",
+   "armor_jerkin_f_3"
+  ],
+  "armor:robe:m": [
+   "armor_robe_m_0",
+   "armor_robe_m_1"
+  ],
+  "armor:robe:f": [
+   "armor_robe_f_0",
+   "armor_robe_f_1"
+  ],
+  "armor:habit:m": [
+   "armor_habit_m_0",
+   "armor_habit_m_1",
+   "armor_habit_m_2"
+  ],
+  "armor:habit:f": [
+   "armor_habit_f_0",
+   "armor_habit_f_1",
+   "armor_habit_f_2"
+  ],
+  "armor:cloak_dark:m": [
+   "armor_cloak_dark_m_0",
+   "armor_cloak_dark_m_1",
+   "armor_cloak_dark_m_2",
+   "armor_cloak_dark_m_3",
+   "armor_cloak_dark_m_4"
+  ],
+  "armor:cloak_dark:f": [
+   "armor_cloak_dark_f_0",
+   "armor_cloak_dark_f_1",
+   "armor_cloak_dark_f_2",
+   "armor_cloak_dark_f_3",
+   "armor_cloak_dark_f_4"
+  ],
+  "weapon:sword_long:m": [
+   "weapon_sword_long_0",
+   "weapon_sword_long_1",
+   "weapon_sword_long_2",
+   "weapon_sword_long_3",
+   "weapon_sword_long_4",
+   "weapon_sword_long_5",
+   "weapon_sword_long_6"
+  ],
+  "weapon:sword_long:f": [
+   "weapon_sword_long_0",
+   "weapon_sword_long_1",
+   "weapon_sword_long_2",
+   "weapon_sword_long_3",
+   "weapon_sword_long_4",
+   "weapon_sword_long_5",
+   "weapon_sword_long_6"
+  ],
+  "weapon:dagger:m": [
+   "weapon_dagger_0",
+   "weapon_dagger_1"
+  ],
+  "weapon:dagger:f": [
+   "weapon_dagger_0",
+   "weapon_dagger_1"
+  ],
+  "weapon:mace:m": [
+   "weapon_mace_0",
+   "weapon_mace_1",
+   "weapon_mace_2",
+   "weapon_mace_3"
+  ],
+  "weapon:mace:f": [
+   "weapon_mace_0",
+   "weapon_mace_1",
+   "weapon_mace_2",
+   "weapon_mace_3"
+  ],
+  "weapon:bow_short:m": [
+   "weapon_bow_short_0",
+   "weapon_bow_short_1",
+   "weapon_bow_short_2"
+  ],
+  "weapon:bow_short:f": [
+   "weapon_bow_short_0",
+   "weapon_bow_short_1",
+   "weapon_bow_short_2"
+  ],
+  "weapon:wand_ash:m": [
+   "weapon_wand_ash_0",
+   "weapon_wand_ash_1"
+  ],
+  "weapon:wand_ash:f": [
+   "weapon_wand_ash_0",
+   "weapon_wand_ash_1"
+  ],
+  "offhand:shield_round:m": [
+   "offhand_shield_round_0"
+  ],
+  "offhand:shield_round:f": [
+   "offhand_shield_round_0"
+  ]
+ },
+ "enemies": {
+  "grey_one": "grey_one",
+  "training_shade": "training_shade",
+  "moor_rat": "moor_rat",
+  "will_o_wisp": "will_o_wisp"
+ }
+}

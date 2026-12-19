@@ -1,0 +1,87 @@
+# Battle sprite sources for tools/gen-sprites.ts.
+# Parts come from the Universal LPC Spritesheet Character Generator (pinned commit below), see CREDITS.md.
+# A part: { def: <sheet_definitions path without .json>, variant?: <file variant>, color?: <palette variant>, material?: cloth|metal|hair|body }
+# `color` recolours the part at build time from its detected source colours to the named palette variant.
+lpc:
+  repo: https://github.com/LiberatedPixelCup/Universal-LPC-Spritesheet-Character-Generator.git
+  commit: 5062450da9533a28e24c80fb5da959af3c225b82
+
+# Recoloured at runtime from the hero's look (skin -> body palette, hairColor -> hair palette).
+skinTones: { pale: light, fair: amber, tan: olive, brown: bronze, dark: brown }
+hairColors: { straw: blonde, black: black, white: white, red: red, brown: chestnut, copper: ginger, ash: ash }
+
+base:
+  body: [{ def: body/body }]
+  head_m: [{ def: head/heads/human/heads_human_male }]
+  head_f: [{ def: head/heads/human/heads_human_female }]
+  # worn when the armour slot is empty
+  clothes: [{ def: legs/pants/legs_pants, color: brown }, { def: feet/shoes/feet_shoes_basic, color: black }, { def: torso/shirts/longsleeve/torso_clothes_longsleeve, color: white }]
+
+hair:
+  short: [{ def: hair/short/hair_plain }]
+  long: [{ def: hair/long/hair_long }]
+  braid: [{ def: hair/braids/hair_braid }]
+  bun: [{ def: hair/braids/hair_bangs_bun }]
+  ponytail: [{ def: hair/braids/hair_ponytail }]
+  curls: [{ def: hair/curly/hair_curly_short }]
+  bob: [{ def: hair/bob/hair_bob }]
+  messy: [{ def: hair/short/hair_messy1 }]
+  locks: [{ def: hair/afro/hair_dreadlocks_long }]
+  shaved: [{ def: hair/bald/hair_buzzcut }]
+  receding: [{ def: hair/bald/hair_balding }]
+
+feature:
+  beard: [{ def: hair/beards/beards_beard }]
+  fullbeard: [{ def: hair/beards/beards_winter }]
+  mustache: [{ def: hair/mustaches/beards_mustache }]
+  stubble: [{ def: hair/beards/beards_5oclock_shadow }]
+
+# item `sprite` ids (data/items) -> parts
+armor:
+  gambeson:
+    - { def: legs/pants/legs_pants, color: walnut }
+    - { def: feet/boots/feet_boots_basic, color: brown }
+    - { def: torso/shirts/longsleeve/torso_clothes_longsleeve, color: tan }
+    - { def: torso/jacket/torso_jacket_tabard, variant: maroon }
+  jerkin:
+    - { def: legs/pants/legs_pants, color: forest }
+    - { def: feet/boots/feet_boots_basic, color: brown }
+    - { def: torso/shirts/longsleeve/torso_clothes_longsleeve, color: green }
+    - { def: torso/armour/torso_armour_leather }
+  robe:
+    - { def: feet/shoes/feet_shoes_basic, color: black }
+    - { def: torso/shirts/torso_clothes_robe, variant: blue }
+  habit:
+    - { def: feet/shoes/feet_shoes_basic, color: brown }
+    - { def: torso/shirts/torso_clothes_robe, variant: brown }
+    - { def: headwear/coverings/hoods/hat_hood_cloth, color: brown, layer: head }
+  cloak_dark:
+    - { def: legs/pants/legs_pants, color: black }
+    - { def: feet/boots/feet_boots_basic, color: black }
+    - { def: torso/shirts/longsleeve/torso_clothes_longsleeve, color: charcoal }
+    - { def: torso/cape/cape_solid, color: black }
+
+weapon:
+  sword_long: [{ def: weapons/sword/weapon_sword_longsword, variant: longsword }]
+  dagger: [{ def: weapons/sword/weapon_sword_dagger, variant: dagger }]
+  mace: [{ def: weapons/blunt/weapon_blunt_mace, variant: mace }]
+  bow_short: [{ def: weapons/ranged/bow/weapon_ranged_bow_normal, variant: medium }, { def: weapons/ranged/bow/weapon_ranged_bow_arrow, variant: arrow }]
+  wand_ash: [{ def: weapons/magic/weapon_magic_simple, variant: simple }]
+
+offhand:
+  shield_round: [{ def: weapons/shields/shield_round, variant: brown }]
+
+# humanoid enemies built from the same parts (no runtime recolour)
+enemies:
+  grey_one:
+    skin: zombie
+    parts:
+      - { def: body/special/body_zombie, variant: zombie }
+      - { def: head/heads/undead/heads_zombie }
+      - { def: legs/pants/legs_pants, color: gray }
+      - { def: torso/shirts/longsleeve/torso_clothes_longsleeve, color: slate }
+  training_shade:
+    parts:
+      - { def: body/special/body_skeleton }
+      - { def: head/heads/undead/heads_skeleton }
+      - { def: weapons/sword/weapon_sword_longsword, variant: longsword }

@@ -1,0 +1,102 @@
+# Chiptune songs, played by src/audio/synth.ts.
+# Steps: note (C4, F#5, A#2), "." rest, "-" hold previous note; noise: k kick, s snare, h hat. "|" marks bars (ignored).
+# division = steps per beat (2 = eighths, 4 = sixteenths). Channels loop independently.
+
+- id: travel
+  tempo: 92
+  division: 2
+  channels:
+    - wave: pulse25
+      volume: 0.22
+      notes: >-
+        D5 - - E5 F5 - E5 D5 | E5 - - D5 C5 - - . | D5 - C5 A#4 A4 - G4 - | A4 - - - C5 - - . |
+        D5 - - F5 A5 - G5 F5 | E5 - F5 - C5 - - . | E5 - D5 C5 A#4 - C5 - | A4 - - - - - . .
+    - wave: triangle
+      volume: 0.4
+      notes: >-
+        D3 - - - A2 - - - | C3 - - - G2 - - - | A#2 - - - F2 - - - | C3 - - - G2 - C3 - |
+        D3 - - - A2 - - - | F2 - - - C3 - - - | C3 - - - G2 - - - | A2 - - - E2 - A2 -
+    - wave: pulse12
+      volume: 0.08
+      notes: >-
+        D4 F4 A4 F4 D4 F4 A4 F4 | C4 E4 G4 E4 C4 E4 G4 E4 | A#3 D4 F4 D4 A#3 D4 F4 D4 | C4 E4 G4 E4 C4 E4 G4 E4 |
+        D4 F4 A4 F4 D4 F4 A4 F4 | F3 A3 C4 A3 F3 A3 C4 A3 | C4 E4 G4 E4 C4 E4 G4 E4 | A3 C4 E4 C4 A3 C4 E4 C4
+
+- id: town
+  tempo: 108
+  division: 2
+  channels:
+    - wave: pulse25
+      volume: 0.2
+      notes: >-
+        B4 - D5 - G5 - F#5 E5 | D5 - - A4 F#4 - A4 - | B4 - E5 - G5 - E5 - | C5 - E5 - G5 - - . |
+        B4 - D5 G5 F#5 - E5 D5 | C5 - E5 - G5 - E5 C5 | D5 - A4 - F#5 - E5 D5 | G4 - - - - - . .
+    - wave: triangle
+      volume: 0.4
+      notes: >-
+        G2 - D3 - G2 - D3 - | D2 - A2 - D2 - A2 - | E2 - B2 - E2 - B2 - | C3 - G2 - C3 - G2 - |
+        G2 - D3 - G2 - D3 - | C3 - G2 - C3 - G2 - | D3 - A2 - D3 - A2 - | G2 - D3 - G2 - - -
+    - wave: noise
+      volume: 0.05
+      notes: ". . h . . . h ."
+
+- id: battle
+  tempo: 144
+  division: 4
+  channels:
+    - wave: pulse25
+      volume: 0.2
+      notes: >-
+        A4 - - - C5 - E5 - D5 - C5 - B4 - C5 - | A4 - - - - - F4 - A4 - C5 - F5 - E5 - |
+        D5 - - - B4 - G4 - D5 - - - G5 - F5 - | E5 - - - - - B4 - G#4 - - - B4 - D5 - |
+        A5 - - - G5 - E5 - C5 - - - E5 - A5 - | F5 - - - E5 - C5 - A4 - - - C5 - F5 - |
+        G5 - - - F5 - D5 - B4 - - - D5 - G5 - | G#5 - - - - - E5 - B4 - - - E5 - . .
+    - wave: triangle
+      volume: 0.45
+      notes: >-
+        A2 - A3 - A2 - A3 - A2 - A3 - A2 - A3 - | F2 - F3 - F2 - F3 - F2 - F3 - F2 - F3 - |
+        G2 - G3 - G2 - G3 - G2 - G3 - G2 - G3 - | E2 - E3 - E2 - E3 - E2 - E3 - G#2 - G#3 -
+    - wave: noise
+      volume: 0.12
+      notes: >-
+        k . h . s . h . k k h . s . h h | k . h . s . h . k k h . s . h h |
+        k . h . s . h . k k h . s . h h | k . h . s . h . k . s . s s s s
+
+- id: boss
+  tempo: 156
+  division: 4
+  channels:
+    - wave: pulse50
+      volume: 0.16
+      notes: >-
+        D5 - - - A4 - - - D#5 - - - D5 - C5 - | D5 - - - F5 - - - E5 - D5 - C5 - A#4 - |
+        G4 - - - D5 - - - G#4 - - - G4 - F4 - | A4 - - - C#5 - E5 - A5 - - - G5 - E5 -
+    - wave: triangle
+      volume: 0.5
+      notes: >-
+        D2 - D3 - D2 - D3 - D#2 - D#3 - D2 - D3 - | D2 - D3 - D2 - D3 - C2 - C3 - A#1 - A#2 - |
+        G1 - G2 - G1 - G2 - G#1 - G#2 - G1 - G2 - | A1 - A2 - A1 - A2 - A1 - A2 - C#2 - C#3 -
+    - wave: pulse12
+      volume: 0.06
+      notes: >-
+        D4 A4 D4 A4 D4 A4 D4 A4 D#4 A4 D#4 A4 D4 A4 D4 A4 | D4 A4 D4 A4 D4 A4 D4 A4 C4 G4 C4 G4 A#3 F4 A#3 F4 |
+        G3 D4 G3 D4 G3 D4 G3 D4 G#3 D4 G#3 D4 G3 D4 G3 D4 | A3 E4 A3 E4 A3 E4 A3 E4 C#4 E4 C#4 E4 C#4 G4 C#4 G4
+    - wave: noise
+      volume: 0.13
+      notes: >-
+        k . h k s . h . k . h k s . h s | k . h k s . h . k . h k s . s s
+
+- id: death
+  tempo: 66
+  division: 2
+  loop: false
+  channels:
+    - wave: pulse25
+      volume: 0.2
+      notes: A4 - - - G4 - - - | F4 - - - E4 - - - | D4 - - - F4 - E4 - | D4 - - - - - - - | . . . .
+    - wave: triangle
+      volume: 0.4
+      notes: D3 - - - - - - - | A#2 - - - - - - - | G2 - - - A2 - - - | D2 - - - - - - - | . . . .
+    - wave: pulse12
+      volume: 0.07
+      notes: F4 - - - - - - - | D4 - - - - - - - | A#3 - - - C#4 - - - | A3 - - - - - - - | . . . .

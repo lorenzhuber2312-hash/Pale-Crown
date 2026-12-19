@@ -341,6 +341,23 @@ export interface Content {
   companions: Record<string, CompanionDef>;
   heroes: Record<string, HeroDef>;
   events: Record<string, GameEvent>;
+  music: Record<string, SongDef>;
+}
+
+export const WAVES = ['pulse12', 'pulse25', 'pulse50', 'triangle', 'noise'] as const;
+export type Wave = (typeof WAVES)[number];
+
+/**
+ * A chiptune song. Each channel plays a string of space-separated steps: a note (C4, F#5), "." rest, "-" hold the
+ * previous note, or for noise: k (kick), s (snare), h (hat). "|" is ignored (bar marker). Channels loop independently.
+ */
+export interface SongDef {
+  id: string;
+  tempo: number;
+  /** steps per beat, default 4 (16th notes) */
+  division?: number;
+  loop?: boolean;
+  channels: { wave: Wave; volume?: number; notes: string }[];
 }
 
 // ---------- Run state ----------
@@ -418,6 +435,8 @@ export interface StrandProgress {
 export interface PendingCombat {
   spec: CombatSpec;
   sourceEvent: string;
+  /** battle in progress, saved at the start of each player turn */
+  battle?: import('./combat/battle.ts').BattleState;
 }
 
 export interface JournalEntry {

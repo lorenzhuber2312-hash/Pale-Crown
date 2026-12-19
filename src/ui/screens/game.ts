@@ -11,6 +11,8 @@ import { endScreen } from './end.ts';
 import { sheetScreen } from './sheet.ts';
 import { journalScreen } from './journal.ts';
 import { titleScreen } from './title.ts';
+import { battleScreen } from './battle.ts';
+import { playMusic } from '../../audio/audio.ts';
 
 export function gameScreen(app: App): HTMLElement {
   const s = app.session!;
@@ -66,17 +68,23 @@ export function gameScreen(app: App): HTMLElement {
   };
 
   if (run.combat) {
-    // Placeholder until the battle screen exists (stage 3).
-    const names = run.combat.spec.enemies.map((id) => c.enemies[id]?.name ?? id).join(', ');
-    drawFor(undefined, 'combat');
-    card.append(view.canvas, h('h1', { class: 'event-title' }, `Kampf: ${names}`),
-      h('div', { class: 'event-text' }, h('p', null, 'Der Kampfbildschirm entsteht in Etappe 3. Bis dahin entscheidest du das Ergebnis selbst.')));
-    actions.append(
-      button('Kampf gewinnen (Platzhalter)', () => { s.endCombat('win'); after(); }, 'btn option'),
-      ...(run.combat.spec.canFlee !== false ? [button('Fliehen', () => { s.endCombat('flee'); after(); }, 'btn option')] : []),
-      button('Im Kampf fallen (Test)', () => { s.endCombat('death', `Gefallen im Kampf gegen ${names}`); after(); }, 'btn option btn-danger'),
-    );
-  } else if (run.outcome) {
+    const pending = run.combat;
+    return battleScreen(app, run, {
+      enemies: pending.spec.enemies,
+      canFlee: pending.spec.canFlee,
+      state: pending.battle,
+      onTurn: (b) => {
+        pending.battle = b;
+        void app.saveRun();
+      },
+      onDone: (result, cause) => {
+        s.endCombat(result, cause);
+        after();
+      },
+    });
+  }
+  playMusic('travel');
+  if (run.outcome) {
     const o = run.outcome;
     const ev = c.events[run.current ?? ''] ?? c.events[run.currentRoot ?? ''];
     drawFor(ev?.image?.scene, ev?.id ?? 'outcome');

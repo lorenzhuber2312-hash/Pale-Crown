@@ -9,7 +9,7 @@ import { App } from './ui/app.ts';
 import { titleScreen } from './ui/screens/title.ts';
 import { isNativeApp, requestPersistence } from './platform/storage.ts';
 import { PALETTE } from './render/palette.ts';
-import { applyAudioSettings } from './audio/audio.ts';
+import { applyAudioSettings, installAudioUnlock, setSongs } from './audio/audio.ts';
 
 // palette as CSS variables: --c-ink, --c-gold, ...
 for (const [name, hex] of PALETTE) document.documentElement.style.setProperty(`--c-${name}`, hex);
@@ -19,6 +19,8 @@ async function boot() {
   const app = new App(content, root);
   await app.load();
   applyAudioSettings(app.meta.settings);
+  setSongs(content.music);
+  installAudioUnlock();
   void requestPersistence();
   app.show(titleScreen);
   (window as unknown as { app: App }).app = app; // for debugging and screenshot scripts

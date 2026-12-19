@@ -36,6 +36,61 @@ async function waitForServer() {
   throw new Error('preview server did not start');
 }
 
+
+/** Plays a battle to its end: attacks, and answers every defense cue perfectly (or deliberately misses one). */
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+async function fight(page: any, shot: (n: string) => Promise<void>, opts: { shotKinds?: Set<string>; missFirst?: boolean; maxRounds?: number } = {}) {
+  let missed = !opts.missFirst;
+  for (let round = 0; round < (opts.maxRounds ?? 20); round++) {
+    const result = page.locator('.battle-result');
+    if (await result.count()) return;
+    const attack = page.getByRole('button', { name: 'Angriff' });
+    await Promise.race([attack.waitFor({ timeout: 15000 }), result.waitFor({ timeout: 15000 })]);
+    if (await result.count()) return;
+    await attack.click();
+    // targets
+    if (await page.locator('.battle-sub-title').count()) await page.locator('.battle-actions .option').first().click();
+    // enemy phase: answer cues until the player can act again or the fight ends
+    for (let k = 0; k < 6; k++) {
+      const got = await page.waitForFunction(() => {
+        const d = (window as unknown as { battleDebug?: { cue(): unknown } }).battleDebug;
+        return d?.cue() ?? (document.querySelector('.battle-grid, .battle-result') ? 'none' : null);
+      }, null, { timeout: 20000 }).then((h: { jsonValue(): Promise<unknown> }) => h.jsonValue());
+      if (got === 'none') break;
+      const cue = got as { kind: string };
+      const miss = !missed;
+      missed = true;
+      await page.evaluate(({ miss }: { miss: boolean }) => {
+        const d = (window as unknown as { battleDebug: { cue(): { kind: string; impacts: number[]; dir?: string; start: number } | null } }).battleDebug;
+        const c = d.cue()!;
+        const el = document.querySelector('.battle-screen')!;
+        const at = (ms: number, fn: () => void) => setTimeout(fn, Math.max(0, c.start + ms - performance.now()));
+        const ev = (type: string, x: number, y: number) => el.dispatchEvent(new PointerEvent(type, { bubbles: true, clientX: x, clientY: y, pointerId: 1 }));
+        if (miss) return;
+        const T = c.impacts[0];
+        if (c.kind === 'tap') at(T, () => { ev('pointerdown', 200, 600); ev('pointerup', 200, 600); });
+        if (c.kind === 'swipe') {
+          const v = { left: [-80, 0], right: [80, 0], up: [0, -80], down: [0, 80] }[c.dir as 'left'] ?? [80, 0];
+          at(T - 30, () => ev('pointerdown', 200, 600));
+          at(T, () => { ev('pointermove', 200 + v[0], 600 + v[1]); ev('pointerup', 200 + v[0], 600 + v[1]); });
+        }
+        if (c.kind === 'hold') {
+          at(100, () => ev('pointerdown', 200, 600));
+          at(T, () => ev('pointerup', 200, 600));
+        }
+        if (c.kind === 'sequence') for (const imp of c.impacts) at(imp, () => { ev('pointerdown', 200, 600); ev('pointerup', 200, 600); });
+      }, { miss });
+      if (opts.shotKinds && !opts.shotKinds.has(cue.kind)) {
+        opts.shotKinds.add(cue.kind);
+        const c2 = cue as unknown as { impacts: number[] };
+        await page.waitForTimeout(Math.max(0, c2.impacts[0] * 0.6));
+        await shot(`20-defense-${cue.kind}`);
+      }
+      await page.waitForFunction(() => !(window as unknown as { battleDebug: { cue(): unknown } }).battleDebug.cue(), null, { timeout: 20000 });
+    }
+  }
+}
+
 const server = spawn(process.execPath, [join(ROOT, 'node_modules/vite/bin/vite.js'), 'preview', '--port', String(PORT), '--strictPort'], { cwd: ROOT, stdio: 'ignore' });
 const errors: string[] = [];
 let failed = false;
@@ -82,9 +137,12 @@ try {
     await tap('Weiter');
     // play a few events, take a screenshot of each new card type
     for (let i = 0; i < 12; i++) {
-      if (await page.getByRole('button', { name: /Kampf gewinnen/ }).count()) {
-        await shot(`09-combat-placeholder`);
-        await tap(/Kampf gewinnen/);
+      if (await page.locator('.battle-screen').count()) {
+        await page.getByRole('button', { name: 'Angriff' }).waitFor();
+        await shot('09-battle');
+        await fight(page, shot);
+        await shot('09-battle-result');
+        await tap('Weiter');
       } else if (await page.getByRole('button', { name: 'Weiter' }).count()) {
         await tap('Weiter');
       } else {
@@ -94,6 +152,25 @@ try {
       await page.waitForTimeout(50);
       if (i === 1) await shot('10-event-2');
     }
+    // a story battle against two enemies: resume after reload, then win with loot
+    await page.evaluate(() => {
+      const app = (window as unknown as { app: { session: { run: { combat?: unknown; outcome?: unknown } } } }).app;
+      app.session.run.outcome = undefined;
+      app.session.run.combat = { spec: { enemies: ['moor_rat', 'will_o_wisp'] }, sourceEvent: 'test' };
+    });
+    await page.getByRole('button', { name: 'Menü' }).click();
+    await tap(/Fortsetzen/);
+    await page.getByRole('button', { name: 'Angriff' }).waitFor();
+    await page.waitForTimeout(400);
+    await shot('17-battle-two');
+    await page.reload();
+    await tap(/Fortsetzen/);
+    await page.getByRole('button', { name: 'Angriff' }).waitFor();
+    await fight(page, shot, { maxRounds: 30 });
+    await page.locator('.battle-result').waitFor();
+    await shot('18-battle-won');
+    await tap('Weiter');
+    await page.locator('.hud').waitFor();
     await page.locator('.hud-portrait').click();
     await shot('11-sheet');
     await page.getByRole('button', { name: 'Zurück' }).click();
@@ -122,6 +199,25 @@ try {
     await page.getByRole('button', { name: 'Zurück' }).click();
     await tap('Einstellungen');
     await shot('16-settings');
+    // training fight: every defense kind once, one deliberate miss
+    await tap('Abwehr üben');
+    await page.getByRole('button', { name: 'Angriff' }).waitFor();
+    await page.waitForTimeout(300);
+    await shot('19-training');
+    await tap('Fähigkeit');
+    await shot('19-skills');
+    await tap('Zurück');
+    const kinds = new Set<string>();
+    await fight(page, shot, { shotKinds: kinds, missFirst: true, maxRounds: 10 });
+    if (await page.locator('.battle-result').count()) {
+      await shot('21-training-result');
+      await tap('Weiter');
+    } else {
+      await page.screenshot({ path: join(OUT, `${vp.name}-21-training-open.png`) });
+      await page.evaluate(() => (window as unknown as { app: { show(s: unknown): void } }).app);
+    }
+    console.log(`[${vp.name}] Abwehrarten gesehen: ${[...kinds].join(', ')}`);
+    if (!(await page.getByText('Einstellungen').count())) await page.goto(URL);
     // export, then import the same file
     const [download] = await Promise.all([page.waitForEvent('download'), tap('Spielstand exportieren')]);
     const savePath = join(OUT, `${vp.name}-export.json`);

@@ -14,3 +14,20 @@
     - { id: flail, name: Wildes Schlagen, power: 3, defense: { kind: sequence, beats: 3, timing: 380, perfect: counter }, anim: slash }
   loot:
     - { gold: [0, 6], chance: 50 }
+
+# Only for "Abwehr üben" in the settings: one attack of every defense kind, never met on the road (no regions).
+- id: training_shade
+  name: Schattenfechter
+  description: Eine Erinnerung an alte Lehrstunden. Er trifft nicht – er zeigt nur, wo es wehgetan hätte.
+  tier: 1
+  rarity: common
+  regions: []
+  hp: 60
+  armor: 0
+  xp: 0
+  attacks:
+    - { id: lunge, name: Ausfall, power: 4, defense: { kind: tap, timing: 900, perfect: counter }, anim: slash }
+    - { id: feint, name: Finte, power: 4, defense: { kind: swipe, directions: [left, right, up, down], timing: 800, perfect: counter }, anim: slash }
+    - { id: heavy, name: Wuchtschlag, power: 6, defense: { kind: hold, timing: 1400, perfect: mana }, anim: slash }
+    - { id: flurry, name: Hagel aus Hieben, power: 2, defense: { kind: sequence, beats: 4, timing: 380, perfect: counter }, anim: slash }
+  loot: []

@@ -6,6 +6,7 @@ import { downloadText, pickTextFile, saveFileName } from '../../platform/files.t
 import { confirmDialog, screenHeader, toast } from './common.ts';
 import { titleScreen } from './title.ts';
 import { applyAudioSettings } from '../../audio/audio.ts';
+import { trainingScreen } from './training.ts';
 
 const DIFFICULTIES: [DefenseDifficulty, string][] = [
   ['veryEasy', 'Sehr leicht'],
@@ -59,6 +60,7 @@ export function settingsScreen(app: App): HTMLElement {
           h('label', { class: 'setting' }, h('span', null, 'Eingabe-Versatz'), offset, offsetOut),
           h('p', { class: 'small' }, 'Wenn deine Abwehr regelmäßig zu spät gewertet wird, schiebe den Regler nach rechts.'),
           toggle('Vibration', 'vibration'),
+          button('Abwehr üben', () => app.show(trainingScreen(settingsScreen)), 'btn'),
         ),
         h('h2', null, 'Spielstand'),
         h('div', { class: 'panel stack' },

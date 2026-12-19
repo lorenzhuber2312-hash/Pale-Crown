@@ -12,8 +12,8 @@ export interface BuildIssue {
   message: string;
 }
 
-type Table = 'classes' | 'items' | 'skills' | 'enemies' | 'regions' | 'companions' | 'heroes';
-const TABLES: Table[] = ['classes', 'items', 'skills', 'enemies', 'regions', 'companions', 'heroes'];
+type Table = 'classes' | 'items' | 'skills' | 'enemies' | 'regions' | 'companions' | 'heroes' | 'music';
+const TABLES: Table[] = ['classes', 'items', 'skills', 'enemies', 'regions', 'companions', 'heroes', 'music'];
 
 export function emptyContent(): Content {
   return {
@@ -29,6 +29,7 @@ export function emptyContent(): Content {
     companions: {},
     heroes: {},
     events: {},
+    music: {},
   };
 }
 

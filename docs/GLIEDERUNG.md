@@ -268,4 +268,4 @@ Beispiel: Ein Skelettkrieger (Gefahr 3, ungewöhnlich) gibt beim ersten Sieg `5 
 
 ## 10. Helden
 
-20 Helden (10 weiblich, 10 männlich), jeder mit eigenem Namen (änderbar). Gebaut aus Ebenen: Hautton (5), Frisur (10), Haarfarbe (8), Augenfarbe, Gesichtsmerkmale (Bart, Narbe, Augenklappe, Sommersprossen, Ohrring, Tätowierung). Die 20 Kombinationen werden von Hand festgelegt, damit jeder klar anders aussieht. Porträt 32×32 (Brustbild, 3-fach skaliert), im Kampf Ganzkörper 32×32 mit der tatsächlichen Ausrüstung.
+20 Helden (10 weiblich, 10 männlich), jeder mit eigenem Namen (änderbar). Gebaut aus Ebenen: Hautton (5), Frisur (10), Haarfarbe (8), Augenfarbe, Gesichtsmerkmale (Bart, Narbe, Augenklappe, Sommersprossen, Ohrring, Tätowierung). Die 20 Kombinationen werden von Hand festgelegt, damit jeder klar anders aussieht. Porträt als Brustbild, im Kampf Ganzkörper im LPC-Stil (64-px-Figuren aus freien Ebenen, siehe CREDITS.md) mit der tatsächlichen Ausrüstung.
