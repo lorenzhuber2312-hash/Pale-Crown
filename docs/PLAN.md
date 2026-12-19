@@ -75,7 +75,7 @@ Effekte (Auswahl): `hp`, `mana`, `gold`, `xp`, `item`, `removeItem`, `flag`, `cl
 - Merker: jeder abgefragte Merker wird irgendwo gesetzt (sonst „unmögliche Bedingung“).
 - Ausgänge: jedes Ereignis hat mindestens eine Option ohne Sperre oder Probe (kein Festsitzen); jede Probe hat `success` und `failure`.
 - Ketten: Ziele existieren, keine Kreise ohne Ausgang.
-- Hauptstrang: alle 25 Etappen erreichbar (Simulation der Merker-Kette).
+- Hauptstorys: alle 7 Etappen jeder Story und jeder Nebenstrang sind erreichbar (Simulation der Merker-Kette).
 - Erreichbarkeit: Zahl passender Nebenereignisse je Region und Stufe ≥ Mindestwert (sonst Warnung).
 - Texte: keine leeren Texte, typografische Anführungszeichen, Längenwarnung.
 - Beutetabellen: Chancen 0–100 %, Items existieren.
@@ -83,7 +83,7 @@ Effekte (Auswahl): `hp`, `mana`, `gold`, `xp`, `item`, `removeItem`, `flag`, `cl
 ## Ereignis-Auswahl
 
 1. Hat eine Kette ein fälliges Folge-Ereignis → dieses.
-2. Sind seit der letzten Hauptstrang-Etappe ≥ Ziel (10–15, zufällig pro Abschnitt) Nebenereignisse vergangen und die nächste Etappe erfüllt ihre Bedingungen → Etappe.
+2. Sind seit der letzten Hauptstory-Etappe ≥ Ziel (6–10, zufällig pro Abschnitt, Wert in den Daten) Nebenereignisse vergangen und die nächste Etappe erfüllt ihre Bedingungen → Etappe.
 3. Sonst: alle Nebenereignisse filtern (Bedingungen, nicht in den letzten 20, Einmal-Ereignisse nicht erledigt, Abklingzeit) → gewichtete Ziehung. Gewicht sinkt mit jeder Wiederholung.
 4. Gibt es nichts → Rückfall-Ereignis der Region (Reise, Rast, Zufallskampf).
 
@@ -93,8 +93,8 @@ Effekte (Auswahl): `hp`, `mana`, `gold`, `xp`, `item`, `removeItem`, `flag`, `cl
 2. **Gerüst:** Vite/TS, Engine-Grundlagen, Datenformat + Prüfskript, Speichern + Export/Import, UI-Rahmen (Titel, Menü, Einstellungen), PWA/Offline, Screenshot-Skript.
 3. **Kampf-Prototyp:** ein Held, ein Gegner, alle 4 Abwehr-Minispiele, Animationen, Sound, Musik.
 4. **Inventar, Ausrüstung, Seltenheiten, Skills, Mana, Ebenen-Sprites.**
-5. **Ereignis-System, Strang V1 + Strang I, ca. 30 Nebenereignisse.**
-6. **Inhalte:** 20 Helden, 50 Gegner, 5 Bosse, Stränge II–V, Begleiter, Handel, Schmieden, Rast, Wetter, Geheimnisse, Bestiarium, Tagebuch, Erfolge, Ruhmeshalle.
+5. **Ereignis-System, Story-Wahl, eine komplette Hauptstory, Nebenstrang-Ziehung mit ersten Strängen, ca. 30 Nebenereignisse.**
+6. **Inhalte:** 20 Helden, 50 Gegner (inkl. Zwischenbosse), 5 Endbosse, restliche 4 Hauptstorys, 20 Nebenstränge, Begleiter, Handel, Schmieden, Rast, Wetter, Geheimnisse, Bestiarium, Tagebuch, Erfolge, Ruhmeshalle.
 7. **Balance-Simulation, Politur, APK (Capacitor + GitHub Actions), Installationsanleitung.**
 
 Nach jeder Etappe: lauffähig, Commit, Bericht, Auswahlfrage.

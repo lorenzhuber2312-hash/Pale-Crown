@@ -1,105 +1,154 @@
 # Die Bleiche Krone – Gliederung
 
-Arbeitstitel. Alles hier ist ein Vorschlag zur Freigabe. Zahlenwerte sind Startwerte; die Balance-Simulation (Etappe 7) passt sie an.
+Arbeitstitel. Freigegeben am 19.12.2026, danach umgebaut auf „eine Hauptstory pro Lauf + zufällige Nebenstränge“. Zahlenwerte sind Startwerte; die Balance-Simulation (Etappe 7) passt sie an.
 
 ---
 
 ## 1. Die Welt
 
-**Aldmark** war einst ein Königreich zwischen Moor, Grenzland, Gebirge und Vulkanzinnen. Vor fünfhundert Jahren hat König **Aldric der Erste** den *Hunger unter Aldenfall* gebunden – ein Wesen, das Träume frisst. Dazu schmiedete er die **Krone der Fünf** mit fünf Kronsteinen. Danach zerlegte er sie selbst und gab jeden Stein einem Hüter, damit niemand sie je wieder trägt.
+**Aldmark** war einst ein Königreich zwischen Moor, Grenzland, Gebirge und Vulkanzinnen. Vor fünfhundert Jahren hat König **Aldric der Erste** den *Hunger unter Aldenfall* gebunden – ein Wesen, das Träume frisst. Dazu schmiedete er die **Krone der Fünf** mit fünf Kronsteinen. Danach zerlegte er sie und gab jeden Stein einem Hüter, damit niemand sie je wieder trägt.
 
-Was die Chroniken verschweigen: Aldric hat den Hunger nicht besiegt. Er hat einen Handel geschlossen. Solange die Krone geteilt war, schlief der Hunger – und mit ihm Aldric, der unter seiner Hauptstadt nicht sterben konnte.
+Vor drei Jahren begann **das Ergrauen**. Menschen schlafen ein und wachen nicht mehr als sie selbst auf: Sie werden *Graue*, still, hungrig, mit Asche in den Augen. Die Hauptstadt Aldenfall ist leer. Die Hüter der Kronsteine sind verschwunden, verwandelt oder verrückt geworden.
 
-Vor drei Jahren begann **das Ergrauen**. Menschen schlafen ein und wachen nicht mehr als sie selbst auf: Sie werden *Graue*, still, hungrig, mit Asche in den Augen. Die Hauptstadt Aldenfall ist leer. Die Hüter der Kronsteine sind verschwunden, verwandelt oder verrückt geworden – denn die Steine rufen nach ihrem König.
+Das Ergrauen und die Kronsteine sind der **gemeinsame Hintergrund** aller Geschichten. Jede Hauptstory erzählt davon ein eigenes Stück; wer mehrere Läufe spielt, setzt nach und nach das Ganze zusammen. Nur die Hauptstory „Der Bleiche König“ führt ins Herz des Geheimnisses.
 
 **Ton:** klassische Fantasy (Dörfer, Händler, Ritter, Magier, Drachen) über einer dunklen Grundschicht (Seuche, Krieg, Verlust). Kein Klamauk. Humor nur, wo Figuren ihn selbst haben – trocken, menschlich.
 
-**Regionen** (je eine pro Hauptstrang, mit eigenen Gegnern, Händlern, Wetterlagen):
+**Regionen** (bestimmen Landschaft, Gegnerarten, Händler, Wetter – *nicht* die Schwierigkeit; die wächst mit dem Fortschritt der Hauptstory):
 
-| Region | Landschaft | Wetter | Stufen |
+| Region | Landschaft | Wetter | Stadt (Handel, Schmiede, Tempel) |
 |---|---|---|---|
-| Fennmoor | Pfahldörfer, Torf, Irrlichter, versunkene Kapellen | Nebel, Regen | 1–5 |
-| Grenzmark | verbrannte Felder, Burgen, Flüchtlingslager | Regen, Sturm | 5–9 |
-| Silberau & Nordhang | Akademiestadt, Gletscher, Eisseen | Schnee, klar | 9–13 |
-| Aschezinnen | Vulkane, Zwergenruinen, Knochenpässe | Ascheregen, Hitze | 13–17 |
-| Graue Ebene & Aldenfall | tote Hauptstadt, Graue in den Straßen | Nebel, Ascheregen | 17–20 |
-
-**Wichtige Orte (Städte mit Handel/Schmiede/Tempel):** Schilfgrund (Moor), Hagelstein (Grenzmark), Silberau (Akademie), Kragheim (Zwergenexil), Letzte Wacht (vor Aldenfall).
+| Fennmoor | Pfahldörfer, Torf, Irrlichter, versunkene Kapellen | Nebel, Regen | Schilfgrund |
+| Grenzmark | verbrannte Felder, Burgen, Flüchtlingslager | Regen, Sturm | Hagelstein |
+| Silberau & Nordhang | Akademiestadt, Gletscher, Eisseen | Schnee, klar | Silberau |
+| Aschezinnen | Vulkane, Zwergenruinen, Knochenpässe | Ascheregen, Hitze | Kragheim |
+| Graue Ebene & Aldenfall | tote Hauptstadt, Graue in den Straßen | Nebel, Ascheregen | Letzte Wacht |
 
 ---
 
-## 2. Die fünf Hauptstränge
+## 2. Aufbau eines Laufs
 
-Jeder Strang hat **5 Etappen**, die letzte ist der Bosskampf. Strang V ist der **Rahmen**: Seine Etappen kommen als Visionen und Wendepunkte zwischen den anderen Strängen. Reihenfolge der Hauptgeschichte (25 Etappen):
-
-`V1 → I1–I5 → V2 → II1–II5 → V3 → III1–III5 → IV1–IV5 → V4 → V5`
-
-Zwischen zwei Etappen liegen 10–15 Nebenereignisse (zufällig, sobald die Voraussetzungen wie Mindeststufe erfüllt sind). Ein kompletter Durchlauf hat damit ca. 250–350 Ereignisse plus Kämpfe.
-
-### Strang V (Rahmen) – „Der Bleiche König“
-Ton: unheimlich, schicksalhaft.
-1. **Der Bote mit dem grauen Brief** *(Spielbeginn)*: Ein sterbender königlicher Bote liegt am Wegrand. Er drückt dem Helden einen versiegelten Brief und einen bleichen Steinsplitter in die Hand. Der Brief nennt die fünf Hüter. Der Splitter ist kalt und flüstert nachts. *(Story-Item: Bleicher Splitter)*
-2. **Der erste Traum** *(nach Strang I)*: Im Schlaf steht der Held in einem Thronsaal voller Asche. Ein König ohne Gesicht dankt ihm für den ersten Stein.
-3. **Die Chronik der Hüter** *(nach Strang II)*: In einem verlassenen Kloster liegt die echte Chronik. Sie erzählt vom Handel Aldrics. Mit Pilgerlaterne oder hoher Weisheit liest man auch die durchgestrichenen Seiten.
-4. **Über die Graue Ebene** *(nach Strang IV)*: Der Weg nach Aldenfall. Dörfer voller Schlafender. Wer Begleiter hat, muss vielleicht einen zurücklassen.
-5. **Bosskampf: Der Bleiche König** – siehe Bosse.
-
-### Strang I – „Das Lied der Weidenmutter“ (Fennmoor, Stufe 1–5)
-Ton: traurig, still, unheimlich.
-1. **Die singenden Kinder von Schilfgrund**: Nachts verlassen Kinder singend ihre Hütten und gehen ins Moor. Die Eltern binden sie fest; es hilft nicht.
-2. **Das Torfgrab**: Ein Torfstecher findet eine dreihundert Jahre alte Leiche mit zugenähtem Mund. In ihren Händen eine geschnitzte Puppe mit dem Namen *Marwe*.
-3. **Die Irrlichtfähre**: Ein Fährmann bringt Reisende zur versunkenen Kapelle. Er nimmt kein Geld, sondern eine Erinnerung. (Mögliche Begleiterin: Ilka, die ihren Bruder sucht.)
-4. **Die ertrunkene Kapelle**: Hier lebte die Heilerin Marwe. Während einer Seuche hat sie den Moorstein in sich aufgenommen, um sterbende Kinder in einen Schlaf zu legen, aus dem sie nie erwachten. Wer die Namen der Kinder findet, kann sie später rufen.
-5. **Boss: Die Weidenmutter.**
-
-### Strang II – „Asche und Eisen“ (Grenzmark, Stufe 5–9)
-Ton: ernst, Krieg, schwere Entscheidungen.
-1. **Das Brandzeichen**: Ein Dorf ist niedergebrannt, an jeder Tür ein graues Kreuz. In einer Scheune liegen Schlafende, noch nicht ergraut.
-2. **Das Lager der Grauen Kompanie**: Die Söldner verbrennen jedes Dorf, in dem jemand ergraut. Man kann sich einschleichen, anheuern (Söldnervertrag) oder offen fragen.
-3. **Der Flüchtlingszug**: Der Held führt Flüchtlinge über den Rabenpass. Unter ihnen sind zwei Schlafende. Mitnehmen, zurücklassen oder der Kompanie übergeben?
-4. **Die Belagerung von Hagelstein**: Die Kompanie belagert die Stadt, deren Graf den Eisenstein versteckt. Tor öffnen, Stadt verteidigen oder verhandeln.
-5. **Boss: Hauptfrau Irmgard Stahl.**
-
-### Strang III – „Der Turm aus Frost“ (Silberau & Nordhang, Stufe 9–13)
-Ton: geheimnisvoll, kühl, Rätsel.
-1. **Der gefrorene Markt**: Ein ganzer Marktplatz steht im Eis, mitten in der Bewegung. Die Menschen darin atmen noch – sehr langsam.
-2. **Die Bibliothek der verbotenen Ränder**: Rätsel an den Regalen. Der Siegelring der Akademie öffnet die innere Halle.
-3. **Der Lehrling**: Corvins Lehrling Ennis flieht aus dem Turm und bittet um Hilfe. (Möglicher Begleiter, Eismagie.)
-4. **Die Spiegeltreppe**: Jede Stufe ist eine Prüfung für einen anderen Wert. Wer scheitert, sieht sich selbst ergrauen.
-5. **Boss: Erzmagier Corvin Halbmond.**
-
-### Strang IV – „Die Glutmutter“ (Aschezinnen, Stufe 13–17)
-Ton: episch, ehrfürchtig.
-1. **Die Pilger der Glut**: Ein Kult bringt der Drachin Opfergaben und will den Helden als nächste Gabe.
-2. **Kragheim, die leere Halle**: Die Zwerge im Exil. Der Hort, auf dem die Drachin liegt, war einst ihr Königsschatz.
-3. **Der Knochenpass**: Das Gerippe eines Drachen und daneben ein toter Held von früher, das Schwert noch in der Hand. *(Story-Item: Splitterklinge)*
-4. **Das Ei**: In einem Lavastollen liegt ein Drachenei. Beschützen, zerstören oder an die Zwerge verkaufen.
-5. **Boss: Vharzul, die Glutmutter.**
-
-### Kronsteine als Story-Items
-Jeder Boss hinterlässt einen Kronstein (Moorstein, Eisenstein, Froststein, Glutstein; der fünfte trägt der Bleiche König selbst). Kronsteine öffnen Optionen: Man kann einen Stein **weitergeben** (z. B. Irmgard den Moorstein überlassen, damit sie die Belagerung abbricht), dann fehlt er im Finale und verändert das Ende.
-
-### Enden (Strang V5)
-- **Die Krone zerbrechen** – der Hunger stirbt, der Held auch. Bittersüß.
-- **Die Krone tragen** – der Held wird der neue Bleiche König. Dunkles Ende.
-- **Die Krone weitergeben** – nur mit passendem Begleiter oder verschontem Boss (Irmgard, Ennis, das Drachenjunge).
-- **Mit fehlendem Stein** – die Krone ist unvollständig, der Hunger bleibt schwach, aber wach. Offenes Ende.
+1. **Held wählen** (Gesicht), **Klasse wählen**, **Hauptstory wählen** (5 Karten mit Titel, Anrisstext, Startregion – oder „Zufall“).
+2. Die Hauptstory beginnt mit der **Herkunft** des Helden. Der Einleitungstext hat für jede Klasse einen eigenen Absatz (5 Storys × 5 Klassen = 25 kurze Herkunftsvarianten).
+3. Zu Beginn zieht das Spiel **4–6 Nebenstränge** aus dem Pool (passend zur Route der Hauptstory, gemischt nach Schwierigkeit: meist 2 leichte, 2 mittlere, 1–2 schwere).
+4. Ablauf: Hauptstory-Etappe → **6–10 Ereignisse** (Nebenereignisse, Schritte der gezogenen Nebenstränge, Kämpfe, Händler, Rast) → nächste Etappe … → Endboss.
+5. Eine Hauptstory hat **7 Etappen**, die letzte ist der Endboss. Ein Lauf hat damit ca. 50–70 Ereignisse plus Kämpfe (geschätzt 1–1,5 Stunden). Die Zahl der Ereignisse zwischen den Etappen steht in den Daten und kann später erhöht werden.
+6. Die Gefahrstufe der Gegner steigt mit der Etappe (Etappe 1 → Gefahr 1–2, Etappe 6 → Gefahr 8–10). Kleine Chance (ca. 2 %), dass ein Ereignis früher einen deutlich stärkeren Gegner bringt – mit Warnung und Fluchtoption.
 
 ---
 
-## 3. Die fünf Bosse
+## 3. Die fünf Hauptstorys
 
-| Boss | Art | Sprite | Kampfidee | Abwehr-Schwerpunkt |
+Jede Hauptstory führt durch 2–3 Regionen, hat einen eigenen Endboss und 2–3 Enden. Die Start-Items der Klassen öffnen in jeder Story Optionen, in „ihrer“ Story aber die wichtigsten.
+
+### A – „Das Lied der Weidenmutter“
+**Herkunft:** Du bist in Schilfgrund im Fennmoor aufgewachsen. Seit drei Nächten singt dein jüngerer Bruder Jorin im Schlaf ein Lied, das niemand ihm beigebracht hat. In der vierten Nacht ist sein Bett leer.
+**Route:** Fennmoor → Grenzmark → Fennmoor. **Ton:** traurig, still, unheimlich. **Wichtig für:** Waldläufer (Jagdhorn der Moorjäger), Pilger (Laterne in der Kapelle).
+1. **Die singenden Kinder** – Jorin und vier andere Kinder sind fort. Spuren führen ins Moor. Aufbruch.
+2. **Das Torfgrab** – Eine dreihundert Jahre alte Leiche mit zugenähtem Mund, in den Händen eine Puppe mit dem Namen *Marwe*.
+3. **Die Abtei der Grauen Schwestern** (Grenzmark) – Die Heilerinnen bewahren Aufzeichnungen einer alten Seuche. Das Wiegenlied der Kinder ist ein Bindezauber.
+4. **Die Irrlichtfähre** – Der Fährmann nimmt kein Geld, sondern eine Erinnerung. (Mögliche Begleiterin: Ilka, die ihre Schwester sucht.)
+5. **Die ertrunkene Kapelle** – Marwe nahm einst den Moorstein in sich auf, um sterbende Kinder in einen Schlaf zu legen, aus dem sie nie erwachten. Hier stehen die Namen der Kinder.
+6. **Die Nacht der Kokons** – Jorin hängt in den Wurzeln. Ihn sofort herausschneiden (riskant) oder bis zum Morgen warten.
+7. **Endboss: Die Weidenmutter.**
+**Enden:** Kinder geweckt (mit Namen und Wiegenlied) · nur Jorin gerettet · das Moor behält alle.
+
+### B – „Asche und Eisen“
+**Herkunft:** Dein Dorf Kesselbach in der Grenzmark wurde von der Grauen Kompanie niedergebrannt, weil deine Mutter ergraut war. Du hast überlebt, weil du in jener Nacht nicht zu Hause warst.
+**Route:** Grenzmark → Fennmoor → Grenzmark. **Ton:** ernst, Krieg, schwere Entscheidungen. **Wichtig für:** Söldner (Söldnervertrag), Gauner (Adelsbrief).
+1. **Das Brandzeichen** – Die Asche von Kesselbach. An jeder Tür ein graues Kreuz. In einer Scheune liegen Schlafende, noch nicht ergraut.
+2. **Das Lager der Grauen Kompanie** – Einschleichen, anheuern oder offen fragen.
+3. **Der Flüchtlingszug** – Flüchtlinge über den Rabenpass führen. Unter ihnen sind zwei Schlafende: mitnehmen, zurücklassen oder ausliefern?
+4. **Die Moorleute** (Fennmoor) – Gerücht über ein Heilmittel; die Wahrheit ist kleiner und menschlicher.
+5. **Der Graf von Hagelstein** – Der Graf versteckt den Eisenstein. Er hat die Kompanie einst selbst angeheuert.
+6. **Die Belagerung** – Tor öffnen, Stadt verteidigen oder verhandeln.
+7. **Endboss: Hauptfrau Irmgard Stahl.**
+**Enden:** Irmgard getötet · Irmgard verschont und die Kompanie aufgelöst · Stadt gefallen.
+
+### C – „Der Turm aus Frost“
+**Herkunft:** Du warst in Silberau, als der Markt gefror. Der Mensch, der dir am meisten bedeutet – Lehrerin, Freund, Geschwister je nach Klasse –, steht seitdem mitten im Eis und atmet einmal pro Stunde.
+**Route:** Silberau & Nordhang → Aschezinnen → Silberau. **Ton:** geheimnisvoll, kühl, Rätsel. **Wichtig für:** Magier (Siegelring), Gauner (Dietriche).
+1. **Der gefrorene Markt** – Ein Marktplatz in der Bewegung erstarrt.
+2. **Die Bibliothek der verbotenen Ränder** – Rätsel an den Regalen; der Siegelring öffnet die innere Halle.
+3. **Der Lehrling** – Corvins Lehrling Ennis flieht aus dem Turm. (Möglicher Begleiter, Eismagie.)
+4. **Glut für das Eis** (Aschezinnen) – Nur Drachenglut schmilzt Corvins Eis. Die Zwerge von Kragheim handeln damit – zu einem Preis.
+5. **Der Gletscherweg** – Der Aufstieg zum Turm im Schneesturm.
+6. **Die Spiegeltreppe** – Jede Stufe prüft einen anderen Wert. Wer scheitert, sieht sich selbst ergrauen.
+7. **Endboss: Erzmagier Corvin Halbmond.**
+**Enden:** Eis geschmolzen, alle frei · nur der eigene Mensch gerettet · Corvins Eis bleibt, aber er ist tot.
+
+### D – „Die Glutmutter“
+**Herkunft:** Deine Familie steht seit drei Generationen in der Schuld der Zwerge von Kragheim. Ein Zwergenbote bringt den Schuldbrief: Der König im Exil fordert sie ein. Der Preis: den Hort zurückholen, auf dem eine Drachin schläft.
+**Route:** Grenzmark → Silberau & Nordhang → Aschezinnen. **Ton:** episch, ehrfürchtig. **Wichtig für:** Söldner, Waldläufer.
+1. **Der Schuldbrief** – Der Bote, das Siegel, die Wahl, die keine ist.
+2. **Die Pilger der Glut** – Ein Kult zieht zur Drachin und will den Helden als Opfergabe.
+3. **Das Grab des Drachentöters** (Nordhang) – Der letzte, der Vharzul herausforderte, liegt hier mit seinem Schwert. *(Story-Item: Splitterklinge)*
+4. **Kragheim, die leere Halle** – Die Zwerge im Exil und ihr König, der mehr verschweigt als erzählt.
+5. **Der Knochenpass** – Das Gerippe eines Drachen, größer als eine Kirche.
+6. **Das Ei** – Ein Drachenei im Lavastollen: beschützen, zerstören oder den Zwergen geben.
+7. **Endboss: Vharzul, die Glutmutter.**
+**Enden:** Hort zurückgewonnen · Vharzul verschont, Schuld anders beglichen · das Junge zieht mit dir.
+
+### E – „Der Bleiche König“
+**Herkunft:** Du warst auf der Königsstraße, als ein sterbender Bote dich anhielt. Er drückte dir einen versiegelten Brief und einen bleichen Steinsplitter in die Hand. Der Splitter ist kalt und flüstert nachts deinen Namen. *(Story-Item: Bleicher Splitter)*
+**Route:** Grenzmark → Fennmoor oder Silberau (zufällig) → Graue Ebene & Aldenfall. **Ton:** unheimlich, schicksalhaft. **Wichtig für:** Pilger (Laterne), Magier.
+1. **Der Bote mit dem grauen Brief** – Der Brief nennt fünf Hüter. Einer davon bist jetzt du.
+2. **Der erste Traum** – Ein Thronsaal voller Asche. Ein König ohne Gesicht dankt dir.
+3. **Die Chronik der Hüter** – In einem verlassenen Kloster: Aldric hat den Hunger nicht besiegt, sondern einen Handel geschlossen.
+4. **Der letzte Hüter** – Ein alter Einsiedler, der seinen Stein noch hat – und ihn nicht hergeben will.
+5. **Über die Graue Ebene** – Dörfer voller Schlafender. Wer Begleiter hat, muss vielleicht einen zurücklassen.
+6. **Die Tore von Aldenfall** – Die tote Hauptstadt. Die Graue Garde hält Wache.
+7. **Endboss: Der Bleiche König.**
+**Enden:** Die Krone zerbrechen (bittersüß) · die Krone tragen (dunkel) · die Krone weitergeben (nur mit passendem Begleiter).
+
+---
+
+## 4. Nebenstränge (Pool von 20, pro Lauf 4–6)
+
+Ein Nebenstrang ist eine Kette aus 3–5 Ereignissen, die zwischen den Hauptstory-Etappen eingestreut werden. Jeder hat Schwierigkeit, Regionen und ein Fenster (frühester/spätester Etappenbereich). Manche enden mit einem **Zwischenboss**. Gezogen werden nur Stränge, deren Regionen auf der Route der Hauptstory liegen.
+
+| # | Nebenstrang | Schwierigkeit | Regionen | Zwischenboss |
 |---|---|---|---|---|
-| **Die Weidenmutter** | Monster | 64×64 | Eine riesige Gestalt aus Weidenwurzeln, Schlamm und Schilf. In ihren Ästen hängen schlafende Kinder in Kokons. Sie singt. Wer das Wiegenlied aus der Kapelle kennt, kann die Kinder vor dem Kampf wecken: Sie wird schwächer, und die Kinder überleben. | Wischen (Wurzeln von links, rechts, unten), Halten (Gesang wird lauter) |
-| **Hauptfrau Irmgard Stahl** | Mensch | 48×48 | Trägt den Eisenstein in der Brust, ihre Haut wird zu Eisen. Sie glaubt, das Brennen rette das Reich. Zwei Leibwächter. Sie kann nach dem Kampf verschont werden (Charisma oder Weisheit) – dann taucht sie im Finale wieder auf. | Tipp-Folge (Schwertkombos), Tippen (Schildschlag) |
-| **Erzmagier Corvin Halbmond** | Magier | 48×48 | „Was nicht atmet, kann nicht ergrauen.“ Er will die ganze Welt einfrieren, um sie zu retten. Phase 2: Spiegelbilder – nur eines greift echt an. Der Siegelring des Magiers ermöglicht ein letztes Gespräch. | Halten (Eisstrahl), Tippen (Eisnadeln mit Finten) |
-| **Vharzul, die Glutmutter** | Drache | 96×64 | Uralt, liegt auf dem Zwergenhort, hat den Glutstein verschluckt. Die einzige Hüterin, die nicht verdorben ist – sie prüft, ob der Held würdig ist. Hat man das Ei beschützt, kämpft sie mit Respekt; hat man es zerstört, mit Raserei. | Alle vier; Feueratem als langes Halten, Schwanzfeger als Wischen |
-| **Der Bleiche König** | Untoter König / Wesen | 64×64 | Aldric, halb Mensch, halb Asche. Phase 2: Der Hunger zeigt sich hinter ihm. Er greift mit den Fähigkeiten der vier vorigen Bosse an – je nachdem, welche Kronsteine man besitzt. | Mischung aller vier, schnellere Rhythmen |
+| 1 | Der Wolf mit dem Halsband | leicht | überall | – (Wolf als Begleiter möglich) |
+| 2 | Die Witwe des Fährmanns | leicht | Fennmoor | – |
+| 3 | Die falsche Münze | leicht | Städte | – |
+| 4 | Der Lehrbub des Schmieds | leicht | Städte | – (bessere Schmiede) |
+| 5 | Die verirrte Pilgerin | leicht | überall | – (Begleiterin möglich) |
+| 6 | Der Brunnen, der antwortet | leicht | Grenzmark, Fennmoor | – (Geheimnis) |
+| 7 | Der Glockenturm von Ebersfurt | leicht | Grenzmark | – (Rätsel, Geheimnis) |
+| 8 | Die graue Hochzeit | mittel | Grenzmark, Silberau | – |
+| 9 | Der eingestürzte Stollen | mittel | Aschezinnen, Grenzmark | Der Stollenwurm |
+| 10 | Vogt Ruprechts Bande | mittel | Grenzmark, Fennmoor | Ruprecht, der Räubervogt |
+| 11 | Die Hexe von Rabenhain | mittel | Fennmoor, Grenzmark | Die Hexe (oder Verbündete) |
+| 12 | Das Kartenspiel des Fremden | mittel | Städte | – (Glücksspiel, verfluchtes Item) |
+| 13 | Der Zirkus der Stillen | mittel | überall | Der Zirkusdirektor |
+| 14 | Die vergessene Bibliothekarin | mittel | Silberau | – (Skill lernen) |
+| 15 | Der Werwolf von Ebersfurt | schwer | Grenzmark | Der Werwolf |
+| 16 | Die Gruft der Silberritter | schwer | Silberau, Graue Ebene | Der Silberritter |
+| 17 | Das Schiff im Eis | schwer | Nordhang | Der Kapitän unter dem Eis |
+| 18 | Die Schlangen unter Hagelstein | schwer | Grenzmark | Die Schlangenpriesterin |
+| 19 | Die Seelenhändlerin | schwer | überall | – (Pakt, verfluchte Items) |
+| 20 | Die Elster | schwer | überall | Die Elster, Kopfgeldjägerin |
+
+Zusätzlich gibt es **einzelne Nebenereignisse** (Fremde, Händler, Monster, Geheimnisse, Wetter, Nacht) ohne Kette – sie füllen die Abstände.
 
 ---
 
-## 4. Die fünf Klassen
+## 5. Die fünf Endbosse
+
+Alle fünf sind gleich schwer (es gibt nur einen pro Lauf). Größere Sprites.
+
+| Boss | Story | Art | Sprite | Kampfidee | Abwehr-Schwerpunkt |
+|---|---|---|---|---|---|
+| **Die Weidenmutter** | A | Monster | 64×64 | Eine riesige Gestalt aus Weidenwurzeln, Schlamm und Schilf; in ihren Ästen hängen schlafende Kinder in Kokons. Sie singt. Wer das Wiegenlied und die Namen kennt, weckt die Kinder vor dem Kampf: Sie wird schwächer, die Kinder überleben. | Wischen (Wurzeln von links, rechts, unten), Halten (Gesang wird lauter) |
+| **Hauptfrau Irmgard Stahl** | B | Mensch | 48×48 | Trägt den Eisenstein in der Brust, ihre Haut wird zu Eisen. Sie glaubt, das Brennen rette das Reich. Zwei Leibwächter. Kann nach dem Kampf verschont werden (Charisma oder Weisheit). | Tipp-Folge (Schwertkombos), Tippen (Schildschlag) |
+| **Erzmagier Corvin Halbmond** | C | Magier | 48×48 | „Was nicht atmet, kann nicht ergrauen.“ Er will die Welt einfrieren, um sie zu retten. Phase 2: Spiegelbilder – nur eines greift echt an. Mit dem Siegelring ein letztes Gespräch. | Halten (Eisstrahl), Tippen (Eisnadeln mit Finten) |
+| **Vharzul, die Glutmutter** | D | Drache | 96×64 | Uralt, liegt auf dem Zwergenhort, hat den Glutstein verschluckt. Nicht verdorben – sie prüft, ob der Held würdig ist. Ei beschützt: Kampf mit Respekt (kann vorzeitig enden); Ei zerstört: Raserei. | Alle vier; Feueratem als langes Halten, Schwanzfeger als Wischen |
+| **Der Bleiche König** | E | Untoter König | 64×64 | Aldric, halb Mensch, halb Asche. Phase 2: Der Hunger zeigt sich hinter ihm und greift mit den Kräften der vier Kronsteine an. | Mischung aller vier, schnellere Rhythmen |
+
+---
+
+## 6. Die fünf Klassen
 
 Namen jeweils in männlicher und weiblicher Form (Aussehen und Klasse sind unabhängig wählbar). Werte: **STÄ** Stärke, **GES** Geschick, **MAN** Mana, **INT** Intelligenz, **WEI** Weisheit, **CHA** Charisma. Start-Summe je Klasse 28, dazu 3 freie Punkte bei der Erstellung.
 
@@ -112,19 +161,19 @@ Namen jeweils in männlicher und weiblicher Form (Aussehen und Klasse sind unabh
 | Gauner / Gaunerin | 3 | 8 | 2 | 5 | 2 | 8 | 24 / +6 |
 
 ### Söldner / Söldnerin – Schwert und Schild
-- **Start-Items:** Abgenutztes Langschwert (Waffe), Eichenschild (Nebenhand), Gefütterter Waffenrock (Rüstung), **Söldnervertrag der Grauen Kompanie** *(Story: Strang II – man kann anheuern, Irmgard erkennt die Unterschrift, ein ehemaliger Kamerad taucht auf)*.
-- **Skills:** Kreuzhieb, Schildstoß (betäubt), Kriegsschrei (Stärke-Bonus), Wirbelklinge (später), Eisenwille (Story, Strang II).
+- **Start-Items:** Abgenutztes Langschwert (Waffe), Eichenschild (Nebenhand), Gefütterter Waffenrock (Rüstung), **Söldnervertrag der Grauen Kompanie** *(Story B: man kann anheuern, Irmgard erkennt die Unterschrift, ein ehemaliger Kamerad taucht auf)*.
+- **Skills:** Kreuzhieb, Schildstoß (betäubt), Kriegsschrei (Stärke-Bonus), Wirbelklinge (später), Eisenwille (Story B).
 
 ### Waldläufer / Waldläuferin – Bogen und Fährte
-- **Start-Items:** Eibenbogen (Waffe), Jagdmesser (Nebenhand), Lederwams (Rüstung), **Hirschhorn-Jagdhorn** *(Story: ruft Tiere, Signal der Moorjäger in Strang I, Wolf als möglicher Begleiter)*, Kräuterbeutel.
+- **Start-Items:** Eibenbogen (Waffe), Jagdmesser (Nebenhand), Lederwams (Rüstung), **Hirschhorn-Jagdhorn** *(Story: ruft Tiere, Signal der Moorjäger in Story A, Wolf als möglicher Begleiter)*, Kräuterbeutel.
 - **Skills:** Gezielter Schuss, Doppelschuss, Giftpfeil, Fallensteller, Ruf der Wildnis (Story).
 
 ### Magier / Magierin – Adept der Akademie Silberau
-- **Start-Items:** Eschenstab des Funkens (Zauberstab: genau ein Zauber, „Funke“), Lehrbuch der Elemente (Nebenhand, +INT), Abgetragene Robe, **Siegelring der Akademie** *(Story: öffnet Türen in Strang III; Corvin war der eigene Lehrer – letzte Unterredung vor dem Bosskampf)*.
+- **Start-Items:** Eschenstab des Funkens (Zauberstab: genau ein Zauber, „Funke“), Lehrbuch der Elemente (Nebenhand, +INT), Abgetragene Robe, **Siegelring der Akademie** *(Story: öffnet Türen in Story C; Corvin war der eigene Lehrer – letzte Unterredung vor dem Bosskampf)*.
 - **Skills:** Feuer (Funkenflug, Feuerball, Flammenwand), Eis (Frostnadel, Eispanzer, Kältewelle). Arkane Zauber über Story.
 
 ### Pilger / Pilgerin – Aschepriester
-- **Start-Items:** Eisenbeschlagener Streitkolben (Waffe), Wollkutte (Rüstung), Gebetsschnur (Schmuck, +WEI), **Pilgerlaterne** *(Story: zeigt nachts Geister und verborgene Pfade; liest die getilgten Seiten der Chronik in Strang V; in der ertrunkenen Kapelle in Strang I)*.
+- **Start-Items:** Eisenbeschlagener Streitkolben (Waffe), Wollkutte (Rüstung), Gebetsschnur (Schmuck, +WEI), **Pilgerlaterne** *(Story: zeigt nachts Geister und verborgene Pfade; liest die getilgten Seiten der Chronik in Story E; in der ertrunkenen Kapelle in Story A)*.
 - **Skills:** Heilendes Wort, Lichtschlag (stark gegen Untote), Segen (Abwehrfenster größer), Bann, Läuterung (hebt Flüche auf).
 
 ### Gauner / Gaunerin – Dolch und Zunge
@@ -133,7 +182,7 @@ Namen jeweils in männlicher und weiblicher Form (Aussehen und Klasse sind unabh
 
 ---
 
-## 5. Werte und Formeln (Startwerte)
+## 7. Werte und Formeln (Startwerte)
 
 **Stufen:** maximal 20. Erfahrung bis zur nächsten Stufe = `40 × Stufe^1,5` (gerundet). Pro Stufe **3 Punkte** frei verteilen. Obergrenze je Wert ohne Ausrüstung: 30.
 
@@ -182,7 +231,7 @@ Zeitfenster (Normal): **Gut ±150 ms, Perfekt ±50 ms** um den Trefferzeitpunkt.
 
 ---
 
-## 6. Punktetabelle
+## 8. Punktetabelle
 
 Ziel: Fortschritt und Risiko belohnen, Wiederholung leichter Gegner nicht.
 
@@ -192,29 +241,31 @@ Ziel: Fortschritt und Risiko belohnen, Wiederholung leichter Gegner nicht.
 | Seltenheitsfaktor | gewöhnlich 1 · ungewöhnlich 1,5 · selten 2 · episch 3 · legendär 5 |
 | Wiederholungsfaktor | 1. Sieg über diese Gegnerart 1,0 · 2. 0,5 · 3. 0,25 · ab 4. 0,1 |
 | Abstandsfaktor | Heldenstufe − Gegnerstufe ≥ 3: 0,5 · ≥ 6: 0,1 |
-| Gefahrstufe | Gegner 1–10 (2 Stufen je Region); 50 Gegner, also 5 je Gefahrstufe |
-| Boss | Weidenmutter 1000 · Irmgard 1500 · Corvin 2000 · Vharzul 3000 · Bleicher König 5000 |
-| Hauptstrang-Etappe abgeschlossen | 100 × Strang-Nummer (Strang V zählt als 5) |
+| Zwischenboss | 500 (einmalig je Zwischenboss) |
+| Endboss | 3000 |
+| Hauptstory-Etappe abgeschlossen | 100 × Etappen-Nummer (Etappe 6: 600) |
+| Nebenstrang abgeschlossen | leicht 150 · mittel 300 · schwer 600 |
 | Riskante Option geschafft | `2 × (100 − Chance in %)` – 80 % Chance: 40 Punkte, 20 %: 160 |
 | Geheimnis / versteckter Ort entdeckt | 150 (einmalig je Ort) |
 | Überlebter Tag | 30 (ein Tag = 4 Tageszeiten mit Ereignissen; Rasten zählt nicht als Tag) |
 | Erfolg freigeschaltet | 50–500 je nach Erfolg |
 | Perfekte Abwehr | 3 (nur in Kämpfen, die selbst Punkte geben) |
 | Begleiter überlebt bis zum Ende | 300 |
-| Ende erreicht | 5000, Punktzahl des Laufs dann × 1,25 |
+| Ende erreicht | +2000, danach Punktzahl des Laufs × 1,25 |
 
-Beispiel: Ein Skelettkrieger (Gefahr 3, ungewöhnlich) gibt beim ersten Sieg `5 × 9 × 1,5 = 67`, beim vierten Mal 7, wenn der Held 6 Stufen über ihm steht nur noch 1.
-
----
-
-## 7. Gegner (Struktur, Inhalt folgt in Etappe 6)
-
-- 50 Gegner, Gefahrstufe 1–10, je Region 10 typische Gegner. Jeder Gegner hat 1–3 Angriffe, jeder Angriff hat eine Abwehr-Variante (Tippen, Wischen, Halten, Folge) und ein eigenes Timing.
-- Beispiele: Moorratte, Irrlicht, Ertrunkener, Torfgolem · Graue (Ergraute), Deserteur, Kriegshund · Eiswolf, Frostgeist, Spiegelwesen · Lavakriecher, Kultist der Glut, Aschezwerg · Ascheritter, Traumfresser.
-- Etwa 2 % der Ereignisse können einen deutlich stärkeren Gegner früh auslösen (mit Warnung im Text und Fluchtoption).
+Beispiel: Ein Skelettkrieger (Gefahr 3, ungewöhnlich) gibt beim ersten Sieg `5 × 9 × 1,5 = 67`, beim vierten Mal 7, und wenn der Held 6 Stufen über ihm steht, nur noch 1.
 
 ---
 
-## 8. Helden
+## 9. Gegner (Struktur, Inhalt folgt in Etappe 6)
+
+- 50 Gegner in Gefahrstufe 1–10, darunter **8 Zwischenbosse** aus den Nebensträngen (Stollenwurm, Räubervogt Ruprecht, Hexe von Rabenhain, Zirkusdirektor, Werwolf, Silberritter, Kapitän unter dem Eis, Schlangenpriesterin; die Elster ist ein Mensch-Gegner mit eigenem Sprite).
+- Jeder Gegner gehört zu einer oder mehreren Regionen (Allerweltsgegner wie Wölfe, Räuber und Graue kommen überall vor). Gezogen werden Gegner der aktuellen Region im Gefahrstufen-Fenster der aktuellen Etappe.
+- Jeder Gegner hat 1–3 Angriffe, jeder Angriff eine Abwehr-Variante (Tippen, Wischen, Halten, Folge) mit eigenem Timing.
+- Beispiele: Moorratte, Irrlicht, Ertrunkener, Torfgolem · Graue, Deserteur, Kriegshund · Eiswolf, Frostgeist, Spiegelwesen · Lavakriecher, Kultist der Glut, Aschezwerg · Ascheritter, Traumfresser.
+
+---
+
+## 10. Helden
 
 20 Helden (10 weiblich, 10 männlich), jeder mit eigenem Namen (änderbar). Gebaut aus Ebenen: Hautton (5), Frisur (10), Haarfarbe (8), Augenfarbe, Gesichtsmerkmale (Bart, Narbe, Augenklappe, Sommersprossen, Ohrring, Tätowierung). Die 20 Kombinationen werden von Hand festgelegt, damit jeder klar anders aussieht. Porträt 32×32 (Brustbild, 3-fach skaliert), im Kampf Ganzkörper 32×32 mit der tatsächlichen Ausrüstung.
