@@ -1,0 +1,34 @@
+- id: fennmoor
+  name: Fennmoor
+  description: Pfahldörfer über schwarzem Wasser, Torfstiche, Irrlichter und versunkene Kapellen.
+  weather: { fog: 4, rain: 3, clear: 2 }
+  town: Schilfgrund
+  scene: moor
+
+- id: grenzmark
+  name: Grenzmark
+  description: Verbrannte Felder, Burgen auf Hügeln und Lager voller Flüchtlinge.
+  weather: { clear: 3, rain: 3, storm: 2 }
+  town: Hagelstein
+  scene: fields
+
+- id: silberau
+  name: Silberau & Nordhang
+  description: Die Akademiestadt am Eissee und die Gletscher dahinter.
+  weather: { snow: 4, clear: 3, storm: 1 }
+  town: Silberau
+  scene: snow
+
+- id: aschezinnen
+  name: Aschezinnen
+  description: Vulkane, Zwergenruinen und Pässe aus Drachenknochen.
+  weather: { ash: 4, clear: 2, storm: 1 }
+  town: Kragheim
+  scene: volcano
+
+- id: graue_ebene
+  name: Graue Ebene & Aldenfall
+  description: Die tote Hauptstadt und das Land der Schlafenden.
+  weather: { fog: 4, ash: 3, clear: 1 }
+  town: Letzte Wacht
+  scene: ashland

@@ -1,0 +1,35 @@
+{
+  "name": "pale-crown",
+  "version": "0.1.0",
+  "description": "Die Bleiche Krone – offline story RPG",
+  "directories": {
+    "doc": "docs"
+  },
+  "scripts": {
+    "dev": "vite --host",
+    "build": "node tools/validate.ts --quiet && vite build && node tools/gen-sw.ts",
+    "preview": "vite preview --host --port 4173",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "validate": "node tools/validate.ts",
+    "shots": "node tools/shots.ts",
+    "sprites": "node tools/gen-sprites.ts",
+    "sim": "node tools/simulate.ts"
+  },
+  "license": "UNLICENSED",
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/pngjs": "^6.0.5",
+    "pngjs": "^7.0.0",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.4",
+    "vitest": "^5.1.2",
+    "yaml": "^2.9.1"
+  },
+  "dependencies": {
+    "@fontsource/alegreya": "^5.3.1",
+    "@fontsource/pixelify-sans": "^5.3.1"
+  },
+  "private": true,
+  "type": "module"
+}

@@ -1,0 +1,12 @@
+id: glutmutter
+title: Die Glutmutter
+teaser: Deine Familie steht seit drei Generationen in der Schuld der Zwerge. Jetzt fordern sie sie ein – mit dem Hort, auf dem eine Drachin schläft.
+startRegion: grenzmark
+route: [grenzmark, silberau, aschezinnen]
+boss: vharzul
+intro:
+  text: Der Zwergenbote kam bei Regen und blieb an der Tür stehen, als dürfe er nicht hinein.
+  byClass: {}
+endings:
+  - { id: gm_hoard, title: Der Hort, text: Der Hort gehört wieder den Zwergen. }
+stages: []

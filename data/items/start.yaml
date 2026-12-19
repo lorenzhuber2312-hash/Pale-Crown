@@ -1,0 +1,212 @@
+# Class start items. Story items (story: true) open options in events and cannot be sold.
+
+# --- mercenary ---
+- id: worn_longsword
+  name: Abgenutztes Langschwert
+  description: Die Klinge hat mehr Scharten als Erinnerungen. Sie hält trotzdem.
+  rarity: common
+  slot: weapon
+  weaponType: sword
+  damage: [4, 7]
+  scaling: str
+  price: 30
+  sprite: sword_long
+
+- id: oak_shield
+  name: Eichenschild
+  description: Schwer, mit Eisen beschlagen. Gibt der Abwehr etwas mehr Zeit.
+  rarity: common
+  slot: offhand
+  armor: 3
+  defenseWindow: 10
+  price: 24
+  sprite: shield_round
+
+- id: padded_gambeson
+  name: Gefütterter Waffenrock
+  description: Gesteppte Wolle in vielen Lagen. Riecht nach Pferd und Regen.
+  rarity: common
+  slot: armor
+  armor: 4
+  hp: 4
+  price: 28
+  sprite: gambeson
+
+- id: company_contract
+  name: Söldnervertrag der Grauen Kompanie
+  description: Gesiegelt, unterschrieben, nie gekündigt. Wer ihn vorzeigt, wird in den Lagern der Kompanie nicht sofort erschlagen.
+  rarity: uncommon
+  story: true
+
+# --- ranger ---
+- id: yew_bow
+  name: Eibenbogen
+  description: Aus einem Stück gearbeitet, die Sehne frisch gewachst.
+  rarity: common
+  slot: weapon
+  weaponType: bow
+  damage: [3, 7]
+  scaling: dex
+  price: 32
+  sprite: bow_short
+
+- id: hunting_knife
+  name: Jagdmesser
+  description: Zum Häuten gedacht, taugt aber auch zum Parieren.
+  rarity: common
+  slot: offhand
+  stats: { dex: 1 }
+  defenseWindow: 5
+  price: 12
+  sprite: knife
+
+- id: leather_jerkin
+  name: Lederwams
+  description: Weich getragen und leise. Wildleder hält keinen Hieb auf, aber es knarrt nicht.
+  rarity: common
+  slot: armor
+  armor: 3
+  stats: { dex: 1 }
+  price: 22
+  sprite: jerkin
+
+- id: stag_horn
+  name: Hirschhorn-Jagdhorn
+  description: Die Moorjäger rufen einander mit drei kurzen Stößen. Manche Tiere antworten auch.
+  rarity: uncommon
+  story: true
+
+- id: herb_pouch
+  name: Kräuterbeutel
+  description: Schafgarbe, Beinwell und ein Bündel Moos. Stillt Blut und lindert Schmerz.
+  rarity: common
+  consumable: true
+  price: 14
+  use: [ { hp: 12 } ]
+
+# --- mage ---
+- id: ash_wand_spark
+  name: Eschenstab des Funkens
+  description: Ein Zauberstab, der genau einen Zauber kennt. Im Nahkampf kaum mehr als ein Stock.
+  rarity: uncommon
+  slot: weapon
+  weaponType: wand
+  damage: [1, 3]
+  scaling: int
+  spell: spark
+  price: 40
+  sprite: wand_ash
+
+- id: elements_primer
+  name: Lehrbuch der Elemente
+  description: Eselsohren, Randnotizen und ein Kaffeefleck über dem Kapitel zu Frostzaubern.
+  rarity: common
+  slot: offhand
+  stats: { int: 2 }
+  maxMana: 2
+  price: 26
+  sprite: book
+
+- id: worn_robe
+  name: Abgetragene Robe
+  description: Der Saum ist versengt. In die Ärmel sind Taschen für Kreide genäht.
+  rarity: common
+  slot: armor
+  armor: 1
+  maxMana: 2
+  price: 16
+  sprite: robe
+
+- id: academy_ring
+  name: Siegelring der Akademie
+  description: Silber mit einem Halbmond. Die Türen von Silberau erkennen ihn – und manche Menschen auch.
+  rarity: uncommon
+  slot: trinket
+  story: true
+  stats: { int: 1 }
+
+# --- pilgrim ---
+- id: iron_mace
+  name: Eisenbeschlagener Streitkolben
+  description: Ein Pilgerstab, dem jemand einen Kopf aus Eisen gegeben hat.
+  rarity: common
+  slot: weapon
+  weaponType: mace
+  damage: [3, 6]
+  scaling: str
+  price: 28
+  sprite: mace
+
+- id: wool_habit
+  name: Wollkutte
+  description: Grau gefärbt, damit der Staub der Straße nicht auffällt.
+  rarity: common
+  slot: armor
+  armor: 2
+  hp: 2
+  price: 14
+  sprite: habit
+
+- id: prayer_cord
+  name: Gebetsschnur
+  description: Siebenundzwanzig Knoten, für jeden Namen einer.
+  rarity: common
+  slot: trinket
+  stats: { wis: 2 }
+  price: 20
+
+- id: pilgrim_lantern
+  name: Pilgerlaterne
+  description: Ihr Licht ist bleich und zeigt Dinge, die nicht mehr da sein sollten.
+  rarity: rare
+  story: true
+
+# --- rogue ---
+- id: slim_dagger
+  name: Schmaler Dolch
+  description: Leicht genug, um ihn im Stiefel zu tragen. Spitz genug für alles andere.
+  rarity: common
+  slot: weapon
+  weaponType: dagger
+  damage: [2, 6]
+  scaling: dex
+  price: 20
+  sprite: dagger
+
+- id: throwing_knives
+  name: Wurfmesser
+  description: Drei Stück in einer Lederscheide. Gut für die linke Hand.
+  rarity: common
+  slot: offhand
+  stats: { dex: 1 }
+  defenseWindow: 5
+  price: 18
+  sprite: knives
+
+- id: dark_cloak
+  name: Dunkler Umhang
+  description: Mit Kapuze. Sieht in jeder Stadt nach jemand anderem aus.
+  rarity: common
+  slot: armor
+  armor: 2
+  stats: { dex: 1 }
+  price: 18
+  sprite: cloak_dark
+
+- id: lockpicks
+  name: Dietrichsatz
+  description: Sieben Haken in einem Wachstuch. Einer davon ist abgebrochen.
+  rarity: uncommon
+  story: true
+
+- id: loaded_dice
+  name: Gezinkte Würfel
+  description: Sie fallen öfter auf Sechs, als es ehrlich wäre.
+  rarity: uncommon
+  story: true
+
+- id: forged_letter
+  name: Gefälschter Adelsbrief
+  description: Ein Siegel des Hauses Wendelstein, fast echt. Öffnet Türen – solange niemand genau hinsieht.
+  rarity: uncommon
+  story: true

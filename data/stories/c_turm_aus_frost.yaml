@@ -1,0 +1,12 @@
+id: turm_aus_frost
+title: Der Turm aus Frost
+teaser: Der Markt von Silberau ist mitten in der Bewegung erstarrt. Der Mensch, der dir am meisten bedeutet, steht im Eis und atmet einmal pro Stunde.
+startRegion: silberau
+route: [silberau, aschezinnen]
+boss: corvin_halbmond
+intro:
+  text: In Silberau schneit es seit drei Monaten, und niemand wundert sich mehr darüber.
+  byClass: {}
+endings:
+  - { id: tf_thawed, title: Tauwetter, text: Das Eis bricht. }
+stages: []

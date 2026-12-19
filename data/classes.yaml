@@ -1,0 +1,45 @@
+# Five classes. Stats: str dex man int wis cha. Start sum 28, plus config.startFreePoints.
+- id: mercenary
+  name: { m: Söldner, f: Söldnerin }
+  description: Schwert und Schild, viel Lebenskraft. Hat für Geld gekämpft und weiß, was Krieg aus Menschen macht.
+  stats: { str: 9, dex: 5, man: 2, int: 3, wis: 4, cha: 5 }
+  hp: { base: 34, perLevel: 9 }
+  startItems: [worn_longsword, oak_shield, padded_gambeson, company_contract]
+  startSkills: [cross_cut, shield_bash]
+  levelSkills: { war_cry: 3 }
+
+- id: ranger
+  name: { m: Waldläufer, f: Waldläuferin }
+  description: Bogen und Fährte. Liest Spuren, kennt Tiere und schießt, bevor der Feind nah genug ist.
+  stats: { str: 5, dex: 9, man: 3, int: 4, wis: 5, cha: 2 }
+  hp: { base: 28, perLevel: 7 }
+  startItems: [yew_bow, hunting_knife, leather_jerkin, stag_horn, herb_pouch]
+  startSkills: [aimed_shot]
+  levelSkills: { double_shot: 3 }
+
+- id: mage
+  name: { m: Magier, f: Magierin }
+  description: Adept der Akademie von Silberau. Wenig Lebenskraft, aber Feuer und Eis gehorchen.
+  stats: { str: 2, dex: 4, man: 8, int: 9, wis: 3, cha: 2 }
+  hp: { base: 20, perLevel: 5 }
+  startItems: [ash_wand_spark, elements_primer, worn_robe, academy_ring]
+  startSkills: [spark, frost_needle]
+  levelSkills: { fireball: 4 }
+
+- id: pilgrim
+  name: { m: Pilger, f: Pilgerin }
+  description: Aschepriester auf Wanderschaft. Heilt, segnet und schlägt Untote mit Licht.
+  stats: { str: 5, dex: 3, man: 5, int: 3, wis: 9, cha: 3 }
+  hp: { base: 28, perLevel: 7 }
+  startItems: [iron_mace, wool_habit, prayer_cord, pilgrim_lantern]
+  startSkills: [healing_word, light_strike]
+  levelSkills: { blessing: 3 }
+
+- id: rogue
+  name: { m: Gauner, f: Gaunerin }
+  description: Dolch und Zunge. Öffnet Schlösser, gewinnt beim Würfeln und kommt fast überall hinein.
+  stats: { str: 3, dex: 8, man: 2, int: 5, wis: 2, cha: 8 }
+  hp: { base: 24, perLevel: 6 }
+  startItems: [slim_dagger, throwing_knives, dark_cloak, lockpicks, loaded_dice, forged_letter]
+  startSkills: [ambush, dirty_trick]
+  levelSkills: { poison_blade: 3 }

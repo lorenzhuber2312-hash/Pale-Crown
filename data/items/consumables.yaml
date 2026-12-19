@@ -1,0 +1,15 @@
+- id: healing_potion
+  name: Heiltrank
+  description: Rot und bitter. Schließt Wunden schneller, als gut für sie ist.
+  rarity: common
+  consumable: true
+  price: 25
+  use: [ { hp: 20 } ]
+
+- id: mana_tonic
+  name: Manatinktur
+  description: Ein blaues Fläschchen mit Eisgeschmack. Füllt den inneren Brunnen.
+  rarity: common
+  consumable: true
+  price: 30
+  use: [ { mana: 8 } ]

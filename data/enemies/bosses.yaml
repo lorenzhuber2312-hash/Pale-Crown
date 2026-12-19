@@ -1,0 +1,95 @@
+# Final bosses, one per main story. All five are tuned to the same difficulty.
+- id: willow_mother
+  name: Die Weidenmutter
+  description: Eine Gestalt aus Weidenwurzeln, Schlamm und Schilf. In ihren Ästen hängen Kinder in Kokons und schlafen. Sie singt.
+  tier: 8
+  rarity: legendary
+  regions: [fennmoor]
+  boss: final
+  hp: 260
+  armor: 6
+  xp: 400
+  weaknesses: [fire]
+  resistances: [ice]
+  attacks:
+    - { id: roots, name: Wurzelpeitsche, power: 14, defense: { kind: swipe, directions: [left, right, down], timing: 650, perfect: counter }, anim: lunge }
+    - { id: lullaby, name: Wiegenlied, power: 18, defense: { kind: hold, timing: 1600, perfect: mana }, anim: cast }
+    - { id: thorns, name: Dornenregen, power: 6, defense: { kind: sequence, beats: 4, timing: 300, perfect: counter }, anim: cast }
+  loot:
+    - { gold: [80, 120], chance: 100 }
+
+- id: irmgard_stahl
+  name: Hauptfrau Irmgard Stahl
+  description: Die Anführerin der Grauen Kompanie. Der Eisenstein in ihrer Brust macht ihre Haut zu Eisen. Sie glaubt, das Brennen rette das Reich.
+  tier: 8
+  rarity: legendary
+  regions: [grenzmark]
+  boss: final
+  hp: 240
+  armor: 10
+  xp: 400
+  weaknesses: [ice]
+  attacks:
+    - { id: combo, name: Klingenfolge, power: 7, defense: { kind: sequence, beats: 4, timing: 280, perfect: counter }, anim: slash }
+    - { id: shield_slam, name: Schildschlag, power: 16, defense: { kind: tap, timing: 750, perfect: counter }, anim: lunge }
+    - { id: iron_skin, name: Eisenhaut, power: 12, defense: { kind: hold, timing: 1300, perfect: mana }, anim: cast }
+  loot:
+    - { gold: [80, 120], chance: 100 }
+
+- id: corvin_halbmond
+  name: Erzmagier Corvin Halbmond
+  description: Der Herr des Frostturms. „Was nicht atmet, kann nicht ergrauen.“
+  tier: 8
+  rarity: legendary
+  regions: [silberau]
+  boss: final
+  hp: 220
+  armor: 4
+  xp: 400
+  weaknesses: [fire]
+  resistances: [ice]
+  attacks:
+    - { id: ice_beam, name: Eisstrahl, power: 18, defense: { kind: hold, timing: 1500, perfect: mana }, anim: cast, element: ice }
+    - { id: needles, name: Eisnadeln, power: 13, defense: { kind: tap, timing: 900, perfect: counter }, anim: cast, element: ice }
+    - { id: mirror, name: Spiegelstoß, power: 12, defense: { kind: swipe, directions: [left, right, up, down], timing: 600, perfect: counter }, anim: lunge }
+  loot:
+    - { gold: [80, 120], chance: 100 }
+
+- id: vharzul
+  name: Vharzul, die Glutmutter
+  description: Uralt, rot wie abkühlende Schlacke, und größer als die Halle, in der sie liegt. Unter ihr der Hort der Zwerge.
+  tier: 8
+  rarity: legendary
+  regions: [aschezinnen]
+  boss: final
+  hp: 280
+  armor: 8
+  xp: 400
+  weaknesses: [ice]
+  resistances: [fire]
+  attacks:
+    - { id: breath, name: Feueratem, power: 20, defense: { kind: hold, timing: 1800, perfect: mana }, anim: cast, element: fire }
+    - { id: tail, name: Schwanzfeger, power: 15, defense: { kind: swipe, directions: [left, right], timing: 650, perfect: counter }, anim: lunge }
+    - { id: claws, name: Klauenhiebe, power: 8, defense: { kind: sequence, beats: 3, timing: 320, perfect: counter }, anim: slash }
+    - { id: bite, name: Biss, power: 17, defense: { kind: tap, timing: 700, perfect: counter }, anim: lunge }
+  loot:
+    - { gold: [80, 120], chance: 100 }
+
+- id: pale_king
+  name: Der Bleiche König
+  description: Aldric der Erste, halb Mensch, halb Asche. Hinter ihm bewegt sich etwas, das kein Licht zurückwirft.
+  tier: 8
+  rarity: legendary
+  regions: [graue_ebene]
+  boss: final
+  hp: 260
+  armor: 7
+  xp: 400
+  weaknesses: [holy]
+  attacks:
+    - { id: grey_hand, name: Graue Hand, power: 15, defense: { kind: tap, timing: 600, perfect: counter }, anim: lunge }
+    - { id: crown_light, name: Kronenlicht, power: 18, defense: { kind: hold, timing: 1400, perfect: mana }, anim: cast }
+    - { id: ash_storm, name: Aschesturm, power: 6, defense: { kind: sequence, beats: 5, timing: 260, perfect: counter }, anim: cast }
+    - { id: sweep, name: Zepterhieb, power: 14, defense: { kind: swipe, directions: [left, right, down], timing: 550, perfect: counter }, anim: slash }
+  loot:
+    - { gold: [80, 120], chance: 100 }

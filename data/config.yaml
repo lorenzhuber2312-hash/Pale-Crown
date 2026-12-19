@@ -1,0 +1,12 @@
+# Global game constants. See docs/GLIEDERUNG.md.
+eventsBetweenStages: [6, 10]   # side events between two main story stages
+sideStrandsPerRun: [4, 6]      # side strands drawn at the start of a run
+strandMix: { easy: 2, medium: 2, hard: 1 }  # drawn first by difficulty, rest random
+recentBlock: 20                # an event cannot repeat within this many events
+bagSlots: 8
+pointsPerLevel: 3
+startFreePoints: 3
+maxLevel: 20
+statCap: 30
+weatherChangeEvery: [3, 6]     # events until the weather changes
+earlyDangerChance: 2           # percent chance for an early strong enemy

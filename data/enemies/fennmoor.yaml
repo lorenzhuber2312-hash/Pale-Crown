@@ -1,0 +1,35 @@
+# Enemies: tier 1-10 (danger), defense kinds: tap, swipe, hold, sequence.
+- id: moor_rat
+  name: Moorratte
+  description: So groß wie ein Hund und doppelt so hungrig. Lebt in den Hohlräumen unter den Pfahlhäusern.
+  tier: 1
+  rarity: common
+  regions: [fennmoor]
+  hp: 14
+  armor: 0
+  xp: 8
+  weaknesses: [fire]
+  attacks:
+    - { id: bite, name: Biss, power: 4, defense: { kind: tap, timing: 650, perfect: counter }, anim: lunge }
+    - { id: frenzy, name: Raserei, power: 2, defense: { kind: sequence, beats: 3, timing: 260, perfect: counter }, anim: lunge, weight: 1 }
+  loot:
+    - { gold: [1, 4], chance: 60 }
+    - { item: herb_pouch, chance: 10 }
+
+- id: will_o_wisp
+  name: Irrlicht
+  description: Ein bleiches Licht über dem Wasser. Wer ihm folgt, kommt selten zurück. Wer es schlägt, trifft meist nur Nebel.
+  tier: 1
+  rarity: uncommon
+  regions: [fennmoor]
+  hp: 10
+  armor: 0
+  evasion: 20
+  xp: 12
+  weaknesses: [holy, ice]
+  resistances: [fire]
+  attacks:
+    - { id: flare, name: Blendlicht, power: 5, defense: { kind: hold, timing: 1100, perfect: mana }, anim: cast, element: fire }
+    - { id: drift, name: Schwebender Stoß, power: 4, defense: { kind: swipe, directions: [left, right, up], timing: 700, perfect: counter }, anim: lunge }
+  loot:
+    - { item: mana_tonic, chance: 15 }

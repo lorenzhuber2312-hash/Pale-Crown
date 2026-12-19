@@ -1,0 +1,99 @@
+# Main story A. Stage events are listed in order; the last one ends with the boss.
+id: weidenmutter
+title: Das Lied der Weidenmutter
+teaser: In Schilfgrund singen die Kinder im Schlaf ein Lied, das niemand ihnen beigebracht hat. In der vierten Nacht ist das Bett deines Bruders leer.
+startRegion: fennmoor
+startTime: night
+route: [fennmoor, grenzmark]
+boss: willow_mother
+intro:
+  text: |
+    Du bist in Schilfgrund aufgewachsen, einem Dorf aus Pfählen und Planken über dem schwarzen Wasser des Fennmoors. Hier lernt man zuerst schwimmen und dann laufen, und man lernt, nachts nicht zu den Lichtern über dem Torf zu sehen.
+
+    Seit drei Nächten singt dein Bruder Jorin im Schlaf. Er ist neun Jahre alt und kann sich am Morgen an nichts erinnern. Das Lied hat keine Worte, nur eine Melodie, die sich anhört wie Wasser, das unter einer Tür hindurchläuft.
+  byClass:
+    mercenary: Du bist erst seit einem Monat zurück. Zwei Jahre hast du für Geld gekämpft, und das Geld hat gereicht, um das Dach deiner Mutter zu flicken. Das Schwert hängt über der Tür. Du hattest gehofft, es dort zu lassen.
+    ranger: Du jagst im Moor, seit du einen Bogen halten kannst. Die alten Moorjäger haben dir beigebracht, Spuren auf dem Wasser zu lesen – und welche Spuren man besser nicht liest.
+    mage: Die Akademie in Silberau hat dich für ein Jahr nach Hause geschickt, weil das Geld für die Gebühren fehlte. Du hast gelernt, Feuer aus der Luft zu holen. Hier, wo alles nass ist, staunt man darüber mehr als in Silberau.
+    pilgrim: Du bist Aschepriester geworden, weil im Moor jemand die Toten segnen muss. Die Leute grüßen dich höflich und gehen dir aus dem Weg. Deine Laterne hat in den letzten Nächten von selbst geflackert.
+    rogue: Im Dorf weiß jeder, dass du in Hagelstein Geld verdienst, und niemand fragt, womit. Du bist heimgekommen, um zu verschwinden, bis sich ein paar Leute in der Stadt beruhigt haben.
+endings:
+  - id: wm_all_saved
+    title: Die Kinder erwachen
+    text: Die Kokons reißen, und fünf Kinder husten Moorwasser. Die Weidenmutter sinkt in sich zusammen, und zum ersten Mal seit dreihundert Jahren ist das Lied still.
+  - id: wm_jorin_saved
+    title: Nur einer
+    text: Jorin lebt. Die anderen vier Kinder schlafen weiter, tief unter dem Torf, und ihre Eltern stellen jede Nacht Lichter auf den Steg.
+  - id: wm_lost
+    title: Das Moor behält sie
+    text: Als der Morgen kommt, ist die Weidenmutter tot und die Kokons sind leer. Im Schilf singt niemand mehr. Es ist die schlimmste Stille, die du je gehört hast.
+
+stages:
+  - id: wm_s1_singing_children
+    title: Die singenden Kinder
+    image: { scene: moor_night, motifs: [prop_stilt_house, prop_reed_ring] }
+    text: |
+      In dieser Nacht brennt in jeder Hütte von Schilfgrund Licht. Jorins Bett ist leer, die Decke noch warm. Auf dem Steg vor der Tür liegt ein nasser Schilfhalm, zu einem Ring geflochten – so, wie Kinder es tun, wenn sie einander etwas versprechen.
+
+      Vier weitere Familien rufen nach ihren Kindern. Von draußen, weit hinter den Torfstichen, kommt Gesang. Fünf dünne Stimmen, die dasselbe Lied singen. Keine davon klingt ängstlich.
+    options:
+      - text: Den Stimmen sofort ins Moor folgen.
+        check: { stat: dex, difficulty: 8 }
+        success:
+          text: |
+            Du springst von Bult zu Bult, ohne einmal einzusinken. Am Rand der Torfstiche siehst du sie: fünf kleine Gestalten, die über das Wasser gehen, als läge dort ein Weg. Dann zieht Nebel auf, und als er sich hebt, ist das Moor leer.
+
+            Auf einem Bult liegt Jorins Schuh. Die Sohle ist trocken.
+          effects:
+            - { flag: wm_saw_children }
+            - { xp: 10 }
+            - { journal: "Die Kinder gingen über das Wasser, als läge dort ein Weg. Jorins Schuh war trocken." }
+        failure:
+          text: |
+            Nach dreißig Schritten bricht der Boden unter dir weg. Das Moor hält dich bis zur Hüfte fest und lässt erst los, als die Nachbarn dich im Morgengrauen mit einer Stange herausziehen. Der Gesang ist längst verklungen.
+          effects:
+            - { hp: -5 }
+            - { journal: "Ich bin den Stimmen gefolgt und im Moor versunken. Die Nachbarn haben mich herausgezogen." }
+      - text: Die Dorfälteste Hiltrud wecken.
+        result:
+          text: |
+            Hiltrud öffnet, bevor du klopfst. Sie hat nicht geschlafen. „Das Lied kenne ich“, sagt sie. „Meine Großmutter hat es gesungen, wenn wir nicht ins Bett wollten. Danach kam immer dieselbe Geschichte: Wer nachts singt, den holt die Weidenmutter.“
+
+            Sie drückt dir einen Beutel in die Hand. „Für die Wunden. Und frag im Torfstich nach. Wenn das Moor etwas hergibt, dann dort.“
+          effects:
+            - { flag: wm_elder_story }
+            - { item: healing_potion }
+            - { journal: "Hiltrud kennt das Lied. Ihre Großmutter erzählte von der Weidenmutter, die singende Kinder holt." }
+      - text: Ins Jagdhorn stoßen – das Signal der Moorjäger.
+        when: { items: [stag_horn] }
+        result:
+          text: |
+            Drei kurze Stöße. Eine Weile antwortet nur das Wasser. Dann, von Norden, ein Horn, und noch eins von den Torfstichen. Die alten Jäger zünden Pechfackeln an den Pfaden an, eine Kette aus Licht bis tief ins Moor.
+
+            An der letzten Fackel steht der alte Bennet und zeigt nach Osten. „Da sind sie lang. Keine Fußspuren. Aber das Schilf liegt flach, als hätte man es gekämmt.“
+          effects:
+            - { flag: wm_hunters_help }
+            - { flag: wm_saw_children }
+            - { xp: 15 }
+            - { journal: "Die Moorjäger haben auf das Horn geantwortet. Das Schilf im Osten liegt flach, als hätte man es gekämmt." }
+      - text: Die Pilgerlaterne entzünden und auf das Wasser leuchten.
+        when: { items: [pilgrim_lantern] }
+        result:
+          text: |
+            Das bleiche Licht fällt auf das Moor, und plötzlich siehst du Fußspuren auf dem Wasser, kleine nackte Füße, die leuchten wie Raureif. Sie führen nach Osten. Zwischen ihnen gehen größere Abdrücke, breit und verzweigt wie Wurzeln.
+
+            Als du die Laterne senkst, sind alle Spuren fort.
+          effects:
+            - { flag: wm_saw_roots }
+            - { flag: wm_saw_children }
+            - { xp: 15 }
+            - { journal: "Im Licht der Laterne: Kinderspuren auf dem Wasser, und daneben Abdrücke wie Wurzeln." }
+      - text: Bis zum Morgen warten und dann suchen.
+        result:
+          text: |
+            Du sitzt auf dem Steg, bis der Gesang verstummt und der Himmel grau wird. Niemand im Dorf schläft. Als es hell genug ist, gehen die Männer mit Stangen hinaus, aber das Moor sieht aus wie immer. Nur Jorins Schilfring liegt noch auf dem Steg.
+          effects:
+            - { item: herb_pouch }
+            - { journal: "Ich habe bis zum Morgen gewartet. Das Moor sah aus wie immer." }
+
+subEvents: []

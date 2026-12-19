@@ -1,0 +1,12 @@
+id: bleicher_koenig
+title: Der Bleiche König
+teaser: Ein sterbender Bote drückt dir einen Brief und einen bleichen Splitter in die Hand. Der Splitter flüstert nachts deinen Namen.
+startRegion: grenzmark
+route: [grenzmark, fennmoor, silberau, graue_ebene]
+boss: pale_king
+intro:
+  text: Die Königsstraße ist seit drei Jahren leer. Wer sie noch benutzt, hat einen Grund, den er nicht erzählt.
+  byClass: {}
+endings:
+  - { id: pk_broken, title: Die zerbrochene Krone, text: Die Krone zerspringt. }
+stages: []

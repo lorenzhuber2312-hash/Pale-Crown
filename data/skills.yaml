@@ -1,0 +1,139 @@
+# power/heal: damage or healing = base + stat * factor. mana = cost.
+- id: cross_cut
+  name: Kreuzhieb
+  description: Zwei schnelle Schläge über Kreuz.
+  mana: 2
+  power:
+    base: 6
+    stat: str
+    factor: 1
+  target: enemy
+  anim: slash
+- id: shield_bash
+  name: Schildstoß
+  description: Ein Stoß mit dem Schild, der den Gegner taumeln lässt.
+  mana: 3
+  power:
+    base: 3
+    stat: str
+    factor: 0.5
+  target: enemy
+  status: stun
+  anim: slash
+- id: war_cry
+  name: Kriegsschrei
+  description: Ein Schrei, der Mut macht und Feinde zögern lässt. Stärke steigt für drei Runden.
+  mana: 3
+  target: self
+  status: strength_up
+  anim: cast
+- id: aimed_shot
+  name: Gezielter Schuss
+  description: Ein ruhiger Atemzug, dann der Pfeil.
+  mana: 2
+  power:
+    base: 5
+    stat: dex
+    factor: 1
+  target: enemy
+  anim: shoot
+- id: double_shot
+  name: Doppelschuss
+  description: Zwei Pfeile, beinahe gleichzeitig.
+  mana: 4
+  power:
+    base: 9
+    stat: dex
+    factor: 1.2
+  target: enemy
+  anim: shoot
+- id: spark
+  name: Funke
+  description: Ein Funke, der zur Flamme wird, sobald er trifft.
+  mana: 2
+  element: fire
+  power:
+    base: 4
+    stat: int
+    factor: 0.8
+  target: enemy
+  anim: cast
+- id: frost_needle
+  name: Frostnadel
+  description: Eine Nadel aus Eis, die langsamer macht.
+  mana: 3
+  element: ice
+  power:
+    base: 5
+    stat: int
+    factor: 0.9
+  target: enemy
+  status: slow
+  anim: cast
+- id: fireball
+  name: Feuerball
+  description: Eine Kugel aus Glut, die beim Aufprall zerplatzt.
+  mana: 6
+  element: fire
+  power:
+    base: 12
+    stat: int
+    factor: 1.2
+  target: enemy
+  anim: cast
+- id: healing_word
+  name: Heilendes Wort
+  description: Ein Gebet, das Wunden schließt.
+  mana: 3
+  heal:
+    base: 8
+    stat: wis
+    factor: 1
+  target: self
+  anim: cast
+- id: light_strike
+  name: Lichtschlag
+  description: Ein Schlag, der hell aufleuchtet. Untote fürchten ihn.
+  mana: 3
+  element: holy
+  power:
+    base: 5
+    stat: wis
+    factor: 0.9
+  target: enemy
+  anim: slash
+- id: blessing
+  name: Segen
+  description: Für drei Runden ist das Abwehrfenster größer.
+  mana: 4
+  target: self
+  status: blessed
+  anim: cast
+- id: ambush
+  name: Hinterhalt
+  description: Ein Stich aus dem toten Winkel.
+  mana: 2
+  power:
+    base: 4
+    stat: dex
+    factor: 1.2
+  target: enemy
+  anim: slash
+- id: dirty_trick
+  name: Schmutziger Trick
+  description: Sand in die Augen. Der Gegner trifft schlechter.
+  mana: 2
+  target: enemy
+  status: blind
+  anim: slash
+- id: poison_blade
+  name: Giftklinge
+  description: Die Klinge ist mit Schierling bestrichen.
+  mana: 3
+  power:
+    base: 3
+    stat: dex
+    factor: 0.6
+  target: enemy
+  status: poison
+  anim: slash

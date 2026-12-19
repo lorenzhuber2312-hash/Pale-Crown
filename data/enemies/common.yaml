@@ -1,0 +1,16 @@
+# Enemies found in many regions.
+- id: grey_one
+  name: Grauer
+  description: Ein Mensch, der eingeschlafen und nicht als er selbst erwacht ist. Langsam, still und stärker, als er aussieht.
+  tier: 2
+  rarity: common
+  regions: [any]
+  hp: 20
+  armor: 1
+  xp: 14
+  weaknesses: [holy, fire]
+  attacks:
+    - { id: grasp, name: Grauer Griff, power: 6, defense: { kind: tap, timing: 900, perfect: counter }, anim: lunge }
+    - { id: flail, name: Wildes Schlagen, power: 3, defense: { kind: sequence, beats: 3, timing: 380, perfect: counter }, anim: slash }
+  loot:
+    - { gold: [0, 6], chance: 50 }

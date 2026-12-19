@@ -1,0 +1,5 @@
+- id: ilka
+  name: Ilka
+  description: Eine Torfstecherin aus Schilfgrund. Sucht ihre kleine Schwester und hat keine Angst vor dem Moor, nur vor dem Singen.
+  hp: 22
+  attack: [3, 6]

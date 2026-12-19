@@ -1,0 +1,51 @@
+# UI texts (German). Keys are referenced from code.
+game.title: Die Bleiche Krone
+game.subtitle: Ein Rollenspiel in Ereignissen
+
+stat.str: Stärke
+stat.dex: Geschick
+stat.man: Mana
+stat.int: Intelligenz
+stat.wis: Weisheit
+stat.cha: Charisma
+statShort.str: STÄ
+statShort.dex: GES
+statShort.man: MAN
+statShort.int: INT
+statShort.wis: WEI
+statShort.cha: CHA
+
+time.morning: Morgen
+time.day: Tag
+time.evening: Abend
+time.night: Nacht
+
+weather.clear: Klar
+weather.rain: Regen
+weather.fog: Nebel
+weather.storm: Sturm
+weather.snow: Schnee
+weather.ash: Ascheregen
+
+rarity.common: Gewöhnlich
+rarity.uncommon: Ungewöhnlich
+rarity.rare: Selten
+rarity.epic: Episch
+rarity.legendary: Legendär
+rarity.cursed: Verflucht
+
+slot.weapon: Waffe
+slot.offhand: Nebenhand
+slot.armor: Rüstung
+slot.trinket: Schmuck
+slot.head: Kopfschutz
+slot.trinket2: Zweiter Schmuck
+slot.cloak: Umhang
+slot.belt: Gürtel
+
+menu.continue: Fortsetzen
+menu.newGame: Neues Spiel
+menu.hallOfFame: Ruhmeshalle
+menu.settings: Einstellungen
+menu.back: Zurück
+menu.next: Weiter

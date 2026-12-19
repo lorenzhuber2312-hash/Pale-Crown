@@ -1,0 +1,12 @@
+id: asche_und_eisen
+title: Asche und Eisen
+teaser: Die Graue Kompanie hat dein Dorf niedergebrannt, weil deine Mutter ergraut war. Du warst in jener Nacht nicht zu Hause.
+startRegion: grenzmark
+route: [grenzmark, fennmoor]
+boss: irmgard_stahl
+intro:
+  text: Kesselbach war ein Dorf mit einer Mühle, einer Schmiede und vierzig Dächern. Jetzt ist es ein Fleck aus Asche zwischen zwei Hügeln.
+  byClass: {}
+endings:
+  - { id: ae_killed, title: Eisen bricht, text: Irmgard Stahl ist tot. }
+stages: []

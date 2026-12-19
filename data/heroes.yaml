@@ -1,0 +1,21 @@
+# 20 selectable heroes. `look` picks sprite layers (see tools/gen-sprites.ts, filled in stage 6).
+- { id: alwine,    name: Alwine,    gender: f, look: { skin: fair,  hair: braid,      hairColor: straw,    feature: freckles } }
+- { id: brida,     name: Brida,     gender: f, look: { skin: tan,   hair: short,      hairColor: black,    feature: scar } }
+- { id: edda,      name: Edda,      gender: f, look: { skin: pale,  hair: long,       hairColor: white,    feature: none } }
+- { id: gesa,      name: Gesa,      gender: f, look: { skin: brown, hair: curls,      hairColor: black,    feature: earring } }
+- { id: hilke,     name: Hilke,     gender: f, look: { skin: fair,  hair: bun,        hairColor: red,      feature: none } }
+- { id: mechthild, name: Mechthild, gender: f, look: { skin: tan,   hair: shaved,     hairColor: brown,    feature: tattoo } }
+- { id: oda,       name: Oda,       gender: f, look: { skin: dark,  hair: locks,      hairColor: black,    feature: none } }
+- { id: runa,      name: Runa,      gender: f, look: { skin: fair,  hair: long,       hairColor: copper,   feature: eyepatch } }
+- { id: svea,      name: Svea,      gender: f, look: { skin: pale,  hair: bob,        hairColor: ash,      feature: freckles } }
+- { id: wiebke,    name: Wiebke,    gender: f, look: { skin: brown, hair: ponytail,   hairColor: brown,    feature: scar } }
+- { id: arnulf,    name: Arnulf,    gender: m, look: { skin: fair,  hair: short,      hairColor: brown,    feature: beard } }
+- { id: bertram,   name: Bertram,   gender: m, look: { skin: tan,   hair: bald,       hairColor: black,    feature: fullbeard } }
+- { id: dankwart,  name: Dankwart,  gender: m, look: { skin: pale,  hair: long,       hairColor: white,    feature: scar } }
+- { id: eike,      name: Eike,      gender: m, look: { skin: fair,  hair: messy,      hairColor: straw,    feature: none } }
+- { id: falko,     name: Falko,     gender: m, look: { skin: brown, hair: short,      hairColor: black,    feature: stubble } }
+- { id: gernot,    name: Gernot,    gender: m, look: { skin: tan,   hair: ponytail,   hairColor: red,      feature: beard } }
+- { id: hagen,     name: Hagen,     gender: m, look: { skin: dark,  hair: shaved,     hairColor: black,    feature: eyepatch } }
+- { id: ortwin,    name: Ortwin,    gender: m, look: { skin: fair,  hair: curls,      hairColor: copper,   feature: freckles } }
+- { id: siegmar,   name: Siegmar,   gender: m, look: { skin: pale,  hair: receding,   hairColor: ash,      feature: mustache } }
+- { id: wendel,    name: Wendel,    gender: m, look: { skin: brown, hair: locks,      hairColor: brown,    feature: earring } }

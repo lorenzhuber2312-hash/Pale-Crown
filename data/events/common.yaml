@@ -1,0 +1,152 @@
+# Side events that can happen anywhere. kind defaults to "side".
+
+- id: tinker_at_crossroads
+  title: Der Kesselflicker
+  image: { scene: road, motifs: [npc_tinker, prop_cart] }
+  when: { time: [morning, day, evening] }
+  weight: 8
+  cooldown: 30
+  text: |
+    An der Wegkreuzung steht ein Karren, von dem Töpfe hängen wie Glocken. Der Kesselflicker sitzt auf der Deichsel und flickt einen Eimer, der eindeutig nicht mehr zu retten ist. „Für dich hätte ich etwas“, sagt er, ohne aufzusehen. „Etwas, das nicht jeder hat.“
+  options:
+    - text: Einen Heiltrank kaufen (20 Gold).
+      cost: { gold: 20 }
+      result:
+        text: Er wickelt das Fläschchen in Stroh, als wäre es aus Glas und Gold zugleich. Es ist nur Glas. Aber der Inhalt riecht richtig.
+        effects: [ { item: healing_potion } ]
+    - text: Um den Preis feilschen.
+      check: { stat: cha, difficulty: 9 }
+      success:
+        text: Du lobst seine Töpfe, und er lobt deinen Geschmack. Am Ende gibt er dir den Trank für die Hälfte und eine Geschichte über einen Grafen, der aus einem Nachttopf getrunken hat, dazu.
+        effects: [ { gold: -10 }, { item: healing_potion } ]
+      failure:
+        text: „Dann eben nicht“, sagt er und dreht dir den Rücken zu. Du hörst ihn noch lange hinter dir mit den Töpfen klappern.
+    - text: Fragen, was er auf der Straße gesehen hat.
+      result:
+        text: |
+          Er legt den Eimer weg. „Graue“, sagt er. „Mehr als letztes Jahr. Sie stehen an den Wegrändern und schauen in die Richtung, aus der die Sonne kommt. Tun keinem was. Bis sie es doch tun.“
+        effects: [ { journal: "Ein Kesselflicker erzählt, die Grauen stünden an den Wegrändern und schauten nach Osten." } ]
+    - text: Weitergehen.
+
+- id: raven_with_ring
+  title: Ein Rabe mit einem Ring
+  image: { scene: forest, motifs: [animal_raven] }
+  weight: 6
+  once: true
+  text: |
+    Ein Rabe landet zwei Schritte vor dir auf dem Weg. Er trägt etwas Glänzendes im Schnabel und legt es vor sich in den Staub. Dann sieht er dich an und wartet.
+  options:
+    - text: Ihm etwas von deinem Proviant geben.
+      result:
+        text: Der Rabe nimmt das Brot, schluckt es mit zwei Bewegungen und fliegt davon. Den Ring lässt er liegen. Er ist aus dünnem Silber, innen ist ein Name eingraviert, der zu verwischt ist, um ihn zu lesen.
+        effects: [ { gold: 12 }, { flag: raven_fed } ]
+    - text: Nach dem Ring greifen.
+      check: { stat: dex, difficulty: 10 }
+      success:
+        text: Du bist schneller. Der Rabe krächzt empört und fliegt auf einen Ast, wo er dich beobachtet, bis du außer Sicht bist. Der Ring ist aus Silber und bringt beim nächsten Händler ein paar Münzen.
+        effects: [ { gold: 15 } ]
+      failure:
+        text: Der Rabe ist schneller. Er hackt dir einmal kräftig auf den Handrücken und fliegt mit dem Ring davon.
+        effects: [ { hp: -2 } ]
+    - text: Den Vogel in Ruhe lassen.
+      result:
+        text: Du gehst um ihn herum. Als du dich nach ein paar Schritten umdrehst, ist der Rabe fort. Der Ring liegt noch da.
+        effects: [ { gold: 8 } ]
+
+- id: grey_one_by_the_road
+  title: Ein Grauer am Wegrand
+  image: { scene: road, motifs: [npc_grey_one] }
+  when: { minStage: 1 }
+  weight: 7
+  cooldown: 25
+  text: |
+    Am Wegrand steht ein Mann in einem Bauernkittel und schaut nach Osten. Seine Augen sind voller Asche, die Lippen grau. Er rührt sich nicht, als du näher kommst. In seiner Hand hält er einen Holzlöffel, so fest, dass die Knöchel weiß sind.
+  options:
+    - text: Vorsichtig vorbeigehen.
+      check: { stat: dex, difficulty: 6 }
+      success:
+        text: Du gehst in einem weiten Bogen um ihn herum. Er folgt dir nicht einmal mit den Augen. Erst als du schon weit weg bist, hörst du hinter dir ein leises Klappern, als hätte er den Löffel fallen lassen.
+      failure:
+        text: Ein Ast knackt unter deinem Fuß. Der Graue dreht den Kopf, langsam, und dann kommt er auf dich zu.
+        effects:
+          - combat:
+              enemies: [grey_one]
+              win:
+                text: Es ist vorbei. Du legst ihm den Holzlöffel auf die Brust, weil es dir richtig erscheint.
+                effects: [ { xp: 10 } ]
+    - text: Ihn ansprechen.
+      check: { stat: wis, difficulty: 10 }
+      success:
+        text: |
+          Du sprichst leise, wie mit einem Kranken. Der Mann blinzelt. Für einen Atemzug ist da etwas in seinem Gesicht, ein Rest. „Meine Tochter“, flüstert er. „Sie hat Grütze gekocht.“ Dann ist es fort.
+        effects: [ { xp: 15 }, { journal: "Ein Grauer hat mit mir gesprochen. Für einen Atemzug war er wieder er selbst." } ]
+      failure:
+        text: Er antwortet nicht. Du hast den Eindruck, dass du für ihn nicht einmal da bist.
+    - text: Ein Gebet für ihn sprechen.
+      when: { class: [pilgrim] }
+      result:
+        text: Du sprichst das Gebet für die, die noch nicht gestorben sind. Die Asche in seinen Augen bewegt sich nicht. Aber seine Hand öffnet sich, und der Löffel fällt ins Gras.
+        effects: [ { xp: 10 }, { mana: 2 } ]
+
+- id: abandoned_shrine
+  title: Der verlassene Schrein
+  image: { scene: forest, motifs: [prop_shrine] }
+  weight: 6
+  once: true
+  text: |
+    Zwischen zwei Birken steht ein kleiner Steinschrein, kaum höher als ein Knie. Die Figur darin hat kein Gesicht mehr, Regen und Moos haben es abgetragen. Auf dem Sockel liegen Münzen, alte und neue, und eine vertrocknete Blume.
+  options:
+    - text: Eine Münze dazulegen.
+      cost: { gold: 1 }
+      result:
+        text: Die Münze klingt hell, als sie auf die anderen fällt. Du fühlst dich nicht anders. Aber als du weitergehst, ist der Weg trockener, als er sein sollte.
+        effects: [ { hp: 6 }, { flag: shrine_offering } ]
+    - text: Die Münzen einstecken.
+      result:
+        text: Es sind elf Münzen, die meisten aus Kupfer. In der Nacht träumst du von einer Figur ohne Gesicht, die vor deinem Lager steht und wartet.
+        effects: [ { gold: 11 }, { flag: shrine_robbed } ]
+    - text: Den Schrein vom Moos befreien.
+      result:
+        text: Unter dem Moos kommt eine Inschrift zum Vorschein, die Buchstaben so alt, dass du sie kaum lesen kannst. „Wer hier rastet, rastet sicher.“ Du rastest nicht. Aber es ist gut zu wissen.
+        effects: [ { xp: 5 }, { journal: "Ein alter Schrein: „Wer hier rastet, rastet sicher.“" } ]
+
+- id: night_wolves_howl
+  title: Heulen in der Nacht
+  image: { scene: forest_night, motifs: [animal_wolf] }
+  when: { time: [night] }
+  weight: 7
+  cooldown: 20
+  text: |
+    Das Feuer ist heruntergebrannt, als das Heulen beginnt. Zuerst eines, weit weg, dann ein zweites, näher. Zwischen den Bäumen sind Augen zu sehen, die das Licht der Glut zurückwerfen.
+  options:
+    - text: Holz nachlegen und wach bleiben.
+      result:
+        text: Du sitzt bis zum Morgen mit dem Rücken zum Feuer. Die Augen kommen nicht näher. Als es hell wird, sind sie fort, und du bist so müde, dass dir die Hände zittern.
+        effects: [ { hp: -3 } ]
+    - text: Die Tiere mit dem Jagdhorn vertreiben.
+      when: { items: [stag_horn] }
+      result:
+        text: Ein langer, tiefer Stoß, wie der Ruf eines Hirsches, der kämpfen will. Das Heulen bricht ab. Danach ist die Nacht ruhig.
+        effects: [ { xp: 5 } ]
+    - text: Das Lager abbrechen und im Dunkeln weiterziehen.
+      check: { stat: wis, difficulty: 9 }
+      success:
+        text: Du findest den Weg im Sternenlicht und erreichst bei Morgengrauen einen Bachlauf. Die Wölfe sind dir nicht gefolgt.
+        effects: [ { xp: 8 } ]
+      failure:
+        text: Im Dunkeln verlierst du den Weg und stolperst bis zum Morgen durch Gestrüpp. Die Wölfe hast du abgehängt, die Haut an deinen Händen nicht.
+        effects: [ { hp: -5 } ]
+
+# Fallback: drawn only if nothing else is eligible. Must stay repeatable and unconditional.
+- id: fallback_road
+  kind: fallback
+  title: Unterwegs
+  image: { scene: road }
+  text: |
+    Der Weg zieht sich. Felder, Hecken, ein umgestürzter Grenzstein. Niemand kommt dir entgegen, und das ist in diesen Zeiten ein gutes Zeichen.
+  options:
+    - text: Ein Lager aufschlagen und rasten.
+      result:
+        text: Du schläfst unter einer Hecke, den Rücken am Rucksack. Am Morgen bist du steif, aber ausgeruht.
+        effects: [ { rest: true } ]
+    - text: Weitergehen.
