@@ -61,7 +61,43 @@ armor:
     - { def: torso/shirts/longsleeve/torso_clothes_longsleeve, color: charcoal }
     - { def: torso/cape/cape_solid, color: black }
 
+  chainmail:
+    - { def: legs/pants/legs_pants, color: charcoal }
+    - { def: feet/boots/feet_boots_basic, color: black }
+    - { def: torso/shirts/longsleeve/torso_clothes_longsleeve, color: gray }
+    - { def: torso/torso_chainmail, color: iron }
+  plate:
+    - { def: legs/legs_armour, color: steel }
+    - { def: feet/feet_armour, color: steel }
+    - { def: torso/shirts/longsleeve/torso_clothes_longsleeve, color: maroon }
+    - { def: torso/armour/torso_armour_plate, color: steel }
+    - { def: arms/arms_armour, color: steel }
+  ashen_robe:
+    - { def: feet/shoes/feet_shoes_basic, color: black }
+    - { def: torso/shirts/torso_clothes_robe, variant: black }
+    - { def: torso/waist/belt_robe, color: maroon }
+
+# head slot (helmets, hoods)
+head:
+  kettle: [{ def: headwear/helmets/helmets/hat_helmet_kettle, color: iron }]
+  bascinet: [{ def: headwear/helmets/helmets/hat_helmet_bascinet, color: steel }]
+  horned: [{ def: headwear/helmets/helmets/hat_helmet_horned, color: bronze }]
+  hood_grey: [{ def: headwear/coverings/hoods/hat_hood_cloth, color: charcoal }]
+
+# cloak slot (drawn behind and over the shoulders)
+cloak:
+  cape_tattered: [{ def: torso/cape/cape_tattered, color: charcoal }]
+  cape_crimson: [{ def: torso/cape/cape_solid, color: maroon }]
+
 weapon:
+  axe_war: [{ def: weapons/blunt/weapon_blunt_waraxe, variant: waraxe }]
+  spear: [{ def: weapons/polearm/weapon_polearm_spear, variant: iron }]
+  scythe: [{ def: weapons/polearm/weapon_polearm_scythe, variant: scythe }]
+  sword_arming: [{ def: weapons/sword/weapon_sword_arming, variant: iron }]
+  sword_warden: [{ def: weapons/sword/weapon_sword_longsword_alt, variant: longsword_alt }]
+  bow_recurve: [{ def: weapons/ranged/bow/weapon_ranged_bow_recurve, variant: dark }, { def: weapons/ranged/bow/weapon_ranged_bow_arrow, variant: arrow }]
+  staff_crystal: [{ def: weapons/magic/weapon_magic_crystal, variant: blue }]
+  staff_gnarled: [{ def: weapons/magic/weapon_magic_gnarled, variant: dark }]
   sword_long: [{ def: weapons/sword/weapon_sword_longsword, variant: longsword }]
   dagger: [{ def: weapons/sword/weapon_sword_dagger, variant: dagger }]
   mace: [{ def: weapons/blunt/weapon_blunt_mace, variant: mace }]
@@ -70,6 +106,8 @@ weapon:
 
 offhand:
   shield_round: [{ def: weapons/shields/shield_round, variant: brown }]
+  shield_heater: [{ def: weapons/shields/heater/shield_heater_revised_wood }]
+  shield_kite: [{ def: weapons/shields/shield_kite, variant: kite_gray_gray }]
 
 # humanoid enemies built from the same parts (no runtime recolour)
 enemies:

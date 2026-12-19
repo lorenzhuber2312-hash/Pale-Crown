@@ -15,7 +15,7 @@ export function endScreen(app: App): HTMLElement {
   const el = h('div', { class: `screen end-screen ${victory ? 'victory' : 'death'}` },
     h('div', { class: 'scroll' },
       h('div', { class: 'end-card panel' },
-        portraitCanvas(app, run.hero.heroId, 96, victory ? 'gold' : 'ink'),
+        portraitCanvas(app, run.hero.heroId, 8, victory ? 'gold' : 'ink', run.hero.equipment),
         h('h1', null, victory ? (ending?.title ?? 'Sieg') : `${run.hero.name} ist tot.`),
         h('p', { class: 'small' }, `${heroClassName(app.c, run.hero)} · Stufe ${run.hero.level} · ${run.day} Tage`),
         h('p', null, victory ? (ending?.text ?? '') : run.ended?.cause ?? ''),

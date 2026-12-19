@@ -11,11 +11,11 @@ export function introScreen(app: App): HTMLElement {
   const region = app.c.regions[run.region];
   const view = createPixelView(SCENE_W, SCENE_H, 'scene');
   drawScene(view.ctx, { scene: region.scene, time: TIMES[run.time], weather: run.weather, seed: story.id });
-  requestAnimationFrame(() => view.fit(Math.min(app.root.clientWidth - 24, 456)));
+  requestAnimationFrame(() => view.fit(Math.min(window.innerWidth, 560)));
   return h('div', { class: 'screen intro-screen' },
+    h('div', { class: 'scene-stage' }, view.canvas),
     h('div', { class: 'scroll' },
       h('article', { class: 'event-card panel' },
-        view.canvas,
         h('h1', { class: 'event-title' }, story.title),
         h('div', { class: 'event-text' }, paragraphs(story.intro.text), paragraphs(story.intro.byClass[run.hero.classId])),
       ),

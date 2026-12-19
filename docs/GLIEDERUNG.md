@@ -225,7 +225,7 @@ Zeitfenster (Normal): **Gut ±150 ms, Perfekt ±50 ms** um den Trefferzeitpunkt.
 
 **Zeit und Wetter:** Jedes Ereignis rückt die Tageszeit weiter (Morgen → Tag → Abend → Nacht). Nachts: mehr Untote, andere Ereignisse, Rast möglich. Wetter je Region, wechselt alle paar Ereignisse und wirkt auf Proben, Gegner und Preise.
 
-**Inventar:** Start mit 4 Ausrüstungsplätzen (Waffe, Nebenhand, Rüstung, Schmuck) und 8 Taschenplätzen. Die Story kann freischalten: Kopfschutz, zweiter Schmuckplatz, Umhang, Gürtel (2 Schnellplätze für Tränke im Kampf) und größere Taschen.
+**Inventar:** Start mit 4 Ausrüstungsplätzen (Waffe, Nebenhand, Rüstung, Schmuck) und 8 Taschenplätzen. Die Story kann freischalten: Kopfschutz, zweiter Schmuckplatz, Umhang, Gürtel (2 Schnellplätze für Tränke im Kampf) und größere Taschen. Besondere (Story-)Gegenstände belegen keinen Taschenplatz und lassen sich weder verkaufen noch wegwerfen. Ist die Tasche übervoll, geht die Reise erst weiter, wenn etwas abgelegt ist. Beim Wechseln wandert das alte Stück in die Tasche; fehlende LP und fehlendes Mana bleiben gleich. Verfluchte Stücke löst nur Läuterung (Läuterwasser, Tempel, Skill).
 
 **Begleiter:** höchstens einer zugleich. Handelt nach dem Helden automatisch, kann sterben (endgültig).
 

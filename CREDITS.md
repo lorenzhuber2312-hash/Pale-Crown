@@ -1,6 +1,6 @@
 # Credits
 
-Texts, music, sound effects, UI graphics, scenes, portraits (for now) and the beast enemies (rat, wisp) are made for this project (generated in code or written by hand).
+Texts, music, sound effects, UI graphics, weather overlays, portraits (for now) and the beast enemies (rat, wisp) are made for this project (generated in code or written by hand).
 
 ## Character sprites (heroes, humanoid enemies)
 Composed by `tools/gen-sprites.ts` from the **Universal LPC Spritesheet Character Generator**
@@ -13,6 +13,16 @@ re-arranged into 128×128 frames.
 - Exact list per file with author, license and source URLs: `assets/sprites/CREDITS.csv`
 - Since parts are CC-BY-SA / GPL, the generated sprite sheets in `assets/sprites/` are shared under the same terms.
 
+
+## Scene backdrops
+- **Pixel Art Fantasy Game Battlegrounds** by CraftPix.net 2D Game Assets – OGA-BY 3.0 –
+  https://opengameart.org/content/pixel-art-fantasy-game-battlegrounds
+  Layers reduced to native resolution, recombined and recoloured for the regions by `tools/gen-backdrops.ts` (`tools/backdrops.yaml`).
+
+## Battle effects
+- **Extended LPC Magic Pack** by daneeklu – CC-BY-SA 3.0 / GPL 3.0 – https://opengameart.org/content/extended-lpc-magic-pack
+- **[LPC] Items and game effects** by Tuomo Untinen (Reemax) – CC-BY-SA 3.0 / GPL 2.0 / GPL 3.0 – https://opengameart.org/content/lpc-items-and-game-effects
+  Frames cut and partly recoloured by `tools/gen-vfx.ts` (`tools/vfx.yaml`); shared under the same terms.
 
 ## Fonts (bundled, offline)
 - **Pixelify Sans** by Stefie Justprince – SIL Open Font License 1.1 – via [@fontsource/pixelify-sans](https://fontsource.org/fonts/pixelify-sans)

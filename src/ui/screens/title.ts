@@ -11,12 +11,12 @@ import { heroClassName } from '../format.ts';
 export function titleScreen(app: App): HTMLElement {
   const view = createPixelView(SCENE_W, SCENE_H, 'title-art');
   drawScene(view.ctx, { scene: 'ashland', time: 'evening', weather: 'clear', seed: 'title' });
-  requestAnimationFrame(() => view.fit(Math.min(app.root.clientWidth, 480)));
+  requestAnimationFrame(() => view.fit(Math.min(window.innerWidth, 560)));
 
   const run = app.run;
   return h('div', { class: 'screen title-screen' },
     h('div', { class: 'title-top' },
-      view.canvas,
+      h('div', { class: 'scene-stage' }, view.canvas),
       h('h1', { class: 'game-title' }, app.c.strings['game.title']),
       h('p', { class: 'subtitle' }, app.c.strings['game.subtitle']),
     ),

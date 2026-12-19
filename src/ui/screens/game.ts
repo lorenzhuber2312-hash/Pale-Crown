@@ -12,6 +12,7 @@ import { sheetScreen } from './sheet.ts';
 import { journalScreen } from './journal.ts';
 import { titleScreen } from './title.ts';
 import { battleScreen } from './battle.ts';
+import { bagOverflow } from '../../engine/inventory.ts';
 import { playMusic } from '../../audio/audio.ts';
 
 export function gameScreen(app: App): HTMLElement {
@@ -31,7 +32,7 @@ export function gameScreen(app: App): HTMLElement {
   );
 
   const hud = h('div', { class: 'hud' },
-    button([portraitCanvas(app, run.hero.heroId, 56), h('span', { class: 'hud-portrait-label' }, 'Held')], () => app.show(sheetScreen), 'hud-portrait', { 'aria-label': 'Held und Inventar' }),
+    button([portraitCanvas(app, run.hero.heroId, 4, 'slate', run.hero.equipment), h('span', { class: 'hud-portrait-label' }, 'Held')], () => app.show(sheetScreen), 'hud-portrait', { 'aria-label': 'Held und Inventar' }),
     h('div', { class: 'hud-info' },
       h('div', { class: 'hud-name' }, run.hero.name, h('span', { class: 'small' }, ` · ${heroClassName(c, run.hero)} · St. ${run.hero.level}`),
         run.hero.unspentPoints > 0 ? h('span', { class: 'badge' }, `+${run.hero.unspentPoints}`) : null),
@@ -48,7 +49,8 @@ export function gameScreen(app: App): HTMLElement {
   const view = createPixelView(SCENE_W, SCENE_H, 'scene');
   const card = h('article', { class: 'event-card panel' });
   const actions = h('div', { class: 'actions' });
-  const fit = () => view.fit(Math.min(card.clientWidth || app.root.clientWidth - 24, 456));
+  const stage = h('div', { class: 'scene-stage' }, view.canvas);
+  const fit = () => view.fit(Math.min(window.innerWidth, 560));
   const onResize = () => fit();
   window.addEventListener('resize', onResize);
   app.onLeave(() => window.removeEventListener('resize', onResize));
@@ -89,7 +91,7 @@ export function gameScreen(app: App): HTMLElement {
     const ev = c.events[run.current ?? ''] ?? c.events[run.currentRoot ?? ''];
     drawFor(ev?.image?.scene, ev?.id ?? 'outcome');
     const chips = o.changes.map((ch) => formatChange(c, ch)).filter((x): x is string => !!x);
-    card.append(view.canvas, h('h1', { class: 'event-title' }, o.title));
+    card.append(h('h1', { class: 'event-title' }, o.title));
     if (o.success !== undefined) card.append(h('p', { class: `result-tag ${o.success ? 'ok' : 'fail'}` }, o.success ? 'Gelungen' : 'Misslungen'));
     card.append(h('div', { class: 'event-text' }, paragraphs(o.text ?? '')));
     if (chips.length) card.append(h('ul', { class: 'chips' }, chips.map((x) => h('li', null, x))));
@@ -98,8 +100,13 @@ export function gameScreen(app: App): HTMLElement {
     const ev = s.ensureEvent();
     void app.saveRun();
     drawFor(ev.image?.scene, ev.id);
-    card.append(view.canvas, h('h1', { class: 'event-title' }, ev.title), h('div', { class: 'event-text' }, paragraphs(ev.text)));
-    for (const o of s.options()) {
+    card.append(h('h1', { class: 'event-title' }, ev.title), h('div', { class: 'event-text' }, paragraphs(ev.text)));
+    const over = bagOverflow(c, run.hero);
+    if (over) {
+      card.append(h('p', { class: 'warn-box' }, `Deine Tasche quillt über. Lege ${over === 1 ? 'einen Gegenstand' : `${over} Gegenstände`} ab, bevor du weiterziehst.`));
+      actions.append(button('Tasche ordnen', () => app.show((a) => sheetScreen(a, 'bag')), 'btn btn-primary'));
+    }
+    for (const o of over ? [] : s.options()) {
       let badge: HTMLElement | null = null;
       if (o.lock) {
         const need = o.lock.stat ? `${statName(c, o.lock.stat, true)} ${o.lock.value}` : o.lock.gold ? `${o.lock.gold} Gold` : `${o.lock.mana} Mana`;
@@ -114,6 +121,6 @@ export function gameScreen(app: App): HTMLElement {
     }
   }
 
-  root.append(status, h('div', { class: 'scroll' }, card), actions, hud);
+  root.append(status, stage, h('div', { class: 'scroll' }, card), actions, hud);
   return root;
 }

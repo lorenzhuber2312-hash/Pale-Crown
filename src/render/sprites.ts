@@ -79,13 +79,15 @@ function paletteMap(material: string, from: string, to: string | undefined): Map
   return m;
 }
 
-/** Layer sheet names for a hero, back to front. */
-export function heroLayers(c: Content, hero: HeroState): string[] {
-  const def = c.heroes[hero.heroId];
+type Equipment = HeroState['equipment'];
+
+/** Layer sheet names for a hero look and gear, back to front. */
+export function lookLayers(c: Content, heroId: string, equipment: Equipment = {}, weapons = true): string[] {
+  const def = c.heroes[heroId];
   const look = def?.look ?? {};
   const bt = def?.gender === 'f' ? 'f' : 'm';
-  const sprite = (slot: string) => {
-    const eq = hero.equipment[slot as keyof typeof hero.equipment];
+  const sprite = (slot: keyof Equipment) => {
+    const eq = equipment[slot];
     return eq ? c.items[eq.item]?.sprite : undefined;
   };
   const armor = sprite('armor');
@@ -95,20 +97,44 @@ export function heroLayers(c: Content, hero: HeroState): string[] {
     look.hair && look.hair !== 'bald' ? `hair:${look.hair}` : '',
     look.feature ? `feature:${look.feature}` : '',
     armor && manifest.parts[`armor:${armor}:${bt}`] ? `armor:${armor}` : 'base:clothes',
+    sprite('cloak') ? `cloak:${sprite('cloak')}` : '',
     sprite('head') ? `head:${sprite('head')}` : '',
-    sprite('weapon') ? `weapon:${sprite('weapon')}` : '',
-    sprite('offhand') ? `offhand:${sprite('offhand')}` : '',
+    weapons && sprite('weapon') ? `weapon:${sprite('weapon')}` : '',
+    weapons && sprite('offhand') ? `offhand:${sprite('offhand')}` : '',
   ].filter(Boolean);
   return keys
     .flatMap((k) => manifest.parts[`${k}:${bt}`] ?? [])
     .sort((a, b) => (manifest.sheets[a].z ?? 0) - (manifest.sheets[b].z ?? 0));
 }
 
+export function heroLayers(c: Content, hero: HeroState): string[] {
+  return lookLayers(c, hero.heroId, hero.equipment);
+}
+
 const cache = new Map<string, Promise<Sheet | null>>();
 
 export function heroSheet(c: Content, hero: HeroState): Promise<Sheet | null> {
-  const look = c.heroes[hero.heroId]?.look ?? {};
-  const layers = heroLayers(c, hero);
+  return composeSheet(c, hero.heroId, heroLayers(c, hero));
+}
+
+/** Portrait size in art pixels (head and shoulders from the front-facing frame). */
+export const PORTRAIT = 32;
+
+/** Draws a hero portrait: front frame, no weapons, cropped to head and shoulders. */
+export async function drawHeroPortrait(ctx: CanvasRenderingContext2D, c: Content, heroId: string, equipment: Equipment = {}): Promise<boolean> {
+  const sheet = await composeSheet(c, heroId, lookLayers(c, heroId, equipment, false));
+  const tag = sheet?.tags.portrait;
+  if (!sheet || !tag) return false;
+  // LPC frames sit centred in the 128 px frame; the head of a 64 px figure is near its top
+  const ox = tag.from * sheet.frame + sheet.frame / 2 - PORTRAIT / 2;
+  const oy = sheet.frame / 2 - 32 + 11;
+  ctx.imageSmoothingEnabled = false;
+  ctx.drawImage(sheet.canvas, ox, oy, PORTRAIT, PORTRAIT, 0, 0, PORTRAIT, PORTRAIT);
+  return true;
+}
+
+function composeSheet(c: Content, heroId: string, layers: string[]): Promise<Sheet | null> {
+  const look = c.heroes[heroId]?.look ?? {};
   const key = `hero:${look.skin}:${look.hairColor}:${layers.join(',')}`;
   let p = cache.get(key);
   if (!p) {

@@ -35,6 +35,7 @@ export function formatChange(c: Content, ch: Change): string | null {
     case 'achievement': return `Erfolg: ${ch.id}`;
     case 'skill': return `Neuer Skill: ${c.skills[ch.id]?.name ?? ch.id}`;
     case 'secret': return 'Geheimnis entdeckt';
+    case 'purify': return ch.count ? 'Der Fluch ist gebrochen' : null;
     case 'shop': case 'forge': case 'combat': case 'death': return null;
   }
 }

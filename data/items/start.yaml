@@ -58,7 +58,6 @@
   stats: { dex: 1 }
   defenseWindow: 5
   price: 12
-  sprite: knife
 
 - id: leather_jerkin
   name: Lederwams
@@ -105,7 +104,6 @@
   stats: { int: 2 }
   maxMana: 2
   price: 26
-  sprite: book
 
 - id: worn_robe
   name: Abgetragene Robe
@@ -181,7 +179,6 @@
   stats: { dex: 1 }
   defenseWindow: 5
   price: 18
-  sprite: knives
 
 - id: dark_cloak
   name: Dunkler Umhang

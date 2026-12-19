@@ -1,13 +1,106 @@
-// Procedural event-card backdrops in the game palette: sky by time of day, landscape by scene, weather overlay.
-// Motif sprites (people, monsters, props) are drawn on top later (stage 5).
+// Scene backdrops for event cards, the title and battles. The art comes from assets/backdrops
+// (CraftPix battlegrounds, built by tools/gen-backdrops.ts) at 1 art pixel = 1 game pixel.
+// Time of day is a colour grade, weather an animated pixel overlay in the game palette.
+import manifest from '../../assets/backdrops/manifest.json';
 import { COLORS, type ColorName } from './palette.ts';
 import type { TimeOfDay, Weather } from '../engine/types.ts';
 import { Rng } from '../engine/rng.ts';
 
-export const SCENE_W = 160;
-export const SCENE_H = 90;
+export const SCENE_W = 270;
+export const SCENE_H = 135;
+const ART_H = manifest.height;
 
-const BAYER4 = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
+const urls = import.meta.glob('../../assets/backdrops/*.png', { eager: true, query: '?url', import: 'default' }) as Record<string, string>;
+const images = new Map<string, HTMLImageElement>();
+
+interface SceneEntry { file: string; stage: { x: number }; fx: { kind: string; file: string }[] }
+const SCENES = manifest.scenes as Record<string, SceneEntry>;
+
+function image(file: string): HTMLImageElement | undefined {
+  return images.get(file);
+}
+
+/** Loads all backdrop images; call once before the first screen. */
+export async function preloadScenes(): Promise<void> {
+  await Promise.all(Object.entries(urls).map(([path, url]) => new Promise<void>((resolve) => {
+    const img = new Image();
+    img.onload = () => resolve();
+    img.onerror = () => resolve();
+    img.src = url;
+    images.set(path.split('/').pop()!, img);
+  })));
+}
+
+export interface SceneOpts {
+  scene: string;
+  time: TimeOfDay;
+  weather: Weather;
+  seed?: string;
+}
+
+/** Which part of the 480×270 art a view shows: battles keep the ground, cards the horizon. */
+export type SceneFrame = 'card' | 'battle';
+
+function crop(entry: SceneEntry, _w: number, h: number, frame: SceneFrame): [number, number] {
+  const sy = frame === 'battle' ? Math.min(ART_H - h, 62) : 22;
+  return [entry.stage.x, sy];
+}
+
+function resolve(o: SceneOpts): { entry: SceneEntry; night: boolean; time: TimeOfDay } {
+  const night = o.scene.endsWith('_night') || o.time === 'night';
+  const kind = o.scene.replace(/_night$/, '');
+  return { entry: SCENES[kind] ?? SCENES.road, night, time: night ? 'night' : o.time };
+}
+
+const GRADES: Record<TimeOfDay, { color: string; alpha: number }[]> = {
+  morning: [{ color: '#f2dcc4', alpha: 1 }],
+  day: [],
+  evening: [{ color: '#e6b296', alpha: 0.65 }],
+  night: [{ color: '#8492c2', alpha: 1 }],
+};
+
+function weatherGrade(weather: Weather): { color: string; alpha: number }[] {
+  if (weather === 'rain' || weather === 'storm') return [{ color: '#a9b4c0', alpha: weather === 'storm' ? 0.9 : 0.6 }];
+  if (weather === 'fog') return [{ color: '#c9cdc8', alpha: 0.35 }];
+  if (weather === 'ash') return [{ color: '#c7a48c', alpha: 0.5 }];
+  return [];
+}
+
+/** Backdrop with time-of-day and weather grade, without particles. */
+export function drawSceneBase(ctx: CanvasRenderingContext2D, o: SceneOpts, w = SCENE_W, h = SCENE_H, frame: SceneFrame = 'card'): void {
+  const { entry, time } = resolve(o);
+  const img = image(entry.file);
+  ctx.imageSmoothingEnabled = false;
+  ctx.fillStyle = COLORS.ink;
+  ctx.fillRect(0, 0, w, h);
+  if (img?.complete && img.naturalWidth) {
+    const [sx, sy] = crop(entry, w, h, frame);
+    ctx.drawImage(img, sx, sy, w, h, 0, 0, w, h);
+  }
+  ctx.save();
+  ctx.globalCompositeOperation = 'multiply';
+  for (const g of [...GRADES[time], ...weatherGrade(o.weather)]) {
+    ctx.globalAlpha = g.alpha;
+    ctx.fillStyle = g.color;
+    ctx.fillRect(0, 0, w, h);
+  }
+  ctx.restore();
+}
+
+/** Animated extras of a scene (fireflies), `t` in ms. */
+export function drawSceneFx(ctx: CanvasRenderingContext2D, o: SceneOpts, t: number, w = SCENE_W, h = SCENE_H, frame: SceneFrame = 'card'): void {
+  const { entry, night } = resolve(o);
+  const [sx, sy] = crop(entry, w, h, frame);
+  for (const fx of entry.fx) {
+    const img = image(fx.file);
+    if (!img?.naturalWidth) continue;
+    ctx.save();
+    ctx.globalCompositeOperation = 'lighter';
+    ctx.globalAlpha = (night ? 0.9 : 0.55) * (0.6 + 0.4 * Math.sin(t / 700));
+    ctx.drawImage(img, sx, sy - Math.round(Math.sin(t / 1300) * 2), w, h, 0, 0, w, h);
+    ctx.restore();
+  }
+}
 
 function hash(s: string): number {
   let h = 2166136261;
@@ -15,205 +108,63 @@ function hash(s: string): number {
   return h >>> 0;
 }
 
-type Ctx = CanvasRenderingContext2D;
-
-function px(ctx: Ctx, x: number, y: number, c: ColorName, w = 1, h = 1) {
-  ctx.fillStyle = COLORS[c];
-  ctx.fillRect(x, y, w, h);
-}
-
-/** Vertical gradient through a list of palette colours with ordered dithering. */
-function ditherBands(ctx: Ctx, x0: number, y0: number, w: number, h: number, stops: ColorName[]) {
-  const n = stops.length - 1;
-  for (let y = 0; y < h; y++) {
-    const t = (y / Math.max(1, h - 1)) * n;
-    const i = Math.min(n - 1, Math.floor(t));
-    const f = t - i;
-    for (let x = 0; x < w; x++) {
-      const threshold = (BAYER4[((y + y0) & 3) * 4 + ((x + x0) & 3)] + 0.5) / 16;
-      px(ctx, x0 + x, y0 + y, f > threshold ? stops[i + 1] : stops[i]);
-    }
-  }
-}
-
-const SKIES: Record<TimeOfDay, ColorName[]> = {
-  morning: ['blue', 'sky', 'ice', 'cream'],
-  day: ['blue', 'sky', 'sky', 'ice'],
-  evening: ['night', 'plum', 'red', 'ember'],
-  night: ['ink', 'night', 'navy', 'slate'],
-};
-
-/** Silhouette line from 1D value noise. */
-function ridge(rng: Rng, w: number, base: number, amp: number, step: number): number[] {
-  const pts: number[] = [];
-  let v = rng.next();
-  const knots: number[] = [];
-  for (let i = 0; i <= Math.ceil(w / step) + 1; i++) knots.push(rng.next());
-  for (let x = 0; x < w; x++) {
-    const k = x / step;
-    const i = Math.floor(k);
-    const f = k - i;
-    const s = f * f * (3 - 2 * f);
-    v = knots[i] * (1 - s) + knots[i + 1] * s;
-    pts.push(Math.round(base - v * amp));
-  }
-  return pts;
-}
-
-function fillBelow(ctx: Ctx, line: number[], bottom: number, c: ColorName) {
-  for (let x = 0; x < line.length; x++) px(ctx, x, line[x], c, 1, bottom - line[x]);
-}
-
-interface SceneOpts {
-  scene: string;
-  time: TimeOfDay;
-  weather: Weather;
-  seed?: string;
-}
-
-export function drawScene(ctx: Ctx, o: SceneOpts): void {
-  const W = SCENE_W, H = SCENE_H;
-  const night = o.scene.endsWith('_night') || o.time === 'night';
-  const time: TimeOfDay = night ? 'night' : o.time;
-  const kind = o.scene.replace(/_night$/, '');
-  const rng = new Rng(hash(o.scene + (o.seed ?? '')));
-  const horizon = 52;
-
-  // sky
-  let sky = SKIES[time];
-  if (o.weather === 'storm' || o.weather === 'rain') sky = night ? ['ink', 'night', 'slate', 'stone'] : ['slate', 'stone', 'ash', 'mist'];
-  if (o.weather === 'fog') sky = night ? ['night', 'slate', 'stone', 'ash'] : ['ash', 'mist', 'mist', 'bone'];
-  if (o.weather === 'ash' || kind === 'volcano') sky = night ? ['ink', 'blood', 'red', 'ember'] : ['slate', 'stone', 'tan', 'orange'];
-  if (o.weather === 'snow') sky = night ? ['ink', 'navy', 'blue', 'stone'] : ['stone', 'mist', 'bone', 'parchment'];
-  ditherBands(ctx, 0, 0, W, horizon + 6, sky);
-
-  if (night && (o.weather === 'clear' || o.weather === 'snow')) {
-    for (let i = 0; i < 28; i++) px(ctx, rng.int(0, W - 1), rng.int(0, horizon - 14), rng.chance(30) ? 'gold' : 'bone');
-    px(ctx, 122, 10, 'bone', 6, 6);
-    px(ctx, 121, 11, 'bone', 8, 4);
-    px(ctx, 124, 11, 'mist', 2, 2);
-  } else if (time === 'morning' || time === 'day') {
-    if (o.weather === 'clear') {
-      const sx = time === 'morning' ? 28 : 110;
-      const sy = time === 'morning' ? horizon - 12 : 12;
-      px(ctx, sx, sy, 'gold', 8, 6);
-      px(ctx, sx + 1, sy - 1, 'gold', 6, 8);
-    }
-  } else if (time === 'evening' && o.weather === 'clear') {
-    px(ctx, 70, horizon - 6, 'orange', 12, 6);
-    px(ctx, 71, horizon - 7, 'gold', 10, 4);
-  }
-
-  // landscape
-  const far: ColorName = night ? 'night' : time === 'evening' ? 'plum' : 'stone';
-  const mid: ColorName = night ? 'ink' : 'slate';
-  switch (kind) {
-    case 'moor': {
-      fillBelow(ctx, ridge(rng, W, horizon - 2, 6, 14), horizon + 2, far);
-      // dead trees on the far bank
-      for (let i = 0; i < 5; i++) {
-        const x = rng.int(4, W - 6);
-        px(ctx, x, horizon - 12, mid, 1, 12);
-        px(ctx, x - 2, horizon - 9, mid, 2, 1);
-        px(ctx, x + 1, horizon - 7, mid, 3, 1);
-      }
-      ditherBands(ctx, 0, horizon, W, H - horizon, night ? ['night', 'ink', 'ink'] : ['ash', 'slate', 'night']);
-      // water reflections
-      for (let i = 0; i < 18; i++) px(ctx, rng.int(0, W - 8), rng.int(horizon + 4, H - 4), night ? 'navy' : 'stone', rng.int(3, 9), 1);
-      // reeds in the foreground
-      for (let x = 0; x < W; x += rng.int(1, 3)) {
-        if (rng.chance(45)) {
-          const h = rng.int(4, 16);
-          px(ctx, x, H - h, night ? 'pine' : 'moss', 1, h);
-          if (rng.chance(30)) px(ctx, x, H - h - 2, night ? 'bark' : 'wood', 1, 2);
-        }
-      }
-      break;
-    }
-    case 'forest': {
-      fillBelow(ctx, ridge(rng, W, horizon - 4, 8, 20), H, night ? 'night' : 'pine');
-      for (let i = 0; i < 16; i++) {
-        const x = rng.int(-4, W);
-        const h = rng.int(20, 44);
-        const base = rng.int(horizon + 6, H + 6);
-        for (let y = 0; y < h; y++) {
-          const half = Math.floor((y / h) * 7) + 1;
-          px(ctx, x - half, base - h + y, night ? 'ink' : rng.chance(10) ? 'green' : 'pine', half * 2 + 1, 1);
-        }
-        px(ctx, x, base, night ? 'ink' : 'bark', 1, 4);
-      }
-      ditherBands(ctx, 0, H - 10, W, 10, night ? ['ink', 'ink'] : ['pine', 'ink']);
-      break;
-    }
-    case 'snow': {
-      fillBelow(ctx, ridge(rng, W, horizon - 6, 22, 26), H, night ? 'navy' : 'mist');
-      fillBelow(ctx, ridge(rng, W, horizon - 2, 10, 18), H, night ? 'blue' : 'bone');
-      ditherBands(ctx, 0, horizon + 6, W, H - horizon - 6, night ? ['blue', 'navy'] : ['parchment', 'ice']);
-      for (let i = 0; i < 8; i++) {
-        const x = rng.int(0, W);
-        px(ctx, x, rng.int(horizon + 10, H - 6), night ? 'navy' : 'ice', rng.int(6, 16), 1);
-      }
-      break;
-    }
-    case 'volcano': {
-      const peak = ridge(rng, W, horizon, 26, 40);
-      fillBelow(ctx, peak, H, night ? 'ink' : 'night');
-      const top = peak.indexOf(Math.min(...peak));
-      for (let y = 0; y < 18; y++) px(ctx, top - 1 + rng.int(-1, 1), peak[top] + y, y < 6 ? 'gold' : 'ember', 2, 1);
-      fillBelow(ctx, ridge(rng, W, horizon + 14, 8, 12), H, 'slate');
-      for (let i = 0; i < 10; i++) px(ctx, rng.int(0, W - 10), rng.int(horizon + 16, H - 2), rng.chance(50) ? 'blood' : 'red', rng.int(4, 10), 1);
-      break;
-    }
-    case 'ashland': {
-      fillBelow(ctx, ridge(rng, W, horizon, 4, 30), H, night ? 'night' : 'stone');
-      // ruined towers of Aldenfall
-      for (let i = 0; i < 6; i++) {
-        const x = 20 + i * 22 + rng.int(-4, 4);
-        const h = rng.int(10, 30);
-        px(ctx, x, horizon - h, mid, rng.int(4, 7), h);
-        if (rng.chance(60)) px(ctx, x + 1, horizon - h - 3, mid, 2, 3);
-      }
-      ditherBands(ctx, 0, horizon + 2, W, H - horizon - 2, night ? ['night', 'ink'] : ['ash', 'stone', 'slate']);
-      break;
-    }
-    case 'fields':
-    case 'road':
-    default: {
-      fillBelow(ctx, ridge(rng, W, horizon - 2, 10, 30), H, night ? 'night' : time === 'evening' ? 'plum' : 'green');
-      fillBelow(ctx, ridge(rng, W, horizon + 8, 8, 22), H, night ? 'ink' : 'moss');
-      ditherBands(ctx, 0, horizon + 14, W, H - horizon - 14, night ? ['ink', 'ink'] : ['moss', 'green', 'pine']);
-      // road narrowing to the horizon
-      for (let y = horizon + 10; y < H; y++) {
-        const t = (y - horizon - 10) / (H - horizon - 10);
-        const half = Math.round(2 + t * 26);
-        const cx = 80 + Math.round(Math.sin(t * 2.2) * 10);
-        px(ctx, cx - half, y, night ? 'bark' : 'straw', half * 2, 1);
-        if (rng.chance(25)) px(ctx, cx - half + rng.int(0, half * 2), y, night ? 'umber' : 'wood');
-      }
-      // hedges
-      for (let i = 0; i < 6; i++) px(ctx, rng.int(0, W - 20), rng.int(horizon + 10, horizon + 24), night ? 'ink' : 'pine', rng.int(8, 22), 3);
-      break;
-    }
-  }
-
-  // weather overlay
-  const wr = new Rng(hash(o.weather + o.scene));
+/** Weather particles, 1 px like the art. `t` in ms; t = 0 gives a still image. */
+export function drawWeather(ctx: CanvasRenderingContext2D, o: SceneOpts, t: number, w = SCENE_W, h = SCENE_H): void {
+  const { night } = resolve(o);
+  const rng = new Rng(hash(o.weather + o.scene));
+  const px = (x: number, y: number, c: ColorName, alpha = 1) => {
+    ctx.globalAlpha = alpha;
+    ctx.fillStyle = COLORS[c];
+    ctx.fillRect(Math.round(x), Math.round(y), 1, 1);
+  };
+  const wrap = (v: number, m: number) => ((v % m) + m) % m;
+  ctx.save();
   if (o.weather === 'rain' || o.weather === 'storm') {
-    const n = o.weather === 'storm' ? 140 : 70;
+    const n = o.weather === 'storm' ? 160 : 90;
     for (let i = 0; i < n; i++) {
-      const x = wr.int(0, W), y = wr.int(-4, H);
-      for (let k = 0; k < 4; k++) px(ctx, x - k, y + k * 2, night ? 'stone' : 'ice');
+      const x0 = rng.int(0, w + 40), y0 = rng.int(0, h), speed = 0.28 + rng.next() * 0.12;
+      const y = wrap(y0 + t * speed, h + 12) - 6;
+      const x = wrap(x0 - (y - y0) * 0.35, w + 40) - 20;
+      for (let k = 0; k < 4; k++) px(x - k * 0.5, y + k, night ? 'stone' : 'ice', 0.55);
+    }
+    if (o.weather === 'storm' && t > 0 && wrap(t, 7000) < 90) {
+      ctx.globalAlpha = 0.35;
+      ctx.fillStyle = COLORS.parchment;
+      ctx.fillRect(0, 0, w, h);
     }
   } else if (o.weather === 'snow') {
-    for (let i = 0; i < 90; i++) px(ctx, wr.int(0, W - 1), wr.int(0, H - 1), 'parchment');
+    for (let i = 0; i < 110; i++) {
+      const x0 = rng.int(0, w), y0 = rng.int(0, h), speed = 0.015 + rng.next() * 0.02, sway = rng.next() * 6;
+      const y = wrap(y0 + t * speed, h + 4) - 2;
+      px(wrap(x0 + Math.sin(t / 900 + i) * sway, w), y, 'parchment', rng.chance(30) ? 0.6 : 0.95);
+    }
   } else if (o.weather === 'ash') {
-    for (let i = 0; i < 70; i++) px(ctx, wr.int(0, W - 1), wr.int(0, H - 1), wr.chance(20) ? 'ember' : 'ash');
+    for (let i = 0; i < 80; i++) {
+      const x0 = rng.int(0, w), y0 = rng.int(0, h), speed = 0.008 + rng.next() * 0.015;
+      const ember = rng.chance(18);
+      px(wrap(x0 + t * 0.01 + Math.sin(t / 1100 + i) * 3, w), wrap(y0 + t * speed, h), ember ? 'ember' : 'ash', ember ? 0.9 : 0.7);
+    }
   } else if (o.weather === 'fog') {
-    for (let y = horizon - 8; y < H; y++) {
-      for (let x = 0; x < W; x++) {
-        const band = Math.sin(y * 0.35 + x * 0.04) * 0.5 + 0.5;
-        if (band > 0.55 && BAYER4[(y & 3) * 4 + (x & 3)] < 6) px(ctx, x, y, night ? 'stone' : 'bone');
+    // soft drifting banks: rows with smoothly varying alpha, no dithering
+    const drift = t * 0.006;
+    ctx.fillStyle = COLORS[night ? 'stone' : 'bone'];
+    for (let y = Math.floor(h * 0.3); y < h; y++) {
+      const depth = (y - h * 0.3) / (h * 0.7);
+      for (let x = 0; x < w; x += 6) {
+        const v = Math.sin(y * 0.11 + (x + drift) * 0.021) + Math.sin(y * 0.05 - (x - drift * 0.6) * 0.013);
+        const a = Math.max(0, v - 0.2) * 0.1 * (0.4 + depth);
+        if (a <= 0.01) continue;
+        ctx.globalAlpha = Math.min(0.28, a);
+        ctx.fillRect(x, y, 6, 1);
       }
     }
   }
+  ctx.restore();
+}
+
+/** Still scene for cards and the title. */
+export function drawScene(ctx: CanvasRenderingContext2D, o: SceneOpts, w = SCENE_W, h = SCENE_H): void {
+  drawSceneBase(ctx, o, w, h, 'card');
+  drawSceneFx(ctx, o, 0, w, h, 'card');
+  drawWeather(ctx, o, 0, w, h);
 }

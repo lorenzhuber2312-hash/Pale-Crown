@@ -1,0 +1,80 @@
+{
+ "width": 480,
+ "height": 270,
+ "source": {
+  "url": "https://opengameart.org/sites/default/files/pixel-art-fantasy-2d-battlegrounds.zip",
+  "author": "CraftPix.net 2D Game Assets",
+  "page": "https://opengameart.org/content/pixel-art-fantasy-game-battlegrounds",
+  "license": "OGA-BY 3.0",
+  "variant": "Pale",
+  "scale": 4
+ },
+ "scenes": {
+  "fields": {
+   "file": "fields.png",
+   "stage": {
+    "x": 105
+   },
+   "fx": []
+  },
+  "moor": {
+   "file": "moor.png",
+   "stage": {
+    "x": 105
+   },
+   "fx": [
+    {
+     "kind": "fireflies",
+     "file": "moor-fireflies.png"
+    }
+   ]
+  },
+  "forest": {
+   "file": "forest.png",
+   "stage": {
+    "x": 105
+   },
+   "fx": [
+    {
+     "kind": "fireflies",
+     "file": "forest-fireflies.png"
+    }
+   ]
+  },
+  "road": {
+   "file": "road.png",
+   "stage": {
+    "x": 105
+   },
+   "fx": []
+  },
+  "ashland": {
+   "file": "ashland.png",
+   "stage": {
+    "x": 105
+   },
+   "fx": []
+  },
+  "snow": {
+   "file": "snow.png",
+   "stage": {
+    "x": 105
+   },
+   "fx": []
+  },
+  "volcano": {
+   "file": "volcano.png",
+   "stage": {
+    "x": 105
+   },
+   "fx": []
+  },
+  "hall": {
+   "file": "hall.png",
+   "stage": {
+    "x": 105
+   },
+   "fx": []
+  }
+ }
+}

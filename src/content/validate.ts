@@ -24,14 +24,16 @@ const COST_KEYS = ['gold', 'mana', 'item'];
 const EFFECT_KEYS: Record<string, string[]> = {
   hp: [], mana: [], gold: [], xp: [], item: ['count'], removeItem: ['count'], flag: [], clearFlag: [],
   combat: [], companion: [], removeCompanion: [], travel: [], time: [], rest: [], journal: [], chain: [],
-  unlockSlot: [], bagSlots: [], score: ['reason'], achievement: [], learnSkill: [], shop: [], forge: [],
+  unlockSlot: [], bagSlots: [], score: ['reason'], achievement: [], learnSkill: [], shop: [], forge: [], purify: [],
   secret: [], strandFail: [], hold: [], endRun: [],
 };
 const CONFIG_KEYS = ['eventsBetweenStages', 'sideStrandsPerRun', 'strandMix', 'recentBlock', 'bagSlots', 'pointsPerLevel', 'startFreePoints', 'maxLevel', 'statCap', 'weatherChangeEvery', 'earlyDangerChance'];
 /** highest stat value a hero can plausibly reach (cap + gear) */
 const MAX_REACHABLE_STAT = 45;
 
-export function validateContent(c: Content): Finding[] {
+/** spriteParts: keys of assets/sprites/manifest.json `parts` (e.g. "weapon:spear:m"); checks item sprites when given. */
+export function validateContent(c: Content, spriteParts?: Iterable<string>): Finding[] {
+  const parts = spriteParts ? new Set(spriteParts) : null;
   const out: Finding[] = [];
   const err = (file: string, where: string, message: string) => out.push({ level: 'error', file, where, message });
   const warn = (file: string, where: string, message: string) => out.push({ level: 'warning', file, where, message });
@@ -301,6 +303,10 @@ export function validateContent(c: Content): Finding[] {
     if (it.consumable && !it.use) warn(f, w, 'Verbrauchsgut ohne use-Effekte');
     checkEffects(it.use, f, `${w} → use`);
     if (!it.story && it.price === undefined) warn(f, w, 'kein price');
+    if (it.sprite && parts) {
+      if (!it.slot) warn(f, w, 'sprite ohne slot wird nie gezeigt');
+      else if (!parts.has(`${it.slot}:${it.sprite}:m`)) err(f, w, `Sprite "${it.sprite}" fehlt für Platz ${it.slot} (tools/sprites.yaml)`);
+    }
   }
 
   for (const sk of Object.values(c.skills)) {

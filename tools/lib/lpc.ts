@@ -101,6 +101,8 @@ export const HERO_LAYOUT: [string, number][] = [
   ...Array.from({ length: 13 }, (_, i) => ['shoot', i] as [string, number]),
   ...[0, 1, 2, 3, 4, 5, 6].map((i) => ['spellcast', i] as [string, number]),
   ...[0, 1, 2, 3, 4, 5].map((i) => ['hurt', i] as [string, number]),
+  // facing the viewer (walk frame 0 of the south row): source for portraits
+  ['front', 0],
 ];
 
 export const HERO_TAGS = [
@@ -114,12 +116,14 @@ export const HERO_TAGS = [
   { name: 'hit', from: 0, to: 0 },
   { name: 'block', from: 16, to: 16 },
   { name: 'dodge', from: 1, to: 8 },
+  { name: 'portrait', from: 49, to: 49 },
 ];
 
 const ANIM_MS: Record<string, number> = { walk: 80, slash: 75, thrust: 70, shoot: 55, spellcast: 90, hurt: 130 };
-export const HERO_DURATIONS = HERO_LAYOUT.map(([a], i) => (i === 0 ? 500 : ANIM_MS[a]));
+export const HERO_DURATIONS = HERO_LAYOUT.map(([a], i) => (i === 0 ? 500 : ANIM_MS[a] ?? 500));
 
 const EAST_ROW = 3;
+const SOUTH_ROW = 2;
 const FALLBACK: Record<string, string[]> = {
   shoot: ['thrust', 'spellcast', 'slash', 'walk'],
   spellcast: ['thrust', 'shoot', 'slash', 'walk'],
@@ -267,7 +271,8 @@ export async function buildPart(part: Part, bodyType: string): Promise<LayerShee
     const files: string[] = [];
     const ca = layer.custom_animation;
     if (ca) {
-      if (ca.startsWith('walk')) continue; // we use the standard walk
+      // oversize walk sheets (bows): only needed when the part has no standard walk of its own
+      if (ca.startsWith('walk') && defLayers(def).some((l) => !l.custom_animation && firstExisting([`${layerPath(l, bodyType)}walk/${variant}.png`, `${layerPath(l, bodyType)}walk.png`]))) continue;
       const anim = custom[ca];
       if (!anim) continue;
       const file = firstExisting([`${base}${variant}.png`, `${base.replace(/\/$/, '')}.png`]);
@@ -303,6 +308,11 @@ export async function buildPart(part: Part, bodyType: string): Promise<LayerShee
           sheet.blit(src, li * LPC_FRAME, row * LPC_FRAME, LPC_FRAME, LPC_FRAME, target * HERO_FRAME + off, off);
           found.set(a, Math.max(found.get(a) ?? 0, li + 1));
         });
+        if (a === 'walk' && rows >= 4) {
+          const front = HERO_LAYOUT.findIndex(([la]) => la === 'front');
+          const off = (HERO_FRAME - LPC_FRAME) / 2;
+          sheet.blit(src, 0, SOUTH_ROW * LPC_FRAME, LPC_FRAME, LPC_FRAME, front * HERO_FRAME + off, off);
+        }
       }
       // clothes without an animation borrow the closest one, so nobody fights naked; weapons simply vanish
       if (!part.def.startsWith('weapons/')) {

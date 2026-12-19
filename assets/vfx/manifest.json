@@ -1,0 +1,162 @@
+{
+ "sources": {
+  "magic": {
+   "url": "https://opengameart.org/sites/default/files/magic_pack.zip",
+   "page": "https://opengameart.org/content/extended-lpc-magic-pack",
+   "author": "daneeklu",
+   "license": "CC-BY-SA 3.0 / GPL 3.0",
+   "dir": "magic_pack/sheets"
+  },
+  "effects": {
+   "url": "https://opengameart.org/sites/default/files/effects_5.png",
+   "page": "https://opengameart.org/content/lpc-items-and-game-effects",
+   "author": "Tuomo Untinen (Reemax)",
+   "license": "CC-BY-SA 3.0 / GPL 2.0 / GPL 3.0"
+  }
+ },
+ "effects": {
+  "ice_shield": {
+   "file": "ice_shield.png",
+   "w": 76,
+   "h": 76,
+   "frames": 16,
+   "ms": 45,
+   "anchor": [
+    44,
+    41
+   ]
+  },
+  "guard_shell": {
+   "file": "guard_shell.png",
+   "w": 72,
+   "h": 76,
+   "frames": 16,
+   "ms": 45,
+   "anchor": [
+    44,
+    40
+   ]
+  },
+  "lightning": {
+   "file": "lightning.png",
+   "w": 109,
+   "h": 107,
+   "frames": 16,
+   "ms": 55,
+   "anchor": [
+    56,
+    64
+   ]
+  },
+  "frost": {
+   "file": "frost.png",
+   "w": 112,
+   "h": 99,
+   "frames": 16,
+   "ms": 55,
+   "anchor": [
+    58,
+    58
+   ]
+  },
+  "fire": {
+   "file": "fire.png",
+   "w": 120,
+   "h": 115,
+   "frames": 16,
+   "ms": 55,
+   "anchor": [
+    58,
+    60
+   ]
+  },
+  "wind": {
+   "file": "wind.png",
+   "w": 66,
+   "h": 74,
+   "frames": 16,
+   "ms": 50,
+   "anchor": [
+    35,
+    13
+   ]
+  },
+  "water": {
+   "file": "water.png",
+   "w": 115,
+   "h": 99,
+   "frames": 16,
+   "ms": 55,
+   "anchor": [
+    58,
+    57
+   ]
+  },
+  "sparkle": {
+   "file": "sparkle.png",
+   "w": 31,
+   "h": 32,
+   "frames": 6,
+   "ms": 45,
+   "anchor": [
+    15,
+    16
+   ]
+  },
+  "hit": {
+   "file": "hit.png",
+   "w": 32,
+   "h": 32,
+   "frames": 3,
+   "ms": 60,
+   "anchor": [
+    16,
+    16
+   ]
+  },
+  "smoke": {
+   "file": "smoke.png",
+   "w": 31,
+   "h": 32,
+   "frames": 4,
+   "ms": 90,
+   "anchor": [
+    15,
+    16
+   ]
+  },
+  "rays": {
+   "file": "rays.png",
+   "w": 29,
+   "h": 32,
+   "frames": 7,
+   "ms": 60,
+   "anchor": [
+    14,
+    16
+   ]
+  },
+  "storm": {
+   "file": "storm.png",
+   "w": 32,
+   "h": 32,
+   "frames": 6,
+   "ms": 60,
+   "anchor": [
+    16,
+    16
+   ]
+  },
+  "flame": {
+   "file": "flame.png",
+   "w": 29,
+   "h": 32,
+   "frames": 5,
+   "ms": 80,
+   "anchor": [
+    16,
+    16
+   ]
+  }
+ }
+}

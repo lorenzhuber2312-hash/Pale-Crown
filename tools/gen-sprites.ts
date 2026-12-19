@@ -191,6 +191,8 @@ interface Config {
   hair: Record<string, Part[]>;
   feature: Record<string, Part[]>;
   armor: Record<string, Part[]>;
+  head: Record<string, Part[]>;
+  cloak: Record<string, Part[]>;
   weapon: Record<string, Part[]>;
   offhand: Record<string, Part[]>;
   enemies: Record<string, { parts: Part[] }>;
@@ -273,7 +275,7 @@ async function main() {
     { kind: 'base', id: 'clothes', parts: cfg.base.clothes, bts: ['m', 'f'] },
     ...Object.entries(cfg.hair).map(([id, parts]) => ({ kind: 'hair', id, parts, bts: ['m', 'f'] as Bt[], recolor: 'hair' as const })),
     ...Object.entries(cfg.feature).map(([id, parts]) => ({ kind: 'feature', id, parts, bts: ['m', 'f'] as Bt[], recolor: 'hair' as const })),
-    ...(['armor', 'weapon', 'offhand'] as const).flatMap((kind) =>
+    ...(['armor', 'head', 'cloak', 'weapon', 'offhand'] as const).flatMap((kind) =>
       Object.entries(cfg[kind]).map(([id, parts]) => ({ kind, id, parts, bts: ['m', 'f'] as Bt[] }))),
   ];
 
@@ -396,16 +398,25 @@ function preview(sheets: OutSheet[], parts: Record<string, string[]>) {
   const { content } = loadContent();
   const cfg = parse(readFileSync(join(ROOT, 'tools', 'sprites.yaml'), 'utf8')) as Config;
   const pal = loadPalettes();
-  const pick = [0, 4, 10, 12, 13, 26, 30, 38, 40, 44, 48];
-  const heroes = ['arnulf', 'runa', 'oda', 'bertram', 'gesa', 'hilke', 'siegmar'];
+  const pick = [49, 0, 4, 10, 12, 13, 26, 30, 38, 40, 44, 48];
+  const heroes = ['arnulf', 'runa', 'oda', 'bertram', 'gesa', 'hilke', 'siegmar', 'alwine', 'arnulf', 'runa', 'bertram', 'gesa'];
+  // class start gear first, then test loadouts with the other gear parts
+  const loadouts: string[][] = [
+    ...Object.values(content.classes).map((cls) => cls.startItems.map((id) => content.items[id]).filter((it) => it?.sprite && it.slot).map((g) => `${g!.slot}:${g!.sprite}`)),
+    ['armor:plate', 'head:bascinet', 'weapon:sword_warden', 'offhand:shield_kite', 'cloak:cape_crimson'],
+    ['armor:chainmail', 'head:kettle', 'weapon:axe_war', 'offhand:shield_heater'],
+    ['armor:ashen_robe', 'head:hood_grey', 'weapon:staff_crystal', 'cloak:cape_tattered'],
+    ['armor:jerkin', 'head:horned', 'weapon:spear'],
+    ['armor:cloak_dark', 'weapon:scythe', 'cloak:cape_tattered'],
+    ['armor:gambeson', 'weapon:bow_recurve', 'head:kettle'],
+    ['armor:robe', 'weapon:staff_gnarled', 'weapon:sword_arming'].slice(0, 2),
+  ];
   const rows: Rgba[] = [];
-  Object.values(content.classes).forEach((cls, i) => {
-    const h = content.heroes[heroes[i]];
+  loadouts.forEach((gear, i) => {
+    const h = content.heroes[heroes[i % heroes.length]];
     const bt: Bt = h.gender === 'f' ? 'f' : 'm';
-    const gear = cls.startItems.map((id) => content.items[id]).filter((it) => it?.sprite && it.slot);
     const keys = ['base:body', 'base:head', h.look.hair !== 'bald' ? `hair:${h.look.hair}` : '', h.look.feature ? `feature:${h.look.feature}` : '',
-      gear.some((g) => g!.slot === 'armor') ? '' : 'base:clothes',
-      ...gear.map((g) => `${g!.slot}:${g!.sprite}`)].filter(Boolean);
+      gear.some((g) => g.startsWith('armor:')) ? '' : 'base:clothes', ...gear].filter(Boolean);
     const layers = keys.flatMap((k) => parts[`${k}:${bt}`] ?? []).map((n) => sheets.find((s) => s.name === n)!).map((s) => {
       const img = new Rgba(s.img.w, s.img.h, new Uint8Array(s.img.data));
       if (s.recolor) {

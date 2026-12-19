@@ -174,6 +174,57 @@ try {
     await page.locator('.hud-portrait').click();
     await shot('11-sheet');
     await page.getByRole('button', { name: 'Zurück' }).click();
+
+    // inventory: overflowing bag blocks the run, compare + equip, curse lock, purify, discard
+    await page.evaluate(() => {
+      type E = { item: string; count: number };
+      const app = (window as unknown as { app: { c: { items: Record<string, { story?: boolean }> }; session: { run: { outcome?: unknown; hero: { bag: E[]; bagSize: number; unlockedSlots: string[] } } } } }).app;
+      const hero = app.session.run.hero;
+      for (const s of ['head', 'cloak']) if (!hero.unlockedSlots.includes(s)) hero.unlockedSlots.push(s);
+      for (const id of ['horned_helm', 'gravedigger_scythe', 'purifying_water', 'crimson_mantle', 'plate_harness', 'moonsilver_ring', 'greater_healing']) hero.bag.push({ item: id, count: 1 });
+      const used = () => hero.bag.filter((e) => !app.c.items[e.item]?.story).length;
+      while (used() <= hero.bagSize) hero.bag.push({ item: 'wide_belt', count: 1 });
+      app.session.run.outcome = undefined;
+    });
+    await page.getByRole('button', { name: 'Menü' }).click();
+    await tap(/Fortsetzen/);
+    await page.locator('.warn-box').waitFor();
+    await shot('22-overflow');
+    await tap('Tasche ordnen');
+    await shot('23-bag');
+    const openItem = async (name: string) => { await page.locator('.item-row', { hasText: name }).first().click(); await page.locator('.item-sheet').waitFor(); };
+    const act = async (label: string) => { await page.locator('.item-sheet').getByRole('button', { name: label, exact: true }).click(); await page.waitForTimeout(150); };
+    await openItem('Hörnerhelm');
+    await shot('24-item-compare');
+    await act('Anlegen');
+    await openItem('Blutroter Mantel');
+    await act('Anlegen');
+    await openItem('Sense des Totengräbers');
+    await act('Anlegen');
+    await page.getByRole('tab', { name: 'Ausrüstung' }).click();
+    await page.waitForTimeout(300);
+    await shot('25-gear');
+    await openItem('Sense des Totengräbers');
+    await shot('26-cursed');
+    await page.locator('.item-sheet').getByRole('button', { name: 'Schließen' }).click();
+    await page.getByRole('tab', { name: /Tasche/ }).click();
+    await openItem('Läuterwasser');
+    await act('Benutzen');
+    await page.getByRole('tab', { name: 'Ausrüstung' }).click();
+    await openItem('Sense des Totengräbers');
+    if (await page.locator('.item-sheet').getByRole('button', { name: 'Ablegen' }).isDisabled()) throw new Error('purify did not lift the curse');
+    await page.locator('.item-sheet').getByRole('button', { name: 'Schließen' }).click();
+    await page.getByRole('tab', { name: /Tasche/ }).click();
+    while (await page.locator('.warn-box').count()) {
+      await openItem('Breiter Ledergürtel');
+      await act('Wegwerfen');
+      await page.locator('.dialog').getByRole('button', { name: 'Wegwerfen' }).click();
+      await page.waitForTimeout(100);
+    }
+    await page.getByRole('tab', { name: /Werte/ }).click();
+    await shot('27-skills');
+    await page.getByRole('button', { name: 'Zurück' }).click();
+    await page.locator('.option').first().waitFor();
     await page.getByRole('button', { name: 'Tagebuch' }).click();
     await shot('12-journal');
     await page.getByRole('button', { name: 'Zurück' }).click();

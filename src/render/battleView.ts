@@ -1,9 +1,10 @@
 // Battle canvas: side view, hero left, enemies right. Draws sprites, VFX, damage numbers and defense cues.
 // Knows nothing about rules: the battle screen tells it what to animate.
 import { createPixelView, type PixelView } from './pixelCanvas.ts';
-import { drawScene, SCENE_W } from './scenes.ts';
+import { drawSceneBase, drawSceneFx, drawWeather, type SceneOpts } from './scenes.ts';
 import { COLORS, type ColorName } from './palette.ts';
 import { drawFrame, frameAt, tagDuration, type Sheet } from './sprites.ts';
+import { drawVfx, VFX } from './vfx.ts';
 
 /** Visual height of a sprite: feet to the top of frame 0. */
 function spriteHeight(sheet: Sheet): number {
@@ -30,9 +31,9 @@ function drawFlash(ctx: CanvasRenderingContext2D, sheet: Sheet, frame: number, x
 }
 import type { DefensePlan, Quality } from '../engine/combat/defense.ts';
 
-export const BATTLE_W = 216;
-export const BATTLE_H = 156;
-const GROUND = 140;
+export const BATTLE_W = 270;
+export const BATTLE_H = 180;
+const GROUND = 166;
 
 export interface Actor {
   sheet: Sheet | null;
@@ -70,12 +71,16 @@ interface Particle {
   gravity?: number;
 }
 
-interface Floater {
-  text: string;
+interface Effect {
+  name: string;
   x: number;
   y: number;
+  flip: boolean;
   born: number;
-  color: ColorName;
+  from: number;
+  to: number;
+  ms: number;
+  resolve: () => void;
 }
 
 interface Projectile {
@@ -104,15 +109,6 @@ export interface Cue {
   pressed: boolean;
 }
 
-// 3×5 digit font for damage numbers
-const DIGITS: Record<string, string[]> = {
-  '0': ['111', '101', '101', '101', '111'], '1': ['010', '110', '010', '010', '111'], '2': ['111', '001', '111', '100', '111'],
-  '3': ['111', '001', '011', '001', '111'], '4': ['101', '101', '111', '001', '001'], '5': ['111', '100', '111', '001', '111'],
-  '6': ['111', '100', '111', '101', '111'], '7': ['111', '001', '010', '010', '010'], '8': ['111', '101', '111', '101', '111'],
-  '9': ['111', '101', '111', '001', '111'], '+': ['000', '010', '111', '010', '000'], '-': ['000', '000', '111', '000', '000'],
-  '!': ['010', '010', '010', '000', '010'],
-};
-
 const now = () => performance.now();
 const sleep = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
 
@@ -123,7 +119,10 @@ export class BattleView {
   cue: Cue | null = null;
   private bg: HTMLCanvasElement;
   private particles: Particle[] = [];
-  private floaters: Floater[] = [];
+  private effects: Effect[] = [];
+  /** canvas plus an HTML layer for numbers, sized to the canvas */
+  readonly frame: HTMLDivElement;
+  private overlay: HTMLDivElement;
   private projectiles: Projectile[] = [];
   private slashes: Slash[] = [];
   private raf = 0;
@@ -131,25 +130,21 @@ export class BattleView {
   private dimUntil = 0;
   running = false;
 
-  constructor(scene: Parameters<typeof drawScene>[1]) {
+  private scene: SceneOpts;
+
+  constructor(scene: SceneOpts) {
     this.view = createPixelView(BATTLE_W, BATTLE_H, 'battle-view');
-    // backdrop: event scene cropped to the centre, plus a darker ground strip
+    this.scene = scene;
+    this.frame = document.createElement('div');
+    this.frame.className = 'battle-frame';
+    this.overlay = document.createElement('div');
+    this.overlay.className = 'battle-float';
+    this.frame.append(this.view.canvas, this.overlay);
+    // backdrop: the ground part of the scene art at 1:1, graded once; fx and weather are drawn per frame
     this.bg = document.createElement('canvas');
     this.bg.width = BATTLE_W;
     this.bg.height = BATTLE_H;
-    const g = this.bg.getContext('2d')!;
-    const tmp = document.createElement('canvas');
-    tmp.width = SCENE_W;
-    tmp.height = 90;
-    drawScene(tmp.getContext('2d')!, scene);
-    g.imageSmoothingEnabled = false;
-    // scene doubled: 108×78 of the 160×90 card art (bottom-aligned) fills the view
-    const sw = BATTLE_W / 2, sh = BATTLE_H / 2;
-    g.drawImage(tmp, (SCENE_W - sw) / 2, 90 - sh, sw, sh, 0, 0, BATTLE_W, BATTLE_H);
-    g.fillStyle = COLORS.ink;
-    g.globalAlpha = 0.3;
-    g.fillRect(0, GROUND - 14, BATTLE_W, BATTLE_H - GROUND + 14);
-    g.globalAlpha = 1;
+    drawSceneBase(this.bg.getContext('2d')!, scene, BATTLE_W, BATTLE_H, 'battle');
   }
 
   setActors(hero: { sheet: Sheet | null; hp: number; maxHp: number }, enemies: { sheet: Sheet | null; hp: number; maxHp: number }[]) {
@@ -157,8 +152,8 @@ export class BattleView {
       sheet, color, baseX: x, baseY: y, x, y, flip, tag: 'idle', tagStart: now() - Math.random() * 800, loop: true,
       flashUntil: 0, shakeUntil: 0, dead: false, alpha: 1, hp, maxHp, showBar, height: sheet ? spriteHeight(sheet) : 40,
     });
-    this.hero = mk(hero.sheet, 52, GROUND, false, 'peach', hero.hp, hero.maxHp, false);
-    const slots: [number, number][][] = [[[158, GROUND]], [[146, GROUND - 8], [186, GROUND + 4]], [[136, GROUND - 10], [188, GROUND - 6], [164, GROUND + 6]]];
+    this.hero = mk(hero.sheet, 68, GROUND, false, 'peach', hero.hp, hero.maxHp, false);
+    const slots: [number, number][][] = [[[200, GROUND]], [[184, GROUND - 8], [234, GROUND + 4]], [[172, GROUND - 10], [236, GROUND - 6], [206, GROUND + 6]]];
     const pos = slots[Math.min(enemies.length, 3) - 1];
     this.enemies = enemies.map((e, i) => mk(e.sheet, pos[i][0], pos[i][1], true, 'mist', e.hp, e.maxHp, true));
   }
@@ -210,9 +205,26 @@ export class BattleView {
     if (heavy) this.shakeScreenUntil = now() + 180;
   }
 
+  /** Floating number in the UI pixel font above an actor. */
   number(a: Actor, value: number | string, color: ColorName) {
     const [x, y] = this.center(a);
-    this.floaters.push({ text: String(value), x: x + (Math.random() * 8 - 4), y: y - a.height / 2 - 6, born: now(), color });
+    const el = document.createElement('span');
+    el.className = 'float-num';
+    el.textContent = String(value);
+    el.style.left = `${((x + (Math.random() * 8 - 4)) / BATTLE_W) * 100}%`;
+    el.style.top = `${((y - a.height / 2 - 4) / BATTLE_H) * 100}%`;
+    el.style.color = COLORS[color];
+    this.overlay.append(el);
+    window.setTimeout(() => el.remove(), 950);
+  }
+
+  /** Plays an LPC-style effect centred at (x, y); resolves when it ends. */
+  effect(name: string, x: number, y: number, opts: { flip?: boolean; from?: number; to?: number; speed?: number } = {}): Promise<void> {
+    const info = VFX[name];
+    if (!info) return Promise.resolve();
+    return new Promise((resolve) => this.effects.push({
+      name, x, y, flip: !!opts.flip, born: now(), from: opts.from ?? 0, to: opts.to ?? info.frames - 1, ms: info.ms / (opts.speed ?? 1), resolve,
+    }));
   }
 
   sparks(x: number, y: number, color: ColorName, n = 8, speed = 0.05) {
@@ -304,29 +316,13 @@ export class BattleView {
     ctx.fillRect(x, y, Math.max(0, Math.round((w * a.hp) / a.maxHp)), 2);
   }
 
-  private text(ctx: CanvasRenderingContext2D, s: string, x: number, y: number, color: ColorName) {
-    const S = 2;
-    const w = (s.length * 4 - 1) * S;
-    let cx = Math.round(x - w / 2);
-    const cy = Math.round(y);
-    for (const ch of s) {
-      const g = DIGITS[ch];
-      if (g) {
-        ctx.fillStyle = COLORS.ink;
-        for (let r = 0; r < 5; r++) for (let col = 0; col < 3; col++) if (g[r][col] === '1') ctx.fillRect(cx + col * S - 1, cy + r * S - 1, S + 2, S + 2);
-        ctx.fillStyle = COLORS[color];
-        for (let r = 0; r < 5; r++) for (let col = 0; col < 3; col++) if (g[r][col] === '1') ctx.fillRect(cx + col * S, cy + r * S, S, S);
-      }
-      cx += 4 * S;
-    }
-  }
-
   draw() {
     const t = now();
     const ctx = this.view.ctx;
     ctx.save();
     if (t < this.shakeScreenUntil) ctx.translate(Math.round(Math.sin(t / 15) * 2), 0);
     ctx.drawImage(this.bg, 0, 0);
+    drawSceneFx(ctx, this.scene, t, BATTLE_W, BATTLE_H, 'battle');
     const actors = [this.hero, ...this.enemies].sort((a, b) => a.y - b.y);
     for (const a of actors) this.drawActor(ctx, a, t);
     for (const e of this.enemies) this.drawBar(ctx, e);
@@ -383,14 +379,20 @@ export class BattleView {
     }
     ctx.globalAlpha = 1;
 
+    // sprite effects
+    this.effects = this.effects.filter((e) => {
+      const f = e.from + Math.floor((t - e.born) / e.ms);
+      if (f > e.to) {
+        e.resolve();
+        return false;
+      }
+      drawVfx(ctx, e.name, f, e.x, e.y, e.flip);
+      return true;
+    });
+    drawWeather(ctx, this.scene, t, BATTLE_W, BATTLE_H);
+
     if (this.cue) this.drawCue(ctx, t);
 
-    // floating numbers
-    this.floaters = this.floaters.filter((f) => t - f.born < 900);
-    for (const f of this.floaters) {
-      const dt = t - f.born;
-      this.text(ctx, f.text, f.x, f.y - Math.min(8, dt / 40), f.color);
-    }
     if (t < this.dimUntil) {
       ctx.globalAlpha = 0.4;
       ctx.fillStyle = COLORS.ink;
@@ -401,13 +403,46 @@ export class BattleView {
     this.view.present();
   }
 
-  private ring(ctx: CanvasRenderingContext2D, cx: number, cy: number, r: number, color: ColorName) {
-    ctx.fillStyle = COLORS[color];
-    const steps = Math.max(12, Math.round(r * 6));
-    for (let i = 0; i < steps; i++) {
-      const a = (i / steps) * Math.PI * 2;
-      ctx.fillRect(Math.round(cx + Math.cos(a) * r), Math.round(cy + Math.sin(a) * r), 1, 1);
+  /** 1-px circle with a dark outline inside and out (midpoint algorithm, no gaps). */
+  private ring(ctx: CanvasRenderingContext2D, cx: number, cy: number, r: number, color: ColorName, outline = true) {
+    const plot = (rad: number, c: ColorName) => {
+      ctx.fillStyle = COLORS[c];
+      let x = Math.round(rad), y = 0, err = 1 - x;
+      cx = Math.round(cx);
+      cy = Math.round(cy);
+      while (x >= y) {
+        for (const [dx, dy] of [[x, y], [y, x], [-y, x], [-x, y], [-x, -y], [-y, -x], [y, -x], [x, -y]]) ctx.fillRect(cx + dx, cy + dy, 1, 1);
+        y++;
+        if (err < 0) err += 2 * y + 1;
+        else {
+          x--;
+          err += 2 * (y - x) + 1;
+        }
+      }
+    };
+    if (outline) {
+      plot(r + 1, 'ink');
+      if (r > 2) plot(r - 1, 'ink');
     }
+    plot(r, color);
+  }
+
+  /** Small diamond marker with outline. */
+  private gem(ctx: CanvasRenderingContext2D, x: number, y: number, r: number, color: ColorName) {
+    x = Math.round(x);
+    y = Math.round(y);
+    for (let dy = -r - 1; dy <= r + 1; dy++) {
+      const w = r + 1 - Math.abs(dy);
+      ctx.fillStyle = COLORS.ink;
+      ctx.fillRect(x - w, y + dy, w * 2 + 1, 1);
+    }
+    for (let dy = -r; dy <= r; dy++) {
+      const w = r - Math.abs(dy);
+      ctx.fillStyle = COLORS[dy < 0 ? 'parchment' : color];
+      ctx.fillRect(x - w, y + dy, w * 2 + 1, 1);
+    }
+    ctx.fillStyle = COLORS[color];
+    ctx.fillRect(x - Math.max(0, r - 1), y, Math.max(1, r * 2 - 1), 1);
   }
 
   private drawCue(ctx: CanvasRenderingContext2D, t: number) {
@@ -423,15 +458,20 @@ export class BattleView {
 
     if (kind === 'tap' || kind === 'swipe') {
       const k = Math.max(0, 1 - el / T);
-      const r = 8 + 30 * k;
-      if (cue.shown[0] === undefined) {
-        this.ring(ctx, cx, cy, 8, 'gold');
-        if (el < T + plan.good) this.ring(ctx, cx, cy, r, 'bone');
-      } else this.ring(ctx, cx, cy, 8 + Math.min(8, (el - T) / 25), resultColor(cue.shown[0]));
-      if (kind === 'swipe' && plan.dir) this.arrow(ctx, cx, cy - 46, plan.dir, cue.shown[0] ? resultColor(cue.shown[0]) : 'gold');
-      if (kind === 'tap') {
-        ctx.fillStyle = COLORS[cue.shown[0] ? resultColor(cue.shown[0]) : 'parchment'];
-        ctx.fillRect(cx - 1, cy - 1, 2, 2);
+      const done = cue.shown[0];
+      if (done === undefined) {
+        // target ring with four gems, closing ring from outside
+        this.ring(ctx, cx, cy, 10, 'gold');
+        for (const [dx, dy] of [[0, -10], [10, 0], [0, 10], [-10, 0]]) this.gem(ctx, cx + dx, cy + dy, 1, 'gold');
+        if (el < T + plan.good) this.ring(ctx, cx, cy, 10 + 34 * k, Math.abs(el - T) <= plan.good ? 'parchment' : 'bone');
+      } else {
+        const g = Math.min(1, (el - T) / 220);
+        if (g < 1) this.ring(ctx, cx, cy, 10 + g * 10, resultColor(done));
+      }
+      if (kind === 'swipe' && plan.dir) {
+        const bob = Math.round(Math.sin(el / 90) * 1.5);
+        const [bx, by] = plan.dir === 'left' ? [-bob, 0] : plan.dir === 'right' ? [bob, 0] : plan.dir === 'up' ? [0, -bob] : [0, bob];
+        this.arrow(ctx, cx + bx, cy - 40 + by, plan.dir, done ? resultColor(done) : 'gold');
       }
     } else if (kind === 'hold') {
       // vertical meter next to the hero: fills up until the impact; release at the top line
@@ -470,42 +510,36 @@ export class BattleView {
         const shown = cue.shown[i];
         const x = target + (imp - el) * speed;
         if (shown) {
-          if (el - imp < 300) {
-            ctx.fillStyle = COLORS[resultColor(shown)];
-            ctx.fillRect(target - 4, laneY - 4, 9, 9);
-          }
+          if (el - imp < 300) this.gem(ctx, target, laneY, 5, resultColor(shown));
           return;
         }
         if (x > BATTLE_W + 6 || x < target - 16) return;
-        ctx.fillStyle = COLORS.ink;
-        ctx.fillRect(Math.round(x) - 5, laneY - 5, 11, 11);
-        ctx.fillStyle = COLORS.parchment;
-        ctx.fillRect(Math.round(x) - 4, laneY - 4, 9, 9);
-        ctx.fillStyle = COLORS.ember;
-        ctx.fillRect(Math.round(x) - 2, laneY - 2, 5, 5);
+        this.gem(ctx, x, laneY, 5, 'ember');
       });
     }
   }
 
   private arrow(ctx: CanvasRenderingContext2D, cx: number, cy: number, dir: string, color: ColorName) {
-    // 9×9 arrow pointing right, rotated by direction
-    const shape = ['....#....', '.....#...', '......#..', '.......#.', '#########', '.......#.', '......#..', '.....#...', '....#....'];
-    const rot = (x: number, y: number): [number, number] => {
-      if (dir === 'right') return [x, y];
-      if (dir === 'left') return [-x, y];
-      if (dir === 'down') return [y, x];
-      return [y, -x];
-    };
-    for (let y = 0; y < 9; y++)
-      for (let x = 0; x < 9; x++) {
-        if (shape[y][x] !== '#') continue;
-        const [rx, ry] = rot(x - 4, y - 4);
-        ctx.fillStyle = COLORS.ink;
-        ctx.fillRect(cx + rx * 2, cy + ry * 2, 3, 3);
-        ctx.fillStyle = COLORS[color];
-        ctx.fillRect(cx + rx * 2, cy + ry * 2, 2, 2);
-      }
+    // 15×11 arrow pointing right at 1 px, rotated by direction; outline first, then fill
+    const cells: [number, number][] = [];
+    for (let x = 0; x <= 14; x++)
+      for (let y = -5; y <= 5; y++) if ((x <= 8 && Math.abs(y) <= 1) || (x >= 7 && Math.abs(y) <= 13 - x)) cells.push([x - 7, y]);
+    const rot = ([x, y]: [number, number]): [number, number] =>
+      dir === 'right' ? [x, y] : dir === 'left' ? [-x, y] : dir === 'down' ? [y, x] : [y, -x];
+    cx = Math.round(cx);
+    cy = Math.round(cy);
+    ctx.fillStyle = COLORS.ink;
+    for (const c of cells) {
+      const [x, y] = rot(c);
+      ctx.fillRect(cx + x - 1, cy + y - 1, 3, 3);
+    }
+    for (const c of cells) {
+      const [x, y] = rot(c);
+      ctx.fillStyle = COLORS[c[1] < 0 ? 'parchment' : color];
+      ctx.fillRect(cx + x, cy + y, 1, 1);
+    }
   }
+
 }
 
 export { sleep };

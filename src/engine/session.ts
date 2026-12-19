@@ -1,6 +1,7 @@
 // Event flow: pick event -> show options -> choose -> outcome (maybe combat / next card) -> finish -> pick next.
 import type { Change, CombatSpec, Content, Effect, GameEvent, Option, Outcome, RunState, StatKey } from './types.ts';
 import { Rng } from './rng.ts';
+import { useItem } from './inventory.ts';
 import { checkCondition, hasItem } from './conditions.ts';
 import { addScore, advanceTime, applyEffects } from './effects.ts';
 import { checkChance, effectiveStats, scoreForRiskyCheck } from './stats.ts';
@@ -47,6 +48,11 @@ export class Session {
     const out = fn(rng);
     this.run.rng = rng.state;
     return out;
+  }
+
+  /** Uses a consumable from the bag outside combat (draws from the run's RNG). */
+  useItem(index: number): ReturnType<typeof useItem> {
+    return this.withRng((rng) => useItem(this.c, this.run, rng, index));
   }
 
   get event(): GameEvent | undefined {

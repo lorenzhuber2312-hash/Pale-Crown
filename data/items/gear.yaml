@@ -1,0 +1,276 @@
+# Equipment found, bought or looted. Sprite ids refer to tools/sprites.yaml (visible in battle and portrait).
+# Rarity ladder: common < uncommon < rare < epic < legendary; cursed = strong bonus, strong drawback,
+# cannot be taken off until purified (Läuterwasser, temple).
+
+# --- weapons ---
+- id: company_sword
+  name: Kompanieschwert
+  description: Gerade Klinge, Fehlschärfe am Ansatz, ins Heft ist ein graues Kreuz gebrannt. Die Kompanie gibt ihre Schwerter nicht her – dieses hat jemand verloren.
+  rarity: uncommon
+  slot: weapon
+  weaponType: sword
+  damage: [5, 9]
+  scaling: str
+  price: 70
+  sprite: sword_arming
+
+- id: bearded_axe
+  name: Bartaxt der Fährleute
+  description: Die Fährleute vom Fenn hacken damit Eis von den Tauen. Der lange Bart des Blattes hakt hinter Schilde und Knöchel.
+  rarity: uncommon
+  slot: weapon
+  weaponType: axe
+  damage: [6, 10]
+  scaling: str
+  stats: { dex: -1 }
+  price: 80
+  sprite: axe_war
+
+- id: moor_spear
+  name: Moorjägerspeer
+  description: Eschenschaft, schmale Eisenspitze, darunter ein Querholz gegen Keiler. Wer Abstand hält, sieht den Hieb früher kommen.
+  rarity: uncommon
+  slot: weapon
+  weaponType: spear
+  damage: [5, 8]
+  scaling: str
+  defenseWindow: 5
+  price: 65
+  sprite: spear
+
+- id: horn_bow
+  name: Reiterbogen aus Horn
+  description: Kurz, stark gekrümmt, aus Horn und Sehnen geleimt. Steppenreiter haben ihn über den Pass gebracht; die Sehne riecht noch nach Pferd.
+  rarity: rare
+  slot: weapon
+  weaponType: bow
+  damage: [5, 10]
+  scaling: dex
+  stats: { dex: 1 }
+  price: 150
+  sprite: bow_recurve
+
+- id: frost_staff
+  name: Frostkristallstab
+  description: Ein Splitter vom Turm in Silberau, in Eschenholz gefasst. Er beschlägt in warmer Hand und taut nie.
+  rarity: rare
+  slot: weapon
+  weaponType: staff
+  damage: [2, 4]
+  scaling: int
+  spell: frost_needle
+  stats: { int: 1 }
+  maxMana: 4
+  price: 160
+  sprite: staff_crystal
+
+- id: gnarled_staff
+  name: Knorriger Eibenstab
+  description: Aus einem Grabhain geschnitten, wie es die Alten verboten haben. Am Knauf glimmt eine Kohle, die kein Regen löscht.
+  rarity: uncommon
+  slot: weapon
+  weaponType: staff
+  damage: [2, 5]
+  scaling: int
+  spell: spark
+  stats: { wis: 1 }
+  price: 60
+  sprite: staff_gnarled
+
+- id: gravedigger_scythe
+  name: Sense des Totengräbers
+  description: Der Totengräber von Aldenfall hat sie nie zum Mähen benutzt. Wer sie trägt, hört nachts das Kratzen von Erde, und die Hände lassen nicht mehr los.
+  rarity: cursed
+  slot: weapon
+  weaponType: scythe
+  damage: [9, 14]
+  scaling: str
+  stats: { wis: -3, cha: -3 }
+  hp: -6
+  price: 40
+  sprite: scythe
+
+- id: warden_blade
+  name: Wächterklinge von Aldenfall
+  description: Die letzte Klinge der Torwache, die Aldenfall nie verlassen hat. Sie hebt sich von selbst, wenn ein Schlag zu spät erkannt wird – zweimal, dann ist sie müde.
+  rarity: legendary
+  slot: weapon
+  weaponType: sword
+  damage: [8, 13]
+  scaling: str
+  defenseWindow: 10
+  guardCharges: 2
+  price: 600
+  sprite: sword_warden
+
+# --- off hand ---
+- id: march_shield
+  name: Wappenschild der Grenzmark
+  description: Lindenholz unter Rohleder, das Wappen bis auf einen Rest Ocker abgeschabt. Auf der Rückseite zählen Kerben die Winter.
+  rarity: uncommon
+  slot: offhand
+  armor: 5
+  defenseWindow: 12
+  price: 70
+  sprite: shield_heater
+
+- id: kite_shield
+  name: Drachenschild der Silberauer Wache
+  description: Lang genug, um kniend dahinter zu verschwinden. Schwer, aber die Wache von Silberau hat damit drei Winter lang den Pass gehalten.
+  rarity: rare
+  slot: offhand
+  armor: 7
+  defenseWindow: 15
+  stats: { dex: -1 }
+  price: 160
+  sprite: shield_kite
+
+- id: parrying_dagger
+  name: Parierdolch
+  description: Breite Parierstange, gezahnter Rücken. Fängt Klingen, statt sie zu treffen.
+  rarity: uncommon
+  slot: offhand
+  defenseWindow: 15
+  stats: { dex: 1 }
+  price: 60
+
+# --- armour ---
+- id: chain_shirt
+  name: Kettenhemd
+  description: Vernietete Ringe, an der Schulter mit fremden geflickt. Klirrt bei jedem Schritt und hält trotzdem, was es verspricht.
+  rarity: uncommon
+  slot: armor
+  armor: 7
+  stats: { dex: -1 }
+  price: 110
+  sprite: chainmail
+
+- id: plate_harness
+  name: Plattenharnisch
+  description: Brust, Rücken, Arm- und Beinzeug, abgestimmt auf einen Mann, der nicht mehr lebt. Die Riemen sind neu, die Delle über dem Herzen nicht.
+  rarity: rare
+  slot: armor
+  armor: 11
+  hp: 6
+  stats: { dex: -2 }
+  price: 260
+  sprite: plate
+
+- id: ashen_robe
+  name: Aschgraue Robe
+  description: Gewebt aus Wolle und der Asche verbrannter Gebete. Die Aschepriester tragen sie, bis sie in Fetzen fällt.
+  rarity: rare
+  slot: armor
+  armor: 2
+  maxMana: 8
+  stats: { wis: 2 }
+  price: 170
+  sprite: ashen_robe
+
+# --- head ---
+- id: kettle_hat
+  name: Eisenhut
+  description: Breite Krempe gegen Regen und Pfeile von oben. Innen ein speckiger Lederring.
+  rarity: common
+  slot: head
+  armor: 2
+  price: 30
+  sprite: kettle
+
+- id: bascinet
+  name: Hundsgugel
+  description: Spitzes Visier wie eine Schnauze. Man sieht wenig, atmet schwer und überlebt.
+  rarity: rare
+  slot: head
+  armor: 4
+  hp: 4
+  stats: { dex: -1 }
+  price: 140
+  sprite: bascinet
+
+- id: grey_hood
+  name: Graue Kapuze
+  description: Wer sie trägt, wird für einen Pilger gehalten – oder für einen der Grauen, wenn das Licht schlecht ist.
+  rarity: uncommon
+  slot: head
+  stats: { wis: 1, dex: 1 }
+  price: 45
+  sprite: hood_grey
+
+- id: horned_helm
+  name: Hörnerhelm der Aschezinnen
+  description: In der Glut des Berges geschmiedet und nie ganz abgekühlt. Wer ihn aufsetzt, spürt den Herzschlag der Schmiede.
+  rarity: epic
+  slot: head
+  armor: 5
+  stats: { str: 2, cha: 1 }
+  price: 320
+  sprite: horned
+
+# --- cloak ---
+- id: tattered_cloak
+  name: Zerschlissener Umhang
+  description: Mehr Loch als Stoff. Bricht die Umrisse im Nebel, und darauf kommt es an.
+  rarity: common
+  slot: cloak
+  armor: 1
+  stats: { dex: 1 }
+  price: 20
+  sprite: cape_tattered
+
+- id: crimson_mantle
+  name: Blutroter Mantel des Vogts
+  description: Der Vogt von Hagelstein trug ihn bei Hinrichtungen. Die Leute senken noch immer den Blick, wenn er vorbeiweht.
+  rarity: epic
+  slot: cloak
+  hp: 4
+  stats: { cha: 3, wis: 1 }
+  price: 300
+  sprite: cape_crimson
+
+# --- trinkets and belt ---
+- id: crow_feather
+  name: Krähenfeder an rotem Faden
+  description: Ein Moorzauber gegen den bösen Blick. Ob er hilft, weiß niemand – aber man schaut genauer hin.
+  rarity: uncommon
+  slot: trinket
+  defenseWindow: 8
+  price: 35
+
+- id: moonsilver_ring
+  name: Ring aus Mondsilber
+  description: Kühl auch im Sommer. In der Innenseite steht ein Name, den der Ring selbst immer wieder verwischt.
+  rarity: rare
+  slot: trinket
+  stats: { int: 2 }
+  maxMana: 4
+  price: 120
+
+- id: ash_amulet
+  name: Amulett der Aschepriester
+  description: Eine Kapsel aus Bronze, gefüllt mit Asche aus dem ersten Feuer der Zinnen. Warm wie eine Hand.
+  rarity: epic
+  slot: trinket
+  stats: { wis: 2 }
+  maxMana: 6
+  hp: 4
+  price: 280
+
+- id: drowned_ring
+  name: Ring des Ertrunkenen
+  description: Aus dem Fenn gezogen, am Finger eines Mannes, der nicht ertrunken aussah. Er gibt Kraft und nimmt Atem.
+  rarity: cursed
+  slot: trinket
+  stats: { man: 3 }
+  maxMana: 6
+  hp: -8
+  price: 30
+
+- id: wide_belt
+  name: Breiter Ledergürtel
+  description: Doppelt genäht, mit Schlaufen für Fläschchen und Messer.
+  rarity: common
+  slot: belt
+  armor: 1
+  hp: 2
+  price: 18

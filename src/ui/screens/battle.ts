@@ -49,6 +49,8 @@ function skillAnim(anim: string | undefined): string {
 }
 
 const ELEMENT_COLOR: Record<string, keyof typeof COLORS> = { fire: 'orange', ice: 'ice', holy: 'gold', poison: 'lichen', shadow: 'violet', lightning: 'sky' };
+/** LPC-style spell effect per element (assets/vfx). */
+const ELEMENT_VFX: Record<string, string> = { fire: 'fire', ice: 'frost', lightning: 'lightning', holy: 'rays', poison: 'water', water: 'water', wind: 'wind', shadow: 'smoke', storm: 'storm' };
 
 export function battleScreen(app: App, run: RunState, opts: BattleOptions): HTMLElement {
   const c = app.c;
@@ -61,7 +63,7 @@ export function battleScreen(app: App, run: RunState, opts: BattleOptions): HTML
   const region = c.regions[run.region];
   const view = new BattleView({ scene: region?.scene ?? 'road', time: TIMES[run.time], weather: run.weather, seed: 'battle' + run.day });
   const root = h('div', { class: 'screen battle-screen' });
-  const stage = h('div', { class: 'battle-stage' }, view.view.canvas);
+  const stage = h('div', { class: 'battle-stage' }, view.frame);
   const title = h('div', { class: 'battle-title' }, defs.map((d) => d.name).join(' · '), opts.training ? h('span', { class: 'small' }, ' (Übung)') : null);
   const heroBars = h('div', { class: 'battle-hero' });
   const log = h('div', { class: 'battle-log', role: 'status', 'aria-live': 'polite' });
@@ -180,8 +182,14 @@ export function battleScreen(app: App, run: RunState, opts: BattleOptions): HTML
       view.play(hero, 'cast');
       sfx('spell');
       await sleep(300);
-      const el = events.find((e) => e.type === 'heroSkill' || e.type === 'heroAttack') as { element?: string } | undefined;
-      await view.projectile('bolt', hero, foe, 320, ELEMENT_COLOR[el?.element ?? ''] ?? 'orange');
+      const ev = events.find((e) => e.type === 'heroSkill' || e.type === 'heroAttack') as { skill?: string } | undefined;
+      const element = (ev?.skill && c.skills[ev.skill]?.element) || '';
+      const fx = ELEMENT_VFX[element];
+      if (fx) {
+        const [fxX, fxY] = view.center(foe);
+        void view.effect(fx, fx === 'fire' ? fxX - 34 : fxX, fx === 'fire' ? fxY - 4 : fxY - 10);
+        await sleep(420);
+      } else await view.projectile('bolt', hero, foe, 320, ELEMENT_COLOR[element] ?? 'orange');
       showHits(events);
       await sleep(200);
       view.play(hero, 'idle', true);
@@ -200,6 +208,8 @@ export function battleScreen(app: App, run: RunState, opts: BattleOptions): HTML
           view.hitFlash(a, e.crit);
           view.number(a, e.damage, e.crit ? 'gold' : 'parchment');
           const [x, y] = view.center(a);
+          void view.effect('hit', x - 4, y - 4);
+          if (e.crit) void view.effect('sparkle', x + 6, y - 10);
           view.sparks(x, y, e.crit ? 'gold' : 'bone', e.crit ? 14 : 8);
           sfx('hit');
           say(`${e.crit ? 'Kritischer Treffer! ' : ''}${e.damage} Schaden${e.weak ? ' – Schwachstelle!' : e.resist ? ' – kaum Wirkung.' : '.'}`);
@@ -221,6 +231,8 @@ export function battleScreen(app: App, run: RunState, opts: BattleOptions): HTML
   async function playDefeats(events: BattleEvent[]) {
     for (const e of events) if (e.type === 'enemyDefeated') {
       sfx('enemyDown');
+      const [sx, sy] = view.center(enemyActor(e.target));
+      void view.effect('smoke', sx, sy + 4, { speed: 0.8 });
       await view.die(enemyActor(e.target));
       await view.fadeOut(enemyActor(e.target), 400);
     }
@@ -238,6 +250,7 @@ export function battleScreen(app: App, run: RunState, opts: BattleOptions): HTML
         sfx(first.heal ? 'heal' : 'spell');
         const [x, y] = view.center(view.hero);
         view.sparks(x, y, first.heal ? 'lichen' : 'gold', 16, 0.04);
+        void view.effect(first.heal || sk?.element === 'holy' ? 'rays' : 'sparkle', x, y - 6);
         if (first.heal) view.number(view.hero, `+${first.heal}`, 'lichen');
         say(`${sk?.name}${first.heal ? `: +${first.heal} LP.` : first.status ? `: ${statusName(first.status)}.` : '.'}`);
         await sleep(650);
@@ -281,6 +294,11 @@ export function battleScreen(app: App, run: RunState, opts: BattleOptions): HTML
     view.cue = { plan: plan.defense, start: cueStart, shown: plan.defense.impacts.map(() => undefined), pressed: false };
     attachInput();
     sfx('cue');
+    {
+      // tell: a glint on the attacker, like a blade catching the light
+      const [gx, gy] = view.center(foe);
+      void view.effect('sparkle', gx - 10, gy - 8, { speed: 0.8 });
+    }
 
     const anim = enemyAnim(plan.attack.anim);
     const melee = anim === 'attack';
@@ -311,7 +329,7 @@ export function battleScreen(app: App, run: RunState, opts: BattleOptions): HTML
         if (shown[i] || el < imp) return;
         if (q[i] !== 'miss' || el > imp + plan.defense.good) {
           shown[i] = q[i];
-          beatFeedback(q[i], kind);
+          beatFeedback(q[i], kind, plan.attack.element ?? '');
         }
       });
       if (el > plan.defense.duration && shown.every(Boolean)) break;
@@ -327,6 +345,10 @@ export function battleScreen(app: App, run: RunState, opts: BattleOptions): HTML
         if (e.damage > 0) {
           view.number(view.hero, e.damage, 'ember');
           say(`${plan.attack.name}: ${e.damage} Schaden${e.guarded ? ' (legendärer Schutz)' : ''}.`);
+          if (e.guarded) {
+            const [gx, gy] = view.center(view.hero);
+            void view.effect('guard_shell', gx, gy, { from: 4, speed: 1.4 });
+          }
         } else say(`${plan.attack.name} abgewehrt.`);
       }
       if (e.type === 'counter') {
@@ -360,23 +382,27 @@ export function battleScreen(app: App, run: RunState, opts: BattleOptions): HTML
     return total * 0.6;
   }
 
-  function beatFeedback(q: Quality, kind: string) {
+  function beatFeedback(q: Quality, kind: string, element = '') {
     const hero = view.hero;
     const [x, y] = view.center(hero);
     if (q === 'perfect') {
       view.play(hero, kind === 'swipe' ? 'dodge' : 'block');
       if (kind === 'swipe') void view.moveTo(hero, hero.baseX - 10, 120).then(() => view.moveTo(hero, hero.baseX, 160));
+      if (kind !== 'swipe') void view.effect('ice_shield', x, y, { from: 5, speed: 1.6 });
+      void view.effect('sparkle', x + 12, y - 6);
       view.sparks(x + 10, y - 4, 'gold', 14, 0.07);
       sfx('perfect');
       if (settings.vibration) navigator.vibrate?.(25);
       showFeedback(QUALITY_TEXT.perfect, 'perfect');
     } else if (q === 'good') {
       view.play(hero, kind === 'swipe' ? 'dodge' : 'block');
+      if (kind !== 'swipe') void view.effect('sparkle', x + 12, y - 6, { from: 0, to: 3 });
       view.sparks(x + 10, y - 4, 'bone', 8, 0.05);
       sfx('block');
       showFeedback(QUALITY_TEXT.good, 'good');
     } else {
       view.hitFlash(hero, true);
+      void view.effect(ELEMENT_VFX[element] && element !== 'shadow' ? ELEMENT_VFX[element] : 'hit', x, y - 4, { speed: 1.5 });
       view.sparks(x, y, 'red', 10, 0.05);
       sfx('hurt');
       if (settings.vibration) navigator.vibrate?.([40, 30, 40]);

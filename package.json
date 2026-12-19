@@ -1,7 +1,7 @@
 {
   "name": "pale-crown",
   "version": "0.1.0",
-  "description": "Die Bleiche Krone – offline story RPG",
+  "description": "Die Bleiche Krone \u2013 offline story RPG",
   "directories": {
     "doc": "docs"
   },
@@ -14,7 +14,9 @@
     "validate": "node tools/validate.ts",
     "shots": "node tools/shots.ts",
     "sprites": "node tools/gen-sprites.ts",
-    "sim": "node tools/simulate.ts"
+    "sim": "node tools/simulate.ts",
+    "backdrops": "node tools/gen-backdrops.ts",
+    "vfx": "node tools/gen-vfx.ts"
   },
   "license": "UNLICENSED",
   "devDependencies": {

@@ -79,6 +79,7 @@ Effekte (Auswahl): `hp`, `mana`, `gold`, `xp`, `item`, `removeItem`, `flag`, `cl
 - Erreichbarkeit: Zahl passender Nebenereignisse je Region und Stufe ≥ Mindestwert (sonst Warnung).
 - Texte: keine leeren Texte, typografische Anführungszeichen, Längenwarnung.
 - Beutetabellen: Chancen 0–100 %, Items existieren.
+- Item-Sprites: jedes `sprite` eines Items existiert für seinen Platz im Sprite-Manifest.
 
 ## Ereignis-Auswahl
 
@@ -89,10 +90,10 @@ Effekte (Auswahl): `hp`, `mana`, `gold`, `xp`, `item`, `removeItem`, `flag`, `cl
 
 ## Etappen
 
-1. **Recherche, Plan, Gliederung** ← *jetzt*
-2. **Gerüst:** Vite/TS, Engine-Grundlagen, Datenformat + Prüfskript, Speichern + Export/Import, UI-Rahmen (Titel, Menü, Einstellungen), PWA/Offline, Screenshot-Skript.
-3. **Kampf-Prototyp:** ein Held, ein Gegner, alle 4 Abwehr-Minispiele, Animationen, Sound, Musik.
-4. **Inventar, Ausrüstung, Seltenheiten, Skills, Mana, Ebenen-Sprites.**
+1. **Recherche, Plan, Gliederung** ✓
+2. ✓ **Gerüst:** Vite/TS, Engine-Grundlagen, Datenformat + Prüfskript, Speichern + Export/Import, UI-Rahmen (Titel, Menü, Einstellungen), PWA/Offline, Screenshot-Skript.
+3. ✓ **Kampf-Prototyp:** ein Held, ein Gegner, alle 4 Abwehr-Minispiele, Animationen, Sound, Musik.
+4. ✓ **Inventar, Ausrüstung, Seltenheiten, Skills, Mana, Ebenen-Sprites.**
 5. **Ereignis-System, Story-Wahl, eine komplette Hauptstory, Nebenstrang-Ziehung mit ersten Strängen, ca. 30 Nebenereignisse.**
 6. **Inhalte:** 20 Helden, 50 Gegner (inkl. Zwischenbosse), 5 Endbosse, restliche 4 Hauptstorys, 20 Nebenstränge, Begleiter, Handel, Schmieden, Rast, Wetter, Geheimnisse, Bestiarium, Tagebuch, Erfolge, Ruhmeshalle.
 7. **Balance-Simulation, Politur, APK (Capacitor + GitHub Actions), Installationsanleitung.**

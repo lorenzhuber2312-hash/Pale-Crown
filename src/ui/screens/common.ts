@@ -1,14 +1,31 @@
 import { h } from '../dom.ts';
 import { createPixelView } from '../../render/pixelCanvas.ts';
-import { drawPortrait } from '../../render/portrait.ts';
+import { COLORS } from '../../render/palette.ts';
+import { drawHeroPortrait, PORTRAIT } from '../../render/sprites.ts';
+import type { HeroState } from '../../engine/types.ts';
 import type { App } from '../app.ts';
 import type { ColorName } from '../../render/palette.ts';
 
-/** A portrait canvas, integer-scaled to roughly `cssSize` CSS pixels. */
-export function portraitCanvas(app: App, heroId: string, cssSize: number, bg: ColorName = 'slate'): HTMLCanvasElement {
-  const view = createPixelView(32, 32, 'portrait');
-  drawPortrait(view.ctx, app.c.heroes[heroId]?.look ?? {}, bg);
+/**
+ * A portrait canvas (LPC front view) at `scale` device pixels per art pixel: 4 like the scenes, or 8 for large
+ * views, so pixel sizes stay in step. Shows worn gear if given.
+ */
+export function portraitCanvas(app: App, heroId: string, scale: 4 | 8, bg: ColorName = 'slate', equipment?: HeroState['equipment']): HTMLCanvasElement {
+  const dpr = window.devicePixelRatio || 1;
+  const cssSize = (PORTRAIT * scale + 0.5) / dpr;
+  const view = createPixelView(PORTRAIT, PORTRAIT, 'portrait');
+  const paint = () => {
+    view.ctx.fillStyle = COLORS[bg];
+    view.ctx.fillRect(0, 0, PORTRAIT, PORTRAIT);
+    // soft vignette: darker lower corners in the same pixel grid
+    view.ctx.fillStyle = COLORS.ink;
+    view.ctx.globalAlpha = 0.35;
+    view.ctx.fillRect(0, PORTRAIT - 6, PORTRAIT, 6);
+    view.ctx.globalAlpha = 1;
+  };
+  paint();
   view.fit(cssSize, cssSize);
+  void drawHeroPortrait(view.ctx, app.c, heroId, equipment).then(() => view.present());
   return view.canvas;
 }
 

@@ -42,7 +42,7 @@ export function newGameScreen(app: App): HTMLElement {
   const renderHero = () => {
     const grid = h('div', { class: 'face-grid', role: 'listbox', 'aria-label': 'Held wählen' });
     for (const hero of Object.values(app.c.heroes)) {
-      const b = button(portraitCanvas(app, hero.id, 64), () => {
+      const b = button(portraitCanvas(app, hero.id, 4), () => {
         d.heroId = hero.id;
         d.name = hero.name;
         render();
@@ -114,7 +114,7 @@ export function newGameScreen(app: App): HTMLElement {
         button('+', () => { d.points[k] = (d.points[k] ?? 0) + 1; render(); }, 'btn btn-square', { disabled: left <= 0, 'aria-label': `${statName(app.c, k)} erhöhen` }),
       );
     return h('div', { class: 'finish' },
-      h('div', { class: 'finish-hero' }, portraitCanvas(app, d.heroId!, 96),
+      h('div', { class: 'finish-hero' }, portraitCanvas(app, d.heroId!, 8),
         h('div', null,
           h('label', { class: 'label' }, 'Name', input),
           h('p', { class: 'small' }, `${className(app.c, cls.id, gender())} · ${app.c.stories[d.storyId!].title}`),

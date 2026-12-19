@@ -13,3 +13,19 @@
   consumable: true
   price: 30
   use: [ { mana: 8 } ]
+
+- id: greater_healing
+  name: Großer Heiltrank
+  description: Dickflüssig wie Blut und genauso dunkel. Der Bader von Hagelstein verkauft ihn nur an Leute, die er wiedersehen will.
+  rarity: uncommon
+  consumable: true
+  price: 60
+  use: [ { hp: 45 } ]
+
+- id: purifying_water
+  name: Läuterwasser
+  description: Wasser aus dem Brunnen unter der Aschekapelle, dreimal gesegnet. Über einen verfluchten Gegenstand gegossen, zischt es wie auf Glut.
+  rarity: uncommon
+  consumable: true
+  price: 90
+  use: [ { purify: true } ]

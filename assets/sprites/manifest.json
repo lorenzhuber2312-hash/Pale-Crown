@@ -574,6 +574,11 @@
      "name": "dodge",
      "from": 1,
      "to": 8
+    },
+    {
+     "name": "portrait",
+     "from": 49,
+     "to": 49
     }
    ],
    "durations": [
@@ -625,7 +630,8 @@
     130,
     130,
     130,
-    130
+    130,
+    500
    ]
   },
   "beast": {
@@ -1422,6 +1428,586 @@
    ],
    "z": 5
   },
+  "armor_chainmail_m_0": {
+   "file": "hero/armor_chainmail_m_0.png",
+   "layout": "hero",
+   "frame": 128,
+   "anchor": [
+    64,
+    94
+   ],
+   "z": 20
+  },
+  "armor_chainmail_m_1": {
+   "file": "hero/armor_chainmail_m_1.png",
+   "layout": "hero",
+   "frame": 128,
+   "anchor": [
+    64,
+    94
+   ],
+   "z": 25
+  },
+  "armor_chainmail_m_2": {
+   "file": "hero/armor_chainmail_m_2.png",
+   "layout": "hero",
+   "frame": 128,
+   "anchor": [
+    64,
+    94
+   ],
+   "z": 35
+  },
+  "armor_chainmail_m_3": {
+   "file": "hero/armor_chainmail_m_3.png",
+   "layout": "hero",
+   "frame": 128,
+   "anchor": [
+    64,
+    94
+   ],
+   "z": 50
+  },
+  "armor_chainmail_f_0": {
+   "file": "hero/armor_chainmail_f_0.png",
+   "layout": "hero",
+   "frame": 128,
+   "anchor": [
+    64,
+    94
+   ],
+   "z": 20
+  },
+  "armor_chainmail_f_1": {
+   "file": "hero/armor_chainmail_f_1.png",
+   "layout": "hero",
+   "frame": 128,
+   "anchor": [
+    64,
+    94
+   ],
+   "z": 25
+  },
+  "armor_chainmail_f_2": {
+   "file": "hero/armor_chainmail_f_2.png",
+   "layout": "hero",
+   "frame": 128,
+   "anchor": [
+    64,
+    94
+   ],
+   "z": 35
+  },
+  "armor_chainmail_f_3": {
+   "file": "hero/armor_chainmail_f_3.png",
+   "layout": "hero",
+   "frame": 128,
+   "anchor": [
+    64,
+    94
+   ],
+   "z": 50
+  },
+  "armor_plate_m_0": {
+   "file": "hero/armor_plate_m_0.png",
+   "layout": "hero",
+   "frame": 128,
+   "anchor": [
+    64,
+    94
+   ],
+   "z": 20
+  },
+  "armor_plate_m_1": {
+   "file": "hero/armor_plate_m_1.png",
+   "layout": "hero",
+   "frame": 128,
+   "anchor": [
+    64,
+    94
+   ],
+   "z": 15
+  },
+  "armor_plate_m_2": {
+   "file": "hero/armor_plate_m_2.png",
+   "layout": "hero",
+   "frame": 128,
+   "anchor": [
+    64,
+    94
+   ],
+   "z": 35
+  },
+  "armor_plate_m_3": {
+   "file": "hero/armor_plate_m_3.png",
+   "layout": "hero",
+   "frame": 128,
+   "anchor": [
+    64,
+    94
+   ],
+   "z": 60
+  },
+  "armor_plate_m_4": {
+   "file": "hero/armor_plate_m_4.png",
+   "layout": "hero",
+   "frame": 128,
+   "anchor": [
+    64,
+    94
+   ],
+   "z": 60
+  },
+  "armor_plate_f_0": {
+   "file": "hero/armor_plate_f_0.png",
+   "layout": "hero",
+   "frame": 128,
+   "anchor": [
+    64,
+    94
+   ],
+   "z": 20
+  },
+  "armor_plate_f_1": {
+   "file": "hero/armor_plate_f_1.png",
+   "layout": "hero",
+   "frame": 128,
+   "anchor": [
+    64,
+    94
+   ],
+   "z": 15
+  },
+  "armor_plate_f_2": {
+   "file": "hero/armor_plate_f_2.png",
+   "layout": "hero",
+   "frame": 128,
+   "anchor": [
+    64,
+    94
+   ],
+   "z": 35
+  },
+  "armor_plate_f_3": {
+   "file": "hero/armor_plate_f_3.png",
+   "layout": "hero",
+   "frame": 128,
+   "anchor": [
+    64,
+    94
+   ],
+   "z": 60
+  },
+  "armor_plate_f_4": {
+   "file": "hero/armor_plate_f_4.png",
+   "layout": "hero",
+   "frame": 128,
+   "anchor": [
+    64,
+    94
+   ],
+   "z": 60
+  },
+  "armor_ashen_robe_m_0": {
+   "file": "hero/armor_ashen_robe_m_0.png",
+   "layout": "hero",
+   "frame": 128,
+   "anchor": [
+    64,
+    94
+   ],
+   "z": 15
+  },
+  "armor_ashen_robe_m_1": {
+   "file": "hero/armor_ashen_robe_m_1.png",
+   "layout": "hero",
+   "frame": 128,
+   "anchor": [
+    64,
+    94
+   ],
+   "z": 35
+  },
+  "armor_ashen_robe_m_2": {
+   "file": "hero/armor_ashen_robe_m_2.png",
+   "layout": "hero",
+   "frame": 128,
+   "anchor": [
+    64,
+    94
+   ],
+   "z": 70
+  },
+  "armor_ashen_robe_f_0": {
+   "file": "hero/armor_ashen_robe_f_0.png",
+   "layout": "hero",
+   "frame": 128,
+   "anchor": [
+    64,
+    94
+   ],
+   "z": 15
+  },
+  "armor_ashen_robe_f_1": {
+   "file": "hero/armor_ashen_robe_f_1.png",
+   "layout": "hero",
+   "frame": 128,
+   "anchor": [
+    64,
+    94
+   ],
+   "z": 35
+  },
+  "armor_ashen_robe_f_2": {
+   "file": "hero/armor_ashen_robe_f_2.png",
+   "layout": "hero",
+   "frame": 128,
+   "anchor": [
+    64,
+    94
+   ],
+   "z": 70
+  },
+  "head_kettle_0": {
+   "file": "hero/head_kettle_0.png",
+   "layout": "hero",
+   "frame": 128,
+   "anchor": [
+    64,
+    94
+   ],
+   "z": 135
+  },
+  "head_bascinet_0": {
+   "file": "hero/head_bascinet_0.png",
+   "layout": "hero",
+   "frame": 128,
+   "anchor": [
+    64,
+    94
+   ],
+   "z": 130
+  },
+  "head_horned_0": {
+   "file": "hero/head_horned_0.png",
+   "layout": "hero",
+   "frame": 128,
+   "anchor": [
+    64,
+    94
+   ],
+   "z": 130
+  },
+  "head_hood_grey_0": {
+   "file": "hero/head_hood_grey_0.png",
+   "layout": "hero",
+   "frame": 128,
+   "anchor": [
+    64,
+    94
+   ],
+   "z": 130
+  },
+  "cloak_cape_tattered_0": {
+   "file": "hero/cloak_cape_tattered_0.png",
+   "layout": "hero",
+   "frame": 128,
+   "anchor": [
+    64,
+    94
+   ],
+   "z": 85
+  },
+  "cloak_cape_tattered_1": {
+   "file": "hero/cloak_cape_tattered_1.png",
+   "layout": "hero",
+   "frame": 128,
+   "anchor": [
+    64,
+    94
+   ],
+   "z": 5
+  },
+  "cloak_cape_crimson_0": {
+   "file": "hero/cloak_cape_crimson_0.png",
+   "layout": "hero",
+   "frame": 128,
+   "anchor": [
+    64,
+    94
+   ],
+   "z": 85
+  },
+  "cloak_cape_crimson_1": {
+   "file": "hero/cloak_cape_crimson_1.png",
+   "layout": "hero",
+   "frame": 128,
+   "anchor": [
+    64,
+    94
+   ],
+   "z": 5
+  },
+  "weapon_axe_war_0": {
+   "file": "hero/weapon_axe_war_0.png",
+   "layout": "hero",
+   "frame": 128,
+   "anchor": [
+    64,
+    94
+   ],
+   "z": 9
+  },
+  "weapon_axe_war_1": {
+   "file": "hero/weapon_axe_war_1.png",
+   "layout": "hero",
+   "frame": 128,
+   "anchor": [
+    64,
+    94
+   ],
+   "z": 140
+  },
+  "weapon_axe_war_2": {
+   "file": "hero/weapon_axe_war_2.png",
+   "layout": "hero",
+   "frame": 128,
+   "anchor": [
+    64,
+    94
+   ],
+   "z": 8
+  },
+  "weapon_axe_war_3": {
+   "file": "hero/weapon_axe_war_3.png",
+   "layout": "hero",
+   "frame": 128,
+   "anchor": [
+    64,
+    94
+   ],
+   "z": 150
+  },
+  "weapon_spear_0": {
+   "file": "hero/weapon_spear_0.png",
+   "layout": "hero",
+   "frame": 128,
+   "anchor": [
+    64,
+    94
+   ],
+   "z": 140
+  },
+  "weapon_spear_1": {
+   "file": "hero/weapon_spear_1.png",
+   "layout": "hero",
+   "frame": 128,
+   "anchor": [
+    64,
+    94
+   ],
+   "z": 9
+  },
+  "weapon_scythe_0": {
+   "file": "hero/weapon_scythe_0.png",
+   "layout": "hero",
+   "frame": 128,
+   "anchor": [
+    64,
+    94
+   ],
+   "z": 140
+  },
+  "weapon_scythe_1": {
+   "file": "hero/weapon_scythe_1.png",
+   "layout": "hero",
+   "frame": 128,
+   "anchor": [
+    64,
+    94
+   ],
+   "z": 9
+  },
+  "weapon_scythe_2": {
+   "file": "hero/weapon_scythe_2.png",
+   "layout": "hero",
+   "frame": 128,
+   "anchor": [
+    64,
+    94
+   ],
+   "z": 150
+  },
+  "weapon_sword_arming_0": {
+   "file": "hero/weapon_sword_arming_0.png",
+   "layout": "hero",
+   "frame": 128,
+   "anchor": [
+    64,
+    94
+   ],
+   "z": 140
+  },
+  "weapon_sword_arming_1": {
+   "file": "hero/weapon_sword_arming_1.png",
+   "layout": "hero",
+   "frame": 128,
+   "anchor": [
+    64,
+    94
+   ],
+   "z": 9
+  },
+  "weapon_sword_arming_2": {
+   "file": "hero/weapon_sword_arming_2.png",
+   "layout": "hero",
+   "frame": 128,
+   "anchor": [
+    64,
+    94
+   ],
+   "z": 150
+  },
+  "weapon_sword_warden_0": {
+   "file": "hero/weapon_sword_warden_0.png",
+   "layout": "hero",
+   "frame": 128,
+   "anchor": [
+    64,
+    94
+   ],
+   "z": 9
+  },
+  "weapon_sword_warden_1": {
+   "file": "hero/weapon_sword_warden_1.png",
+   "layout": "hero",
+   "frame": 128,
+   "anchor": [
+    64,
+    94
+   ],
+   "z": 140
+  },
+  "weapon_bow_recurve_0": {
+   "file": "hero/weapon_bow_recurve_0.png",
+   "layout": "hero",
+   "frame": 128,
+   "anchor": [
+    64,
+    94
+   ],
+   "z": -1
+  },
+  "weapon_bow_recurve_1": {
+   "file": "hero/weapon_bow_recurve_1.png",
+   "layout": "hero",
+   "frame": 128,
+   "anchor": [
+    64,
+    94
+   ],
+   "z": 140
+  },
+  "weapon_bow_recurve_2": {
+   "file": "hero/weapon_bow_recurve_2.png",
+   "layout": "hero",
+   "frame": 128,
+   "anchor": [
+    64,
+    94
+   ],
+   "z": -1
+  },
+  "weapon_bow_recurve_3": {
+   "file": "hero/weapon_bow_recurve_3.png",
+   "layout": "hero",
+   "frame": 128,
+   "anchor": [
+    64,
+    94
+   ],
+   "z": 150
+  },
+  "weapon_staff_crystal_0": {
+   "file": "hero/weapon_staff_crystal_0.png",
+   "layout": "hero",
+   "frame": 128,
+   "anchor": [
+    64,
+    94
+   ],
+   "z": 140
+  },
+  "weapon_staff_crystal_1": {
+   "file": "hero/weapon_staff_crystal_1.png",
+   "layout": "hero",
+   "frame": 128,
+   "anchor": [
+    64,
+    94
+   ],
+   "z": 9
+  },
+  "weapon_staff_crystal_2": {
+   "file": "hero/weapon_staff_crystal_2.png",
+   "layout": "hero",
+   "frame": 128,
+   "anchor": [
+    64,
+    94
+   ],
+   "z": 150
+  },
+  "weapon_staff_crystal_3": {
+   "file": "hero/weapon_staff_crystal_3.png",
+   "layout": "hero",
+   "frame": 128,
+   "anchor": [
+    64,
+    94
+   ],
+   "z": -1
+  },
+  "weapon_staff_gnarled_0": {
+   "file": "hero/weapon_staff_gnarled_0.png",
+   "layout": "hero",
+   "frame": 128,
+   "anchor": [
+    64,
+    94
+   ],
+   "z": 140
+  },
+  "weapon_staff_gnarled_1": {
+   "file": "hero/weapon_staff_gnarled_1.png",
+   "layout": "hero",
+   "frame": 128,
+   "anchor": [
+    64,
+    94
+   ],
+   "z": 9
+  },
+  "weapon_staff_gnarled_2": {
+   "file": "hero/weapon_staff_gnarled_2.png",
+   "layout": "hero",
+   "frame": 128,
+   "anchor": [
+    64,
+    94
+   ],
+   "z": 150
+  },
+  "weapon_staff_gnarled_3": {
+   "file": "hero/weapon_staff_gnarled_3.png",
+   "layout": "hero",
+   "frame": 128,
+   "anchor": [
+    64,
+    94
+   ],
+   "z": -1
+  },
   "weapon_sword_long_0": {
    "file": "hero/weapon_sword_long_0.png",
    "layout": "hero",
@@ -1580,6 +2166,16 @@
     64,
     94
    ],
+   "z": -1
+  },
+  "weapon_bow_short_3": {
+   "file": "hero/weapon_bow_short_3.png",
+   "layout": "hero",
+   "frame": 128,
+   "anchor": [
+    64,
+    94
+   ],
    "z": 150
   },
   "weapon_wand_ash_0": {
@@ -1604,6 +2200,46 @@
   },
   "offhand_shield_round_0": {
    "file": "hero/offhand_shield_round_0.png",
+   "layout": "hero",
+   "frame": 128,
+   "anchor": [
+    64,
+    94
+   ],
+   "z": 110
+  },
+  "offhand_shield_heater_0": {
+   "file": "hero/offhand_shield_heater_0.png",
+   "layout": "hero",
+   "frame": 128,
+   "anchor": [
+    64,
+    94
+   ],
+   "z": 2
+  },
+  "offhand_shield_heater_1": {
+   "file": "hero/offhand_shield_heater_1.png",
+   "layout": "hero",
+   "frame": 128,
+   "anchor": [
+    64,
+    94
+   ],
+   "z": 110
+  },
+  "offhand_shield_kite_m_0": {
+   "file": "hero/offhand_shield_kite_m_0.png",
+   "layout": "hero",
+   "frame": 128,
+   "anchor": [
+    64,
+    94
+   ],
+   "z": 110
+  },
+  "offhand_shield_kite_f_0": {
+   "file": "hero/offhand_shield_kite_f_0.png",
    "layout": "hero",
    "frame": 128,
    "anchor": [
@@ -1822,6 +2458,166 @@
    "armor_cloak_dark_f_3",
    "armor_cloak_dark_f_4"
   ],
+  "armor:chainmail:m": [
+   "armor_chainmail_m_0",
+   "armor_chainmail_m_1",
+   "armor_chainmail_m_2",
+   "armor_chainmail_m_3"
+  ],
+  "armor:chainmail:f": [
+   "armor_chainmail_f_0",
+   "armor_chainmail_f_1",
+   "armor_chainmail_f_2",
+   "armor_chainmail_f_3"
+  ],
+  "armor:plate:m": [
+   "armor_plate_m_0",
+   "armor_plate_m_1",
+   "armor_plate_m_2",
+   "armor_plate_m_3",
+   "armor_plate_m_4"
+  ],
+  "armor:plate:f": [
+   "armor_plate_f_0",
+   "armor_plate_f_1",
+   "armor_plate_f_2",
+   "armor_plate_f_3",
+   "armor_plate_f_4"
+  ],
+  "armor:ashen_robe:m": [
+   "armor_ashen_robe_m_0",
+   "armor_ashen_robe_m_1",
+   "armor_ashen_robe_m_2"
+  ],
+  "armor:ashen_robe:f": [
+   "armor_ashen_robe_f_0",
+   "armor_ashen_robe_f_1",
+   "armor_ashen_robe_f_2"
+  ],
+  "head:kettle:m": [
+   "head_kettle_0"
+  ],
+  "head:kettle:f": [
+   "head_kettle_0"
+  ],
+  "head:bascinet:m": [
+   "head_bascinet_0"
+  ],
+  "head:bascinet:f": [
+   "head_bascinet_0"
+  ],
+  "head:horned:m": [
+   "head_horned_0"
+  ],
+  "head:horned:f": [
+   "head_horned_0"
+  ],
+  "head:hood_grey:m": [
+   "head_hood_grey_0"
+  ],
+  "head:hood_grey:f": [
+   "head_hood_grey_0"
+  ],
+  "cloak:cape_tattered:m": [
+   "cloak_cape_tattered_0",
+   "cloak_cape_tattered_1"
+  ],
+  "cloak:cape_tattered:f": [
+   "cloak_cape_tattered_0",
+   "cloak_cape_tattered_1"
+  ],
+  "cloak:cape_crimson:m": [
+   "cloak_cape_crimson_0",
+   "cloak_cape_crimson_1"
+  ],
+  "cloak:cape_crimson:f": [
+   "cloak_cape_crimson_0",
+   "cloak_cape_crimson_1"
+  ],
+  "weapon:axe_war:m": [
+   "weapon_axe_war_0",
+   "weapon_axe_war_1",
+   "weapon_axe_war_2",
+   "weapon_axe_war_3"
+  ],
+  "weapon:axe_war:f": [
+   "weapon_axe_war_0",
+   "weapon_axe_war_1",
+   "weapon_axe_war_2",
+   "weapon_axe_war_3"
+  ],
+  "weapon:spear:m": [
+   "weapon_spear_0",
+   "weapon_spear_1"
+  ],
+  "weapon:spear:f": [
+   "weapon_spear_0",
+   "weapon_spear_1"
+  ],
+  "weapon:scythe:m": [
+   "weapon_scythe_0",
+   "weapon_scythe_1",
+   "weapon_scythe_2"
+  ],
+  "weapon:scythe:f": [
+   "weapon_scythe_0",
+   "weapon_scythe_1",
+   "weapon_scythe_2"
+  ],
+  "weapon:sword_arming:m": [
+   "weapon_sword_arming_0",
+   "weapon_sword_arming_1",
+   "weapon_sword_arming_2"
+  ],
+  "weapon:sword_arming:f": [
+   "weapon_sword_arming_0",
+   "weapon_sword_arming_1",
+   "weapon_sword_arming_2"
+  ],
+  "weapon:sword_warden:m": [
+   "weapon_sword_warden_0",
+   "weapon_sword_warden_1"
+  ],
+  "weapon:sword_warden:f": [
+   "weapon_sword_warden_0",
+   "weapon_sword_warden_1"
+  ],
+  "weapon:bow_recurve:m": [
+   "weapon_bow_recurve_0",
+   "weapon_bow_recurve_1",
+   "weapon_bow_recurve_2",
+   "weapon_bow_recurve_3"
+  ],
+  "weapon:bow_recurve:f": [
+   "weapon_bow_recurve_0",
+   "weapon_bow_recurve_1",
+   "weapon_bow_recurve_2",
+   "weapon_bow_recurve_3"
+  ],
+  "weapon:staff_crystal:m": [
+   "weapon_staff_crystal_0",
+   "weapon_staff_crystal_1",
+   "weapon_staff_crystal_2",
+   "weapon_staff_crystal_3"
+  ],
+  "weapon:staff_crystal:f": [
+   "weapon_staff_crystal_0",
+   "weapon_staff_crystal_1",
+   "weapon_staff_crystal_2",
+   "weapon_staff_crystal_3"
+  ],
+  "weapon:staff_gnarled:m": [
+   "weapon_staff_gnarled_0",
+   "weapon_staff_gnarled_1",
+   "weapon_staff_gnarled_2",
+   "weapon_staff_gnarled_3"
+  ],
+  "weapon:staff_gnarled:f": [
+   "weapon_staff_gnarled_0",
+   "weapon_staff_gnarled_1",
+   "weapon_staff_gnarled_2",
+   "weapon_staff_gnarled_3"
+  ],
   "weapon:sword_long:m": [
    "weapon_sword_long_0",
    "weapon_sword_long_1",
@@ -1863,12 +2659,14 @@
   "weapon:bow_short:m": [
    "weapon_bow_short_0",
    "weapon_bow_short_1",
-   "weapon_bow_short_2"
+   "weapon_bow_short_2",
+   "weapon_bow_short_3"
   ],
   "weapon:bow_short:f": [
    "weapon_bow_short_0",
    "weapon_bow_short_1",
-   "weapon_bow_short_2"
+   "weapon_bow_short_2",
+   "weapon_bow_short_3"
   ],
   "weapon:wand_ash:m": [
    "weapon_wand_ash_0",
@@ -1883,6 +2681,20 @@
   ],
   "offhand:shield_round:f": [
    "offhand_shield_round_0"
+  ],
+  "offhand:shield_heater:m": [
+   "offhand_shield_heater_0",
+   "offhand_shield_heater_1"
+  ],
+  "offhand:shield_heater:f": [
+   "offhand_shield_heater_0",
+   "offhand_shield_heater_1"
+  ],
+  "offhand:shield_kite:m": [
+   "offhand_shield_kite_m_0"
+  ],
+  "offhand:shield_kite:f": [
+   "offhand_shield_kite_f_0"
   ]
  },
  "enemies": {

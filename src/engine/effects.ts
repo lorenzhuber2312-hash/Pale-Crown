@@ -143,6 +143,15 @@ export function applyEffects(c: Content, run: RunState, rng: Rng, effects: Effec
       log.push({ type: 'shop', id: e.shop });
     } else if ('forge' in e) {
       log.push({ type: 'forge' });
+    } else if ('purify' in e) {
+      let count = 0;
+      for (const entry of Object.values(h.equipment)) {
+        if (entry && c.items[entry.item]?.rarity === 'cursed' && !entry.purified) {
+          entry.purified = true;
+          count += 1;
+        }
+      }
+      log.push({ type: 'purify', count });
     } else if ('endRun' in e) {
       run.ended = { reason: 'victory', cause: e.endRun, ending: e.endRun };
     }

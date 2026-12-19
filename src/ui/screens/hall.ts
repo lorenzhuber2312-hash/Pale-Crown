@@ -14,7 +14,7 @@ export function hallScreen(app: App): HTMLElement {
         : h('ol', { class: 'hall-list' }, list.map((e, i) =>
             h('li', { class: `hall-row panel ${e.victory ? 'victory' : ''}` },
               h('span', { class: 'hall-rank num' }, i + 1),
-              portraitCanvas(app, e.heroId, 48),
+              portraitCanvas(app, e.heroId, 4),
               h('div', { class: 'hall-main' },
                 h('div', { class: 'hall-name' }, e.name, h('span', { class: 'small' }, ` · ${className(app.c, e.classId, e.gender)} · St. ${e.level}`)),
                 h('div', { class: 'small' }, e.victory ? `Sieg: ${app.c.stories[e.story]?.title ?? ''}` : e.cause),

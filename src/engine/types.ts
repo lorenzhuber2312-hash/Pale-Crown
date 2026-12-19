@@ -102,6 +102,8 @@ export type Effect =
   | { learnSkill: string }
   | { shop: string }
   | { forge: true }
+  /** lifts the curse lock from equipped cursed items */
+  | { purify: true }
   | { secret: string }
   | { strandFail: true }
   | { hold: true }
@@ -384,6 +386,7 @@ export type Change =
   | { type: 'secret'; id: string }
   | { type: 'shop'; id: string }
   | { type: 'forge' }
+  | { type: 'purify'; count: number }
   | { type: 'combat' }
   | { type: 'death' };
 
@@ -404,6 +407,8 @@ export interface InventoryEntry {
   count: number;
   /** forge level 0..5 */
   plus?: number;
+  /** cursed item whose curse was lifted: can be taken off */
+  purified?: boolean;
 }
 
 export interface HeroState {
