@@ -9,177 +9,14 @@ import { mkdirSync, rmSync, writeFileSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { parse } from 'yaml';
 import { Img } from './lib/png.ts';
+import { buildCreatures, loadCreatureConfig } from './lib/creatures.ts';
 import { ROOT, loadContent } from './lib/data.ts';
-import { COLORS, PALETTE, type ColorName } from '../src/render/palette.ts';
-import { TAGS, type AseSheet, type SpriteManifest } from '../src/render/spriteKit.ts';
+import { COLORS, PALETTE } from '../src/render/palette.ts';
+import { type AseSheet, type SpriteManifest } from '../src/render/spriteKit.ts';
 import {
   HERO_DURATIONS, HERO_FRAME, HERO_TAGS, Rgba, buildPart, detectVariant, ensureLpc, ensurePaths,
   loadDef, loadPalettes, partDirs, type Part,
 } from './lib/lpc.ts';
-
-type V = [number, number];
-const BEAST_FRAME = 32;
-const BEAST_DURATIONS = [420, 420, 90, 90, 180, 120, 220, 160, 120, 200, 160, 260, 260, 110, 130, 160, 260, 700];
-
-// ---------------------------------------------------------------- canvas helpers
-
-class Frame {
-  img = new Img(BEAST_FRAME, BEAST_FRAME);
-  px(x: number, y: number, c: ColorName | null) {
-    this.img.set(Math.round(x), Math.round(y), c === null ? null : COLORS[c]);
-  }
-  rect(x: number, y: number, w: number, h: number, c: ColorName) {
-    for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) this.px(x + i, y + j, c);
-  }
-  /** Bresenham line; thick adds a second pixel next to each point. */
-  line(a: V, b: V, c: ColorName, thick = false) {
-    for (const [x, y] of linePoints(a, b)) {
-      this.px(x, y, c);
-      if (thick) Math.abs(b[1] - a[1]) >= Math.abs(b[0] - a[0]) ? this.px(x + 1, y, c) : this.px(x, y - 1, c);
-    }
-  }
-  ellipse(cx: number, cy: number, rx: number, ry: number, c: ColorName | ((dx: number, dy: number, d: number) => ColorName | null)) {
-    for (let y = Math.floor(cy - ry); y <= Math.ceil(cy + ry); y++)
-      for (let x = Math.floor(cx - rx); x <= Math.ceil(cx + rx); x++) {
-        const dx = (x - cx) / rx;
-        const dy = (y - cy) / ry;
-        const d = dx * dx + dy * dy;
-        if (d <= 1.05) {
-          const col = typeof c === 'function' ? c(x - cx, y - cy, d) : c;
-          if (col) this.px(x, y, col);
-        }
-      }
-  }
-}
-
-function linePoints([x0, y0]: V, [x1, y1]: V): V[] {
-  x0 = Math.round(x0); y0 = Math.round(y0); x1 = Math.round(x1); y1 = Math.round(y1);
-  const out: V[] = [];
-  const dx = Math.abs(x1 - x0), dy = -Math.abs(y1 - y0);
-  const sx = x0 < x1 ? 1 : -1, sy = y0 < y1 ? 1 : -1;
-  let err = dx + dy;
-  for (;;) {
-    out.push([x0, y0]);
-    if (x0 === x1 && y0 === y1) break;
-    const e2 = 2 * err;
-    if (e2 >= dy) { err += dy; x0 += sx; }
-    if (e2 <= dx) { err += dx; y0 += sy; }
-  }
-  return out;
-}
-
-
-
-// ---------------------------------------------------------------- enemies
-
-interface BeastPose {
-  dx?: number;
-  dy?: number;
-  stretch?: number;
-  open?: boolean;
-  flat?: boolean;
-  scale?: number;
-  glow?: boolean;
-  dead?: boolean;
-  fade?: number;
-}
-
-// prettier-ignore
-const BEAST_POSES: BeastPose[] = [
-  {}, { dy: 1 },
-  { dx: -2, flat: true }, { dx: 6, stretch: 2, open: true }, { dx: 3, stretch: 1 },
-  { dx: -2, flat: true }, { dx: 6, stretch: 2, open: true }, { dx: 3, stretch: 1 },
-  { glow: true, dy: -1 }, { glow: true, scale: 1, dy: -2, open: true }, { glow: true },
-  { dx: -3, flat: true },
-  { dx: -1, flat: true },
-  { dx: -5, dy: -2 }, { dx: -3 },
-  { flat: true, fade: 1 }, { flat: true, dx: -1, fade: 2 }, { dead: true, fade: 3 },
-];
-
-function rat(f: Frame, p: BeastPose) {
-  const dx = p.dx ?? 0;
-  const dy = (p.dy ?? 0) + (p.flat ? 1 : 0);
-  const st = p.stretch ?? 0;
-  const ry = p.flat ? 3 : 4;
-  // tail
-  f.line([7 + dx, 25 + dy], [3 + dx, 22 + dy], 'peach');
-  f.line([3 + dx, 22 + dy], [1 + dx, 18 + dy], 'tan');
-  // legs
-  for (const x of [9, 12, 17, 20]) f.rect(x + dx + (x > 14 ? st : 0), 27, 1, 3, 'slate');
-  f.ellipse(13 + dx + st / 2, 24 + dy, 7 + st / 2, ry, (_x, y) => (y < -ry + 1.5 ? 'slate' : y > ry - 1.2 ? 'ash' : 'stone'));
-  // head
-  const hx = 21 + dx + st;
-  const hy = 23 + dy;
-  f.ellipse(hx, hy, 4, 3, (_x, y) => (y > 1.5 ? 'ash' : 'stone'));
-  f.rect(hx + 3, hy, 3, 2, 'stone');
-  f.px(hx + 6, hy, 'peach');
-  f.px(hx + 1, hy - 1, 'red');
-  f.rect(hx - 2, hy - 5, 2, 3, 'stone');
-  f.px(hx - 1, hy - 4, 'peach');
-  for (const x of [hx + 3, hx + 5]) f.px(x, hy - 2, 'mist');
-  if (p.open) {
-    f.rect(hx + 2, hy + 2, 4, 1, 'blood');
-    f.px(hx + 5, hy + 3, 'bone');
-    f.px(hx + 3, hy + 3, 'bone');
-  }
-}
-
-function wisp(f: Frame, p: BeastPose) {
-  const fade = p.fade ?? 0;
-  const r = 4.5 + (p.scale ?? 0) - fade * 1.2;
-  const cx = 16 + (p.dx ?? 0);
-  const cy = 17 + (p.dy ?? 0);
-  if (r <= 0.5) {
-    f.px(cx, cy, 'ice');
-    f.px(cx - 3, cy + 2, 'sky');
-    f.px(cx + 2, cy - 3, 'sky');
-    return;
-  }
-  // trailing veil
-  for (let i = 1; i <= 7 - fade * 2; i++) {
-    const x = cx - 2 - i;
-    const y = cy + 2 + Math.round(Math.sin(i * 0.9) * 1.5);
-    f.px(x, y, i < 4 ? 'sky' : 'blue');
-    if (i < 4) f.px(x, y + 1, 'blue');
-  }
-  f.ellipse(cx, cy, r, r, (x, y, d) => {
-    if (d < 0.2) return fade ? 'ice' : 'parchment';
-    if (d < 0.5) return 'ice';
-    if (d < 0.8) return 'sky';
-    return (Math.round(x) + Math.round(y)) % 2 === 0 ? 'blue' : null;
-  });
-  if (!fade) {
-    f.px(cx + 1, cy - 1, 'navy');
-    f.px(cx + 3, cy - 1, 'navy');
-  }
-  if (p.glow) for (const [x, y] of [[-6, -4], [5, -6], [7, 3], [-5, 5]] as V[]) f.px(cx + x, cy + y, 'ice');
-}
-
-
-function beastSheet(paint: (f: Frame, p: BeastPose) => void): Img {
-  const sheet = new Img(BEAST_FRAME * BEAST_POSES.length, BEAST_FRAME);
-  BEAST_POSES.forEach((pose, i) => {
-    const f = new Frame();
-    paint(f, pose);
-    blitFrame(sheet, f.img, i, pose.dead ? 'flip' : undefined);
-  });
-  return sheet;
-}
-
-/** Copies one 32×32 frame into the sheet; 'rot' lays it on its back (90° ccw), 'flip' turns it upside down. */
-function blitFrame(sheet: Img, src: Img, index: number, mode?: 'rot' | 'flip') {
-  for (let y = 0; y < BEAST_FRAME; y++)
-    for (let x = 0; x < BEAST_FRAME; x++) {
-      const s = (y * BEAST_FRAME + x) * 4;
-      if (!src.data[s + 3]) continue;
-      let tx = x, ty = y;
-      if (mode === 'rot') { tx = y; ty = BEAST_FRAME - 1 - x + 10; }
-      if (mode === 'flip') { ty = 50 - y; }
-      if (tx < 0 || ty < 0 || tx >= BEAST_FRAME || ty >= BEAST_FRAME) continue;
-      sheet.data.set(src.data.subarray(s, s + 4), (ty * sheet.w + index * BEAST_FRAME + tx) * 4);
-    }
-}
-
 
 // ---------------------------------------------------------------- LPC parts
 
@@ -211,7 +48,7 @@ interface Job {
 
 interface OutSheet {
   name: string;
-  layout: 'hero' | 'beast';
+  layout: string;
   group: 'hero' | 'enemy';
   img: Rgba;
   frame: number;
@@ -257,11 +94,6 @@ function composeLayers(layers: { z: number; img: Rgba }[]): Rgba {
   const out = new Rgba(sorted[0].img.w, sorted[0].img.h);
   for (const l of sorted) out.blit(l.img, 0, 0, l.img.w, l.img.h, 0, 0);
   return out;
-}
-
-function scaleImg(img: Img, f: number): Rgba {
-  const s = img.scaled(f);
-  return new Rgba(s.w, s.h, new Uint8Array(s.data));
 }
 
 async function main() {
@@ -327,10 +159,12 @@ async function main() {
     sheets.push({ name: id, layout: 'hero', group: 'enemy', img: composeLayers(layers), frame: HERO_FRAME, tags: HERO_TAGS, durations: HERO_DURATIONS });
     enemies[id] = id;
   }
-  // beasts LPC does not have: procedural, doubled
-  for (const [id, paint] of [['moor_rat', rat], ['will_o_wisp', wisp]] as const) {
-    sheets.push({ name: id, layout: 'beast', group: 'enemy', img: scaleImg(beastSheet(paint), 2), frame: BEAST_FRAME * 2, tags: TAGS, durations: BEAST_DURATIONS });
-    enemies[id] = id;
+  // creatures the generator has no layers for: cut 1:1 from LPC-style sheets (tools/creatures.yaml)
+  const creatureCfg = loadCreatureConfig();
+  const creatures = buildCreatures(creatureCfg);
+  for (const cr of creatures) {
+    sheets.push({ name: cr.id, layout: `creature:${cr.id}`, group: 'enemy', img: cr.img, frame: cr.frame, tags: cr.tags, durations: cr.durations });
+    enemies[cr.id] = cr.id;
   }
 
   // write
@@ -341,11 +175,12 @@ async function main() {
     skinTones: cfg.skinTones,
     hairColors: cfg.hairColors,
     palettes: { body: pal.body, hair: pal.hair },
-    layouts: { hero: { tags: HERO_TAGS, durations: HERO_DURATIONS }, beast: { tags: TAGS, durations: BEAST_DURATIONS } },
+    layouts: { hero: { tags: HERO_TAGS, durations: HERO_DURATIONS } },
     sheets: {},
     parts,
     enemies,
   };
+  for (const s of sheets) if (s.layout !== 'hero') manifest.layouts[s.layout] = { tags: s.tags, durations: s.durations };
   for (const s of sheets) {
     const dir = join(ROOT, 'assets', 'sprites', s.group);
     mkdirSync(dir, { recursive: true });
@@ -368,6 +203,11 @@ async function main() {
   for (const p of allParts)
     for (const c of loadDef(p.def).credits ?? [])
       credited.set(c.file, { file: c.file, authors: c.authors.join(', '), licenses: c.licenses.join(', '), urls: c.urls.join(' ') });
+  for (const cr of creatures)
+    for (const id of cr.sources) {
+      const src = creatureCfg.sources[id];
+      credited.set(`creature/${cr.id}:${id}`, { file: `enemy/${cr.id}.png`, authors: src.author, licenses: src.license, urls: src.page });
+    }
   const rows = [...credited.values()].sort((a, b) => a.file.localeCompare(b.file));
   const csv = ['file,authors,licenses,urls', ...rows.map((r) => [r.file, r.authors, r.licenses, r.urls].map((v) => `"${v.replace(/"/g, '""')}"`).join(','))];
   writeFileSync(join(ROOT, 'assets', 'sprites', 'CREDITS.csv'), csv.join('\n') + '\n');

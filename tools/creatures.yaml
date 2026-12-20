@@ -1,0 +1,190 @@
+# Creatures that the LPC character generator has no layers for, cut from free LPC-style sheets
+# by tools/lib/creatures.ts (called from npm run sprites). Frames are copied 1:1 (never scaled),
+# bottom-centred in a square frame and turned to face east (enemies are mirrored in battle).
+# Colour grades use the same operations as tools/backdrops.yaml.
+
+sources:
+  wolf:
+    url: https://opengameart.org/sites/default/files/wolfsheet1.png
+    page: https://opengameart.org/content/lpc-wolf-animation
+    author: Stephen "Redshrike" Challener, contributed by William.Thompsonj
+    license: CC-BY 3.0 / GPL 3.0
+  golem_walk:
+    url: https://opengameart.org/sites/default/files/golem-walk.png
+    page: https://opengameart.org/content/lpc-golem
+    author: Stephen "Redshrike" Challener, contributed by William.Thompsonj
+    license: CC-BY 3.0 / GPL 3.0
+  golem_atk:
+    url: https://opengameart.org/sites/default/files/golem-atk.png
+    page: https://opengameart.org/content/lpc-golem
+    author: Stephen "Redshrike" Challener, contributed by William.Thompsonj
+    license: CC-BY 3.0 / GPL 3.0
+  golem_die:
+    url: https://opengameart.org/sites/default/files/golem-die.png
+    page: https://opengameart.org/content/lpc-golem
+    author: Stephen "Redshrike" Challener, contributed by William.Thompsonj
+    license: CC-BY 3.0 / GPL 3.0
+  spiders:
+    url: https://opengameart.org/sites/default/files/LPC_Spiders.zip
+    page: https://opengameart.org/content/lpc-spider
+    author: Stephen "Redshrike" Challener, contributed by William.Thompsonj
+    license: CC-BY 3.0 / GPL 3.0
+  rat:
+    url: https://opengameart.org/sites/default/files/rat_1.png
+    page: https://opengameart.org/content/rodents-rat-rework
+    author: Tuomo Untinen (Reemax), Jordan Irwin (AntumDeluge)
+    license: CC-BY-SA 3.0
+  bat:
+    url: https://opengameart.org/sites/default/files/bat_2.png
+    page: https://opengameart.org/content/lpc-bat-combinedextended
+    author: bagzie, bluecarrot16 (combined by Evert)
+    license: OGA-BY 3.0
+  wolfman:
+    url: https://opengameart.org/sites/default/files/lpc_wolfman.zip
+    page: https://opengameart.org/content/lpc-wolfman
+    author: Benjamin K. Smith (BenCreating), Johannes Sjölund (wulax), Matthew Krohn (makrohn), Stephen Challener (Redshrike), William.Thompsonj; commissioned by castelonia
+    license: CC-BY-SA 3.0 / GPL 3.0
+  effects:
+    url: https://opengameart.org/sites/default/files/effects_5.png
+    page: https://opengameart.org/content/lpc-items-and-game-effects
+    author: Tuomo Untinen (Reemax)
+    license: CC-BY-SA 3.0 / GPL 2.0 / GPL 3.0
+  trees:
+    url: https://opengameart.org/sites/default/files/lpc-trees.zip
+    page: https://opengameart.org/content/lpc-trees
+    author: bluecarrot16, Jetrel, Zabin, Hyptosis, Surt, Buch, Johann Charlot, Stephen Challener and the Open Surge team, Gaurav Munjal, Ivan Voirol (Silver IV), Guido Bos, Yar, Paulina Riva (PauR), William.Thompsonj, Casper Nilsson, ansimuz, qubodup, Bart K., Blarumyrran, Lanea Zimmerman (Sharm), Leonard Pabin, Chris Phillips, Barbara Rivera, Talosaurus ([LPC] Trees Mega-Pack)
+    license: CC-BY-SA 3.0
+
+grades:
+  # peat: the stone golem becomes wet black-brown peat with moss in the light
+  peat:
+    - { op: ramp, colors: ['#17120f', '#2e241c', '#4a3a2a', '#5e5536', '#7d7a4c'] }
+  # bog spider: dull olive body, pale markings
+  bog:
+    - { op: hsl, setHue: 70, sat: 0.35, light: 0.8 }
+  # carrion bat: soot grey with a hint of red
+  soot:
+    - { op: hsl, setHue: 350, sat: 0.25, light: 0.85 }
+  # will-o'-wisp: cold bluish ghost light
+  wisp:
+    - { op: hsl, setHue: 195, sat: 0.6, lightAdd: 0.05 }
+  # willow mother: wet grey-green willow bark, the leaf litter at the roots turns to bog moss
+  willow:
+    - { op: ramp, colors: ['#161a13', '#2a3022', '#414a32', '#5c6446', '#7c7e5e', '#a09c7c'] }
+  # pale wolf: ash-white pelt, almost no colour
+  palepelt:
+    - { op: hsl, sat: 0.1, light: 1.5, lightAdd: 0.12 }
+  # moor wolf: darker, greyer pelt
+  greypelt:
+    - { op: hsl, sat: 0.45, light: 0.85 }
+
+# tags: idle, attack, cast, hit, death (cast defaults to attack). Each tag lists frames as
+# [column, row] cells of `cell` size, counted from `at` in `file` of `src`. mirror: source faces west.
+creatures:
+  wolf:
+    src: wolf
+    frame: 64
+    grade: greypelt
+    cell: [64, 32]
+    at: [320, 0]
+    tags:
+      idle: { frames: [[0, 0]], ms: 600 }
+      attack: { frames: [[0, 5], [1, 5], [2, 5], [3, 5], [4, 5]], ms: 90 }
+      cast: { cell: [64, 64], at: [320, 32], frames: [[0, 0], [1, 0], [2, 0], [3, 0]], ms: 160 }
+      hit: { frames: [[1, 0]], ms: 200 }
+      death: { frames: [[1, 0], [2, 0], [3, 0]], ms: 220 }
+
+  # pale wolf: the same LPC wolf, bleached like the Grey Ones
+  pale_wolf:
+    src: wolf
+    frame: 64
+    grade: palepelt
+    cell: [64, 32]
+    at: [320, 0]
+    tags:
+      idle: { frames: [[0, 0]], ms: 600 }
+      attack: { frames: [[0, 5], [1, 5], [2, 5], [3, 5], [4, 5]], ms: 80 }
+      cast: { cell: [64, 64], at: [320, 32], frames: [[0, 0], [1, 0], [2, 0], [3, 0]], ms: 160 }
+      hit: { frames: [[1, 0]], ms: 200 }
+      death: { frames: [[1, 0], [2, 0], [3, 0]], ms: 220 }
+
+  peat_golem:
+    src: golem_walk
+    frame: 96
+    grade: peat
+    cell: [64, 64]
+    tags:
+      idle: { frames: [[0, 1], [3, 1]], ms: 700 }
+      attack: { src: golem_atk, cell: [64, 96], frames: [[0, 1], [1, 1], [2, 1], [3, 1], [4, 1], [5, 1], [6, 1]], ms: 100 }
+      hit: { frames: [[1, 1]], ms: 200 }
+      death: { src: golem_die, cell: [64, 64], frames: [[0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0]], ms: 150 }
+
+  bog_spider:
+    src: spiders
+    file: LPC_Spiders/spider05.png
+    frame: 64
+    grade: bog
+    cell: [64, 64]
+    tags:
+      idle: { frames: [[0, 3], [1, 3]], ms: 400 }
+      attack: { frames: [[5, 3], [6, 3], [7, 3], [8, 3], [9, 3]], ms: 90 }
+      hit: { frames: [[2, 3]], ms: 200 }
+      death: { frames: [[0, 4], [1, 4], [2, 4], [3, 4]], ms: 180 }
+
+  moor_rat:
+    src: rat
+    frame: 32
+    cell: [32, 32]
+    tags:
+      idle: { frames: [[0, 1], [2, 1]], ms: 500 }
+      attack: { frames: [[1, 1], [2, 1], [0, 1]], ms: 110 }
+      hit: { frames: [[1, 1]], ms: 200 }
+      death: { frames: [[1, 1]], ms: 400 }
+
+  carrion_bat:
+    src: bat
+    frame: 48
+    grade: soot
+    cell: [32, 32]
+    lift: 14
+    tags:
+      idle: { frames: [[0, 3], [1, 3], [2, 3], [3, 3]], ms: 130 }
+      attack: { frames: [[0, 7], [1, 7], [2, 7]], ms: 90 }
+      hit: { frames: [[1, 3]], ms: 200 }
+      death: { frames: [[0, 8], [1, 8], [2, 8], [3, 8]], ms: 150 }
+
+  werewolf:
+    src: wolfman
+    file: LPC Wolfman/Male/Gray/Walk.png
+    frame: 64
+    cell: [64, 64]
+    tags:
+      idle: { frames: [[0, 3]], ms: 600 }
+      attack: { file: LPC Wolfman/Male/Gray/Slash.png, frames: [[0, 3], [1, 3], [2, 3], [3, 3], [4, 3], [5, 3]], ms: 80 }
+      cast: { file: LPC Wolfman/Male/Gray/Cast.png, frames: [[0, 3], [1, 3], [2, 3], [3, 3], [4, 3], [5, 3], [6, 3]], ms: 110 }
+      hit: { file: LPC Wolfman/Male/Gray/Hurt.png, frames: [[1, 0]], ms: 200 }
+      death: { file: LPC Wolfman/Male/Gray/Hurt.png, frames: [[0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0]], ms: 140 }
+
+  will_o_wisp:
+    src: effects
+    frame: 48
+    grade: wisp
+    cell: [32, 32]
+    lift: 12
+    tags:
+      idle: { frames: [[8, 3], [9, 3], [10, 3], [9, 3]], ms: 170 }
+      attack: { frames: [[9, 0], [10, 0], [11, 0], [10, 0]], ms: 80 }
+      cast: { frames: [[7, 3], [8, 3], [9, 3], [10, 3]], ms: 120 }
+      hit: { frames: [[10, 3]], ms: 200 }
+      death: { frames: [[10, 3], [11, 0], [10, 0], [9, 0]], ms: 150 }
+
+  # final boss of story A: a dead LPC tree read as a figure, with willow hair, cocoons and a face
+  # drawn in code (tools/lib/willowMother.ts)
+  willow_mother:
+    src: trees
+    file: lpc-trees/trees-dead.png
+    frame: 160
+    grade: willow
+    crop: [178, 539, 92, 156]
+    rig: willow_mother
+    tags: {}

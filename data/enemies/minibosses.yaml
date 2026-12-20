@@ -1,0 +1,62 @@
+# Mini bosses at the end of side strands. Never drawn as random encounters.
+- id: reeve_ruprecht
+  name: Ruprecht, der Räubervogt
+  description: Er war Vogt von Ebersfurt, bis der Graf floh und die Steuern ausblieben. Jetzt nimmt er sie selbst ein, mit der Axt und zwanzig Mann.
+  tier: 5
+  rarity: epic
+  family: human
+  regions: [grenzmark, fennmoor]
+  boss: mini
+  hp: 90
+  armor: 5
+  xp: 120
+  attacks:
+    - { id: axe, name: Vogtsaxt, power: 15, defense: { kind: swipe, directions: [left, right, down], timing: 620, perfect: counter }, anim: slash }
+    - { id: tax, name: „Steuereintreiben“, power: 5, defense: { kind: sequence, beats: 4, timing: 300, perfect: counter }, anim: slash }
+    - { id: roar, name: Befehl an die Bande, power: 12, defense: { kind: hold, timing: 1300, perfect: mana }, anim: cast, weight: 1 }
+  loot:
+    - { gold: [60, 90], chance: 100 }
+    - { item: bearded_axe, chance: 60 }
+
+- id: raven_witch
+  name: Die Hexe von Rabenhain
+  description: Sie lebt seit vierzig Jahren im Rabenhain, und seit vierzig Jahren erzählt man sich, sie stehle Kinder. Gestohlen hat sie keines. Aber sie hat aufgehört, es zu bestreiten.
+  tier: 5
+  rarity: epic
+  family: human
+  regions: [fennmoor, grenzmark]
+  boss: mini
+  hp: 75
+  armor: 2
+  evasion: 10
+  xp: 120
+  weaknesses: [holy]
+  resistances: [shadow]
+  attacks:
+    - { id: ravens, name: Rabenschwarm, power: 4, defense: { kind: sequence, beats: 5, timing: 280, perfect: counter }, anim: cast }
+    - { id: curse, name: Bannwort, power: 14, defense: { kind: hold, timing: 1400, perfect: mana }, anim: cast, element: shadow }
+    - { id: staff, name: Stockhieb, power: 10, defense: { kind: tap, timing: 600, perfect: counter }, anim: slash }
+  loot:
+    - { gold: [30, 50], chance: 100 }
+    - { item: gnarled_staff, chance: 50 }
+    - { item: crow_feather, chance: 50 }
+
+- id: werewolf
+  name: Der Werwolf von Ebersfurt
+  description: Bei Tag ist er Matthis, der Müllerssohn, der sich an nichts erinnert. Bei Nacht ist er das, was die Mühle leer gefressen hat.
+  tier: 7
+  rarity: epic
+  family: beast
+  regions: [grenzmark]
+  boss: mini
+  hp: 130
+  armor: 4
+  xp: 200
+  weaknesses: [fire, holy]
+  attacks:
+    - { id: claws, name: Klauenhieb, power: 18, defense: { kind: swipe, directions: [left, right, up, down], timing: 540, perfect: counter }, anim: slash }
+    - { id: frenzy, name: Blutrausch, power: 6, defense: { kind: sequence, beats: 5, timing: 250, perfect: counter }, anim: slash }
+    - { id: howl, name: Mondgeheul, power: 14, defense: { kind: hold, timing: 1300, perfect: mana }, anim: cast, weight: 1 }
+  loot:
+    - { gold: [40, 70], chance: 100 }
+    - { item: moonsilver_ring, chance: 40 }

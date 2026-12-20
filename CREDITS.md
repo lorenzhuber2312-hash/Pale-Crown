@@ -1,6 +1,6 @@
 # Credits
 
-Texts, music, sound effects, UI graphics, weather overlays, portraits (for now) and the beast enemies (rat, wisp) are made for this project (generated in code or written by hand).
+Texts, music, sound effects, UI graphics and weather overlays are made for this project (generated in code or written by hand).
 
 ## Character sprites (heroes, humanoid enemies)
 Composed by `tools/gen-sprites.ts` from the **Universal LPC Spritesheet Character Generator**
@@ -13,6 +13,17 @@ re-arranged into 128×128 frames.
 - Exact list per file with author, license and source URLs: `assets/sprites/CREDITS.csv`
 - Since parts are CC-BY-SA / GPL, the generated sprite sheets in `assets/sprites/` are shared under the same terms.
 
+## Creatures (beasts and bosses)
+Cut 1:1 from LPC-style sheets by `tools/lib/creatures.ts` (`tools/creatures.yaml`), partly recoloured;
+shared under the same terms. Per-file list in `assets/sprites/CREDITS.csv`.
+- **LPC Wolf Animation**, **LPC Golem**, **LPC Spider** by Stephen "Redshrike" Challener, contributed by William.Thompsonj – CC-BY 3.0 / GPL 3.0 –
+  https://opengameart.org/content/lpc-wolf-animation · https://opengameart.org/content/lpc-golem · https://opengameart.org/content/lpc-spider
+- **Rodents – rat rework** by Tuomo Untinen (Reemax), Jordan Irwin (AntumDeluge) – CC-BY-SA 3.0 – https://opengameart.org/content/rodents-rat-rework
+- **LPC Bat (combined/extended)** by bagzie, bluecarrot16 (combined by Evert) – OGA-BY 3.0 – https://opengameart.org/content/lpc-bat-combinedextended
+- **LPC Wolfman** by Benjamin K. Smith (BenCreating), Johannes Sjölund (wulax), Matthew Krohn (makrohn), Stephen Challener (Redshrike), William.Thompsonj; commissioned by castelonia – CC-BY-SA 3.0 / GPL 3.0 – https://opengameart.org/content/lpc-wolfman
+- Will-o'-wisp flames from **[LPC] Items and game effects** by Tuomo Untinen (Reemax) – CC-BY-SA 3.0 – https://opengameart.org/content/lpc-items-and-game-effects
+- The Willow Mother is built on a dead tree from **[LPC] Trees Mega-Pack** by bluecarrot16, Jetrel, Zabin, Hyptosis, Surt, Buch, Johann Charlot, Stephen Challener and the Open Surge team, Gaurav Munjal, Ivan Voirol (Silver IV), Guido Bos, Yar, Paulina Riva (PauR), William.Thompsonj, Casper Nilsson, ansimuz, qubodup, Bart K., Blarumyrran, Lanea Zimmerman (Sharm), Leonard Pabin, Chris Phillips, Barbara Rivera, Talosaurus – CC-BY-SA 3.0 – https://opengameart.org/content/lpc-trees ;
+  willow hair, cocoons, face and animation drawn for this project (`tools/lib/willowMother.ts`).
 
 ## Scene backdrops
 - **Pixel Art Fantasy Game Battlegrounds** by CraftPix.net 2D Game Assets – OGA-BY 3.0 –

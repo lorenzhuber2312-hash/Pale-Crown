@@ -96,4 +96,344 @@ stages:
             - { item: herb_pouch }
             - { journal: "Ich habe bis zum Morgen gewartet. Das Moor sah aus wie immer." }
 
-subEvents: []
+  - id: wm_s2_peat_grave
+    title: Das Torfgrab
+    image: { scene: moor }
+    text: |
+      Im alten Torfstich östlich des Dorfes haben die Stecher etwas gefunden. Sie stehen im Kreis und sehen nicht hin. In der braunen Wand liegt eine Frau, so gut erhalten, als hätte sie sich gestern hingelegt. Ihre Haut ist dunkel wie Leder, ihr Mund mit grobem Faden zugenäht.
+
+      In den Händen hält sie eine Puppe. Auf deren Bauch ist mit rotem Garn ein Name gestickt: *Marwe*. Eine junge Torfstecherin mit verbundenen Händen hat sie freigelegt. „Dreihundert Jahre“, sagt sie, „mindestens. Und sie liegt mit dem Gesicht nach Osten. Wie das Schilf.“
+    options:
+      - text: Die Naht am Mund aufschneiden.
+        check: { stat: wis, difficulty: 9 }
+        success:
+          text: |
+            Der Faden reißt mit einem trockenen Laut. Aus dem Mund der Toten kommt kein Atem, nur ein Ton – die ersten vier Noten des Liedes, das Jorin im Schlaf gesungen hat. Dann fällt der Kiefer herab, und sie ist nur noch eine Leiche.
+          effects:
+            - { flag: wm_corpse_spoke }
+            - { xp: 20 }
+            - { journal: "Die Tote im Torf hat die ersten Noten des Liedes gesungen, als ich ihr den Mund aufschnitt." }
+        failure:
+          text: |
+            Kaum ist der Faden durch, schießt schwarzes Wasser aus dem Mund der Toten, so viel, wie kein Körper fassen kann. Es brennt auf der Haut wie Brennnesseln. Die Stecher ziehen dich weg und decken die Frau mit Torf zu.
+          effects:
+            - { hp: -6 }
+            - { journal: "Aus dem Mund der Toten kam schwarzes Wasser. Es brannte wie Nesseln." }
+      - text: Die Puppe aus ihren Händen lösen.
+        result:
+          text: |
+            Die Finger halten fest, als wollten sie die Puppe nicht hergeben. Als du sie endlich frei hast, ist einer der Finger gebrochen. Die Puppe ist leichter, als sie aussieht, und innen raschelt etwas wie trockenes Papier.
+          effects:
+            - { item: marwe_doll }
+            - { journal: "Ich habe der Toten die Puppe abgenommen. Darauf steht der Name Marwe. Innen raschelt Papier." }
+      - text: Mit der Torfstecherin reden.
+        result:
+          text: |
+            Sie heißt Ilka. Ihre Schwester Nele ist eines der fünf Kinder. „Ich habe gegraben, weil ich nicht schlafen kann“, sagt sie. „Und weil ich wissen wollte, ob das Moor etwas zurückgibt, wenn man lange genug sucht.“
+
+            Sie erzählt, dass die alten Leute die Tote kennen, ohne sie je gesehen zu haben: Marwe, die Heilerin, die in der großen Seuche die Kinder ins Moor geführt hat. Wohin, weiß niemand. Die Grauen Schwestern in der Grenzmark sollen darüber Bücher haben.
+          effects:
+            - { flag: wm_met_ilka }
+            - { journal: "Ilka, eine Torfstecherin, sucht ihre Schwester Nele. Die Tote heißt Marwe. Die Grauen Schwestern in der Grenzmark haben vielleicht Aufzeichnungen." }
+      - text: Für die Tote beten.
+        when: { class: [pilgrim] }
+        result:
+          text: |
+            Du sprichst die Worte, die man im Moor über Ertrunkenen spricht. Bei der dritten Zeile bewegen sich die Lippen unter der Naht. Du hörst es nur, weil du nahe genug bist: „Sie singt, weil niemand die Namen ruft.“
+          effects:
+            - { flag: wm_corpse_spoke }
+            - { xp: 25 }
+            - { journal: "Die Tote flüsterte: „Sie singt, weil niemand die Namen ruft.“" }
+
+  - id: wm_s3_abbey
+    title: Die Abtei der Grauen Schwestern
+    image: { scene: fields }
+    text: |
+      Zwei Tage Weg über verbrannte Felder bis zur Grenzmark. Die Abtei steht auf einem Hügel, die Mauern rußig, das Tor offen. Im Hof liegen Graue auf Strohsäcken, an die Betten gebunden, und Schwestern in grauen Kutten flößen ihnen Brühe ein. Keiner der Grauen schluckt.
+
+      Die Äbtissin hört dich an, ohne die Arbeit zu unterbrechen. „Das Archiv ist für Schwestern“, sagt sie. „Wir haben genug zu tun mit den Lebenden.“
+    options:
+      - text: Um Einsicht in das Archiv bitten.
+        check: { stat: cha, difficulty: 10, itemBonus: { academy_ring: 3, company_contract: 2 } }
+        success:
+          text: Die Äbtissin sieht dich lange an, dann ruft sie nach Schwester Adelheid. „Eine Stunde“, sagt sie. „Und fass nichts an, was du nicht lesen kannst.“
+          effects: [ { travel: grenzmark } ]
+          next: wm_s3_archive
+        failure:
+          text: |
+            „Nein.“ Als du dich abwendest, reißt sich einer der Grauen von seinem Bett los und geht auf die nächste Schwester los.
+          effects:
+            - { travel: grenzmark }
+            - combat:
+                enemies: [grey_one]
+                canFlee: false
+                win:
+                  text: Der Graue liegt still. Die Äbtissin wischt sich das Blut vom Ärmel und nickt Schwester Adelheid zu. „Zeig es ihm. Er hat es sich verdient.“
+                  next: wm_s3_archive
+      - text: Eine Nacht im Krankensaal helfen.
+        result:
+          text: |
+            Du trägst Eimer, wäschst Laken und hältst einen Grauen fest, der im Dunkeln zu singen beginnt. Gegen Morgen bringt dich Schwester Adelheid ins Archiv, ohne dass jemand es ihr befohlen hat.
+          effects:
+            - { travel: grenzmark }
+            - { time: 2 }
+            - { hp: -3 }
+            - { xp: 15 }
+          next: wm_s3_archive
+
+  - id: wm_s4_ferry
+    title: Die Irrlichtfähre
+    image: { scene: moor_night }
+    text: |
+      Zurück im Fennmoor. Hinter den Torfstichen beginnt das offene Wasser, und dort gibt es nur einen Weg: die Fähre. Der Fährmann ist so alt, dass seine Augen weiß geworden sind. Über seinem Kahn schwebt ein Irrlicht wie eine Laterne.
+
+      „Kein Geld“, sagt er, bevor du fragst. „Eine Erinnerung. Was du mir gibst, behalte ich. Du wirst es nicht vermissen. Das sagen alle.“
+    options:
+      - text: Ihm die Erinnerung an das Gesicht deiner Mutter geben.
+        result:
+          text: |
+            Er legt dir zwei kalte Finger an die Schläfe. Danach weißt du noch, dass du eine Mutter hast, dass sie Fischsuppe kocht und beim Lachen die Hand vor den Mund hält. Ihr Gesicht ist fort.
+          effects:
+            - { travel: fennmoor }
+            - { journal: "Ich weiß nicht mehr, wie meine Mutter aussieht. Der Fährmann hat es." }
+          next: wm_s4_ilka
+      - text: Ihm die Erinnerung an Jorins Lachen geben.
+        result:
+          text: |
+            Es tut nicht weh. Du erinnerst dich, dass Jorin oft gelacht hat. Wie es klang, weißt du nicht mehr. Der Fährmann lächelt zum ersten Mal.
+          effects:
+            - { travel: fennmoor }
+            - { flag: wm_gave_jorin }
+            - { journal: "Ich habe Jorins Lachen hergegeben. Ich weiß nicht, ob ich ihn an seiner Stimme erkennen würde." }
+          next: wm_s4_ilka
+      - text: Den Kahn mit Gewalt nehmen.
+        check: { stat: str, difficulty: 11 }
+        success:
+          text: Der Alte wehrt sich nicht. Er setzt sich ans Ufer und sieht dir nach. Das Irrlicht bleibt bei ihm.
+          effects: [ { travel: fennmoor }, { hp: -2 } ]
+          next: wm_s4_ilka
+        failure:
+          text: Der Fährmann pfeift einmal. Das Irrlicht über dem Kahn wird grell und stürzt auf dich herab.
+          effects:
+            - { travel: fennmoor }
+            - combat:
+                enemies: [will_o_wisp, will_o_wisp]
+                win:
+                  text: Die Lichter verlöschen zischend im Wasser. Der Fährmann ist verschwunden, der Kahn treibt leer am Ufer.
+                  next: wm_s4_ilka
+                flee:
+                  text: Du springst in den Kahn und stößt ab. Die Lichter folgen dir ein Stück und bleiben dann zurück.
+                  next: wm_s4_ilka
+
+  - id: wm_s5_chapel
+    title: Die ertrunkene Kapelle
+    image: { scene: moor }
+    text: |
+      Auf der anderen Seite ragt ein Glockenturm aus dem Wasser, schief wie ein Grabstein. Die Kapelle darunter ist vor Jahrhunderten im Moor versunken. Durch die Fenster im Wasser sieht man Licht, grünlich und still.
+
+      An der Turmtür ist eine Inschrift: *Hier ruht Marwe, die den Moorstein in sich nahm, damit die Kinder nicht starben. Sie schlafen. Sie schlafen. Sie schlafen.*
+    options:
+      - text: Hinabtauchen und die Wände lesen.
+        check: { stat: str, difficulty: 10 }
+        success:
+          text: |
+            Unten ist das Wasser klar. An den Wänden stehen Namen, hunderte, eingeritzt mit Kinderhand. Ganz unten, frisch und hell: *Jorin. Nele. Ansgar. Wibke. Hannes.* Marwe hat die Kinder nicht getötet. Sie hat sie schlafen gelegt, als die Seuche kam – und der Moorstein in ihr hat nie aufgehört, Schläfer zu sammeln.
+          effects:
+            - { flag: wm_names }
+            - { xp: 30 }
+            - { journal: "In der Kapelle stehen die Namen: Jorin, Nele, Ansgar, Wibke, Hannes. Marwe trägt den Moorstein in sich. Er sammelt Schläfer." }
+        failure:
+          text: Etwas hält dich am Knöchel fest. Du kämpfst dich frei und kommst nicht allein nach oben.
+          effects:
+            - { hp: -5 }
+            - combat:
+                enemies: [drowned]
+                win:
+                  text: |
+                    Die Ertrunkene sinkt zurück. Beim zweiten Tauchen liest du die Namen an der Wand, eingeritzt mit Kinderhand: *Jorin. Nele. Ansgar. Wibke. Hannes.*
+                  effects:
+                    - { flag: wm_names }
+                    - { journal: "In der Kapelle stehen die Namen der fünf Kinder. Eine Ertrunkene hat sie bewacht." }
+      - text: Die Puppe auf die Turmschwelle legen.
+        when: { items: [marwe_doll] }
+        result:
+          text: |
+            Das Wasser in der Kapelle wird hell. Die Puppe saugt sich voll und reißt an der Naht auf; heraus fällt ein gefaltetes Blatt: ein Wiegenlied, und darunter fünf frische Namen, als hätte jemand sie gerade erst geschrieben. *Jorin. Nele. Ansgar. Wibke. Hannes.*
+          effects:
+            - { flag: wm_names }
+            - { flag: wm_lullaby }
+            - { removeItem: marwe_doll }
+            - { xp: 30 }
+            - { journal: "In der Puppe war das Wiegenlied versteckt, und darunter standen die Namen der Kinder." }
+      - text: Mit der Pilgerlaterne in die Tiefe leuchten.
+        when: { items: [pilgrim_lantern] }
+        result:
+          text: Im Laternenlicht leuchten Namen durch das Wasser herauf, als stünden sie auf dem Spiegel des Sees. Die letzten fünf sind neu. *Jorin. Nele. Ansgar. Wibke. Hannes.*
+          effects:
+            - { flag: wm_names }
+            - { xp: 30 }
+            - { journal: "Die Laterne zeigte die Namen der Kinder auf dem Wasser." }
+      - text: Ilka tauchen lassen.
+        when: { companion: ilka }
+        result:
+          text: |
+            Ilka ist lange unten. Als sie wieder auftaucht, weint sie, aber ihre Stimme ist ruhig. „Nele steht da. Und die anderen vier. Jemand hat ihre Namen in die Wand geritzt, ganz frisch.“
+          effects:
+            - { flag: wm_names }
+            - { xp: 20 }
+            - { journal: "Ilka hat die Namen gelesen: Jorin, Nele, Ansgar, Wibke, Hannes." }
+      - text: Nicht hinabsehen und weitergehen.
+        result:
+          text: Du gehst am Turm vorbei. Hinter dir läutet unter Wasser eine Glocke, einmal.
+
+  - id: wm_s6_cocoons
+    title: Die Nacht der Kokons
+    image: { scene: moor_night }
+    text: |
+      Im Herzen des Moors steht eine Weide, so groß wie ein Haus. Ihre Zweige hängen bis ins Wasser, und dazwischen hängen fünf Kokons aus Schilf und Schlamm. Aus jedem kommt dieselbe dünne Stimme, die dasselbe Lied singt.
+
+      Am Stamm, wo bei einem Menschen das Gesicht wäre, öffnen sich zwei grüne Lichter. Sie sehen dich noch nicht. Sie sehen zu den Kokons.
+    options:
+      - text: Jorin sofort herausschneiden.
+        when: { notFlags: [wm_gave_jorin] }
+        check: { stat: dex, difficulty: 10 }
+        success:
+          text: |
+            Du erkennst seinen Kokon am Schilfring, der außen eingeflochten ist. Zwei Schnitte, und Jorin fällt dir in die Arme, kalt und nass, aber er atmet. Die anderen singen weiter.
+          effects:
+            - { flag: wm_jorin_free }
+            - { xp: 30 }
+            - { journal: "Ich habe Jorin aus dem Kokon geschnitten. Er atmet." }
+        failure:
+          text: Die Wurzeln schlagen nach dir, bevor du den Kokon erreichst. Jorin wird höher in die Zweige gezogen.
+          effects: [ { hp: -10 } ]
+      - text: Einen Kokon aufschneiden – du weißt nicht mehr, welcher Jorin ist.
+        when: { flags: [wm_gave_jorin] }
+        check: { stat: wis, difficulty: 14 }
+        success:
+          text: Du horchst auf die fünf Stimmen. Eine davon singt falsch, so wie Jorin immer falsch gesungen hat. Du schneidest, und er ist es.
+          effects: [ { flag: wm_jorin_free }, { xp: 40 } ]
+        failure:
+          text: Im Kokon ist nur nasses Schilf. Die Wurzeln haben bemerkt, was du tust.
+          effects: [ { hp: -10 } ]
+      - text: Leise das Wiegenlied mitsingen und näher gehen.
+        when: { flags: [wm_lullaby] }
+        result:
+          text: |
+            Die grünen Lichter flackern, aber sie wenden sich nicht zu dir. Du gehst zwischen den Zweigen hindurch wie jemand, der hierher gehört, und löst Jorin vorsichtig aus dem Schilf.
+          effects:
+            - { flag: wm_jorin_free }
+            - { xp: 30 }
+            - { journal: "Mit dem Wiegenlied auf den Lippen bin ich an ihr vorbeigegangen und habe Jorin befreit." }
+      - text: Bis zum Morgen warten und Kraft sammeln.
+        result:
+          text: |
+            Du liegst im Schilf und zählst die Stimmen. Gegen Morgen werden sie leiser, und die Lichter am Stamm schließen sich. Du hast geschlafen, ohne es zu merken. Niemand hat dich geholt.
+          effects:
+            - { rest: true }
+            - { journal: "Ich habe bis zum Morgen gewartet. Sie schläft bei Tag – aber die Kinder auch." }
+
+  - id: wm_s7_willow_mother
+    title: Die Weidenmutter
+    image: { scene: moor_night }
+    text: |
+      Die Weide richtet sich auf. Wurzeln reißen aus dem Moor, Schlamm läuft an ihr herab wie an einem Menschen, der aus dem Wasser steigt. In ihren Zweigen schaukeln die Kokons. Sie singt, und ihre Stimme ist die einer alten Frau, die zu lange wach geblieben ist.
+
+      „Sie sind krank“, sagt die Weidenmutter. „Wenn sie aufwachen, sterben sie. Lass sie schlafen.“
+    options:
+      - text: Das Wiegenlied rückwärts singen und jedes Kind beim Namen rufen.
+        when: { flags: [wm_lullaby, wm_names] }
+        result:
+          text: |
+            Bei jedem Namen zuckt ein Kokon. „Jorin.“ „Nele.“ „Ansgar.“ „Wibke.“ „Hannes.“ Das Lied in deinem Mund läuft rückwärts, und ihre Stimme bricht. Die Weidenmutter schreit, nicht vor Wut – vor Angst um die Kinder. Dann greift sie an.
+          effects:
+            - combat:
+                enemies: [willow_mother_bound]
+                canFlee: false
+                win:
+                  text: Sie sinkt ins Moor zurück, langsam, wie jemand, der sich endlich hinlegt.
+                  next: wm_end_awake
+      - text: Kämpfen.
+        result:
+          text: Du ziehst die Waffe. Die Weidenmutter hört auf zu singen.
+          effects:
+            - combat:
+                enemies: [willow_mother]
+                canFlee: false
+                win:
+                  text: Die Weidenmutter sinkt ins Moor zurück. Ihre Lichter erlöschen. Die Kokons hängen still.
+                  next: wm_end_dawn
+
+subEvents:
+  - id: wm_s3_archive
+    title: Das Archiv der Abtei
+    image: { scene: fields }
+    text: |
+      Schwester Adelheid ist klein und hat Tinte an allen Fingern. Sie findet die Chronik der großen Schlafseuche in weniger Zeit, als du zum Fragen brauchst. „Vor dreihundert Jahren“, liest sie vor. „Im Fennmoor schliefen die Kinder ein und wachten nicht mehr auf. Eine Heilerin namens Marwe führte sie ins Moor. Danach hörte das Sterben auf.“
+
+      Unter dem Eintrag sind Noten. „Das Wiegenlied“, sagt Adelheid. „Es ist kein Lied. Es ist ein Bindezauber. Wer es rückwärts singt und die Gebundenen beim Namen ruft, löst den Bann. So steht es hier. Ob es stimmt, hat nie jemand ausprobiert.“
+    options:
+      - text: Das Wiegenlied abschreiben.
+        result:
+          text: Adelheid leiht dir Feder und Papier und korrigiert zwei Noten, bevor du gehst.
+          effects:
+            - { item: lullaby_copy }
+            - { flag: wm_lullaby }
+            - { journal: "Das Wiegenlied ist ein Bindezauber. Rückwärts gesungen und mit den Namen der Gebundenen löst es den Bann. Ich brauche die Namen." }
+      - text: Den Bindezauber selbst entschlüsseln.
+        requires: { stats: { int: 12 } }
+        result:
+          text: |
+            Die Noten folgen einem alten Zählmuster der Moorpriester. Du erkennst, dass das Lied nicht nur bindet, sondern auch nährt: Es nimmt den Schläfern Träume und gibt sie dem Stein. Adelheid schreibt mit, was du sagst.
+          effects:
+            - { item: lullaby_copy }
+            - { flag: wm_lullaby }
+            - { xp: 40 }
+            - { journal: "Das Lied bindet und nährt: Es nimmt den Schläfern Träume und gibt sie dem Stein. Rückwärts gesungen, mit den Namen, löst es den Bann." }
+
+  - id: wm_s4_ilka
+    title: Über das offene Wasser
+    image: { scene: moor_night }
+    text: |
+      Mitten auf dem Wasser taucht neben dem Kahn ein zweites Boot aus dem Nebel. Darin sitzt Ilka, die Torfstecherin, mit einer Stange und einer Laterne ohne Licht. „Ich wusste, dass du hier lang musst“, sagt sie. „Nele ist da draußen. Nimm mich mit.“
+    options:
+      - text: Ilka mitnehmen.
+        result:
+          text: Sie steigt um, ohne zu fragen, und nimmt dir die Stange aus der Hand. „Ich kenne den Weg. Du kennst das Lied. Zusammen reicht es vielleicht.“
+          effects:
+            - { companion: ilka }
+            - { journal: "Ilka begleitet mich. Sie sucht ihre Schwester Nele." }
+      - text: Allein weiterfahren.
+        result:
+          text: Ilka sieht dir nach, bis der Nebel zwischen euch ist. Du hörst sie noch lange rufen. Nicht nach dir – nach Nele.
+
+  - id: wm_end_awake
+    title: Fünf Namen
+    image: { scene: moor }
+    text: |
+      Die Kokons reißen auf. Fünf Kinder husten Moorwasser, blinzeln, frieren. Jorin erkennt dich zuerst. Nele ruft nach ihrer Schwester. Über dem Moor wird es hell.
+    options:
+      - text: Die Kinder nach Hause bringen.
+        result:
+          effects: [ { endRun: wm_all_saved } ]
+
+  - id: wm_end_dawn
+    title: Morgengrauen
+    image: { scene: moor }
+    text: |
+      Die Weidenmutter ist tot, aber die Kokons hängen noch in den Zweigen. Die Stimmen darin werden leiser. Bis die Sonne über dem Schilf steht, bleibt nicht viel Zeit.
+    options:
+      - text: Jorin an der Hand nehmen und gehen.
+        when: { flags: [wm_jorin_free] }
+        result:
+          effects: [ { endRun: wm_jorin_saved } ]
+      - text: Das Wiegenlied rückwärts singen und die Namen rufen.
+        when: { flags: [wm_lullaby, wm_names] }
+        result:
+          effects: [ { endRun: wm_all_saved } ]
+      - text: Die Kokons aufschneiden, solange noch Zeit ist.
+        check: { stat: str, difficulty: 11 }
+        success:
+          effects: [ { endRun: wm_jorin_saved } ]
+        failure:
+          effects: [ { endRun: wm_lost } ]

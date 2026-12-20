@@ -6,6 +6,7 @@ import { checkCondition, hasItem } from './conditions.ts';
 import { addScore, advanceTime, applyEffects } from './effects.ts';
 import { checkChance, effectiveStats, scoreForRiskyCheck } from './stats.ts';
 import { rollWeather } from './state.ts';
+import { resolveCombat } from './encounter.ts';
 
 export interface OptionView {
   index: number;
@@ -130,7 +131,8 @@ export class Session {
       }
       applyEffects(this.c, this.run, rng, outcome?.effects, changes);
 
-      const combat = findCombat(outcome?.effects);
+      const found = findCombat(outcome?.effects);
+      const combat = found && resolveCombat(this.c, this.run, rng, found);
       const dead = this.run.hero.hp <= 0 && !this.run.ended;
       if (dead) this.die(ev.title);
 

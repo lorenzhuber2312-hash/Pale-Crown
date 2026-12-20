@@ -123,3 +123,85 @@ enemies:
       - { def: body/special/body_skeleton }
       - { def: head/heads/undead/heads_skeleton }
       - { def: weapons/sword/weapon_sword_longsword, variant: longsword }
+  drowned:
+    parts:
+      - { def: body/special/body_zombie, variant: zombie }
+      - { def: head/heads/undead/heads_zombie }
+      - { def: hair/long/hair_long, color: black, material: hair }
+      - { def: legs/pants/legs_pants, color: forest }
+      - { def: torso/shirts/longsleeve/torso_clothes_longsleeve, color: charcoal }
+      - { def: torso/cape/cape_tattered, color: forest }
+  deserter:
+    parts:
+      - { def: body/body, color: olive, material: body }
+      - { def: head/heads/human/heads_human_male, color: olive, material: body }
+      - { def: hair/beards/beards_5oclock_shadow, color: chestnut, material: hair }
+      - { def: legs/pants/legs_pants, color: charcoal }
+      - { def: feet/boots/feet_boots_basic, color: black }
+      - { def: torso/shirts/longsleeve/torso_clothes_longsleeve, color: gray }
+      - { def: torso/torso_chainmail, color: iron }
+      - { def: headwear/helmets/helmets/hat_helmet_kettle, color: iron }
+      - { def: weapons/polearm/weapon_polearm_spear, variant: iron }
+  highwayman:
+    parts:
+      - { def: body/body, color: amber, material: body }
+      - { def: head/heads/human/heads_human_male, color: amber, material: body }
+      - { def: hair/beards/beards_beard, color: black, material: hair }
+      - { def: legs/pants/legs_pants, color: walnut }
+      - { def: feet/boots/feet_boots_basic, color: brown }
+      - { def: torso/shirts/longsleeve/torso_clothes_longsleeve, color: brown }
+      - { def: torso/armour/torso_armour_leather }
+      - { def: headwear/coverings/hoods/hat_hood_cloth, color: charcoal }
+      - { def: weapons/sword/weapon_sword_dagger, variant: dagger }
+  reeve_ruprecht:
+    parts:
+      - { def: body/body, color: light, material: body }
+      - { def: head/heads/human/heads_human_male, color: light, material: body }
+      - { def: hair/short/hair_plain, color: white, material: hair }
+      - { def: hair/beards/beards_winter, color: white, material: hair }
+      - { def: legs/pants/legs_pants, color: black }
+      - { def: feet/boots/feet_boots_basic, color: black }
+      - { def: torso/shirts/longsleeve/torso_clothes_longsleeve, color: maroon }
+      - { def: torso/armour/torso_armour_plate, color: iron }
+      - { def: torso/cape/cape_solid, color: maroon }
+      - { def: weapons/blunt/weapon_blunt_waraxe, variant: waraxe }
+  raven_witch:
+    parts:
+      - { def: body/body, color: light, material: body }
+      - { def: head/heads/human/heads_human_female, color: light, material: body }
+      - { def: hair/long/hair_long, color: white, material: hair }
+      - { def: feet/shoes/feet_shoes_basic, color: black }
+      - { def: torso/shirts/torso_clothes_robe, variant: black }
+      - { def: torso/cape/cape_tattered, color: black }
+      - { def: headwear/coverings/hoods/hat_hood_cloth, color: black }
+      - { def: weapons/magic/weapon_magic_gnarled, variant: dark }
+  drowned_knight:
+    parts:
+      - { def: body/special/body_zombie, variant: zombie }
+      - { def: head/heads/undead/heads_zombie }
+      - { def: legs/pants/legs_pants, color: forest }
+      - { def: feet/boots/feet_boots_basic, color: black }
+      - { def: torso/armour/torso_armour_plate, color: iron }
+      - { def: torso/cape/cape_tattered, color: forest }
+      - { def: headwear/helmets/helmets/hat_helmet_barbuta, color: iron }
+      - { def: weapons/sword/weapon_sword_longsword, variant: longsword }
+  grey_soldier:
+    parts:
+      - { def: body/special/body_zombie, variant: zombie }
+      - { def: head/heads/undead/heads_zombie }
+      - { def: legs/pants/legs_pants, color: gray }
+      - { def: feet/boots/feet_boots_basic, color: black }
+      - { def: torso/shirts/longsleeve/torso_clothes_longsleeve, color: slate }
+      - { def: torso/torso_chainmail, color: iron }
+      - { def: headwear/helmets/helmets/hat_helmet_nasal, color: iron }
+      - { def: weapons/polearm/weapon_polearm_spear, variant: iron }
+  burnt_knight:
+    parts:
+      - { def: body/body, color: bronze, material: body }
+      - { def: head/heads/human/heads_human_male, color: bronze, material: body }
+      - { def: legs/pants/legs_pants, color: black }
+      - { def: feet/boots/feet_boots_basic, color: black }
+      - { def: torso/armour/torso_armour_plate, color: iron }
+      - { def: torso/cape/cape_tattered, color: black }
+      - { def: headwear/helmets/helmets/hat_helmet_greathelm, color: copper }
+      - { def: weapons/sword/weapon_sword_longsword, variant: longsword }

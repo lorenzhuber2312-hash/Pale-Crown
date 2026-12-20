@@ -1,0 +1,134 @@
+# Side events of the Fennmoor and the Grenzmark with random encounters.
+
+- id: fen_reed_rustle
+  title: Es raschelt im Schilf
+  image: { scene: moor }
+  when: { region: fennmoor }
+  weight: 12
+  cooldown: 6
+  text: |
+    Der Bohlenweg wird schmal. Links und rechts steht das Schilf so hoch, dass du nur noch den Himmel siehst. Etwas bewegt sich darin, parallel zu dir, Schritt für Schritt.
+  options:
+    - text: Stehen bleiben und kämpfen.
+      result:
+        effects:
+          - combat:
+              encounter: {}
+              win: { text: "Das Schilf ist wieder still. Du gehst weiter, ohne dich umzudrehen." }
+    - text: Leise weitergehen.
+      check: { stat: dex, difficulty: 9 }
+      success: { text: "Du setzt die Füße nur auf die Bohlenränder. Das Rascheln bleibt hinter dir zurück." }
+      failure:
+        text: Eine Bohle knackt.
+        effects:
+          - combat:
+              encounter: {}
+              win: { text: "Du wischst die Klinge am Schilf ab und gehst weiter." }
+
+- id: fen_peat_cutters_camp
+  title: Das Lager der Torfstecher
+  image: { scene: moor }
+  when: { region: fennmoor, time: [evening, night] }
+  weight: 8
+  cooldown: 15
+  text: |
+    Unter einem Dach aus Grassoden sitzen drei Torfstecher um ein Feuer, das mehr raucht als wärmt. Sie rücken zusammen, ohne zu fragen, woher du kommst.
+  options:
+    - text: Am Feuer schlafen.
+      result:
+        text: Du schläfst zum ersten Mal seit Tagen ohne zu träumen. Am Morgen ist das Feuer aus und die Männer sind schon bei der Arbeit.
+        effects: [ { rest: true } ]
+    - text: Ihnen einen Heiltrank abkaufen (15 Gold).
+      cost: { gold: 15 }
+      result:
+        text: Der Älteste holt eine Flasche aus dem Torf, wo sie kühl liegt. „Moorbeere und Weidenrinde. Hilft gegen fast alles.“
+        effects: [ { item: healing_potion } ]
+    - text: Weiterziehen.
+
+- id: fen_drowned_lantern
+  title: Ein Licht unter Wasser
+  image: { scene: moor_night }
+  when: { region: fennmoor, minStage: 2 }
+  weight: 8
+  cooldown: 12
+  text: |
+    Im schwarzen Wasser neben dem Weg brennt ein Licht, eine Armlänge unter der Oberfläche. Es sieht aus wie eine Laterne, die jemand dort unten hält.
+  options:
+    - text: Hineingreifen.
+      check: { stat: str, difficulty: 10 }
+      success:
+        text: Du ziehst eine Laterne aus dem Wasser – und den Gürtel des Ertrunkenen, der sie hielt. Darin stecken Münzen.
+        effects: [ { gold: 18 } ]
+      failure:
+        text: Eine kalte Hand schließt sich um dein Handgelenk.
+        effects:
+          - combat:
+              encounter: { family: [undead, spirit] }
+              win: { text: "Das Licht erlischt. Im Wasser treibt nur noch Moos.", effects: [ { gold: 10 } ] }
+    - text: Weitergehen und nicht hinsehen.
+
+- id: march_ambush
+  title: Hinterhalt an der Furt
+  image: { scene: fields }
+  when: { region: grenzmark }
+  weight: 12
+  cooldown: 6
+  text: |
+    An der Furt liegt ein umgestürzter Karren quer über dem Weg. Zu sauber umgestürzt. Im Gebüsch am Ufer glänzt etwas, das kein Wasser ist.
+  options:
+    - text: Den Karren beiseiteräumen und kämpfen, wenn es sein muss.
+      result:
+        effects:
+          - combat:
+              encounter: { family: [human, grey], count: [1, 2] }
+              win: { text: "Im Gebüsch findest du ihren Proviant und ein paar Münzen.", effects: [ { gold: 8 } ] }
+    - text: Ein Stück flussaufwärts durch das Wasser waten.
+      result:
+        text: Das Wasser ist eiskalt und reißt an den Beinen. Du kommst nass und zerschrammt am anderen Ufer an.
+        effects: [ { hp: -4 }, { time: 1 } ]
+    - text: Ihnen Gold für freies Geleit bieten (10 Gold).
+      cost: { gold: 10 }
+      result:
+        text: Ein Mann mit Kapuze kommt aus dem Gebüsch, nimmt das Geld und schiebt den Karren wortlos zur Seite.
+
+- id: march_burnt_farm
+  title: Der verbrannte Hof
+  image: { scene: fields }
+  when: { region: grenzmark }
+  weight: 9
+  cooldown: 12
+  text: |
+    Von dem Hof stehen nur noch der Kamin und die Scheunentür. Im Hof sitzt ein Grauer auf einem Melkschemel und sieht auf die Asche, als warte er, dass sie wieder ein Haus wird.
+  options:
+    - text: Den Hof nach Brauchbarem durchsuchen.
+      check: { stat: wis, difficulty: 9 }
+      success:
+        text: Unter der Asche des Herds liegt ein Topf mit Münzen, den niemand mehr holen wird.
+        effects: [ { gold: 15 } ]
+      failure:
+        text: Der Graue steht auf.
+        effects:
+          - combat:
+              enemies: [grey_one]
+              win: { text: "Du begräbst ihn neben dem Kamin. Es ist das Wenigste." }
+    - text: Ihn in Ruhe lassen.
+
+- id: march_wolves
+  title: Spuren im Schnee der Asche
+  image: { scene: fields }
+  when: { region: [grenzmark, fennmoor] }
+  weight: 8
+  cooldown: 10
+  text: |
+    Auf der Asche des verbrannten Feldes liegen frische Pfotenabdrücke, groß wie Handteller. Sie führen in dieselbe Richtung wie du.
+  options:
+    - text: Den Spuren folgen und das Tier stellen.
+      result:
+        effects:
+          - combat:
+              encounter: { family: [beast] }
+              win: { text: "Das Tier liegt still. Du nimmst, was sich von ihm verwenden lässt.", effects: [ { xp: 5 } ] }
+    - text: Einen weiten Bogen schlagen.
+      result:
+        text: Der Umweg kostet dich den halben Tag. Die Spuren siehst du nicht wieder.
+        effects: [ { time: 1 } ]

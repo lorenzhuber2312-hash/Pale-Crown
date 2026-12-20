@@ -634,7 +634,200 @@
     500
    ]
   },
-  "beast": {
+  "creature:wolf": {
+   "tags": [
+    {
+     "name": "idle",
+     "from": 0,
+     "to": 0
+    },
+    {
+     "name": "attack",
+     "from": 1,
+     "to": 5
+    },
+    {
+     "name": "cast",
+     "from": 6,
+     "to": 9
+    },
+    {
+     "name": "hit",
+     "from": 10,
+     "to": 10
+    },
+    {
+     "name": "death",
+     "from": 11,
+     "to": 13
+    }
+   ],
+   "durations": [
+    600,
+    90,
+    90,
+    90,
+    90,
+    90,
+    160,
+    160,
+    160,
+    160,
+    200,
+    220,
+    220,
+    220
+   ]
+  },
+  "creature:pale_wolf": {
+   "tags": [
+    {
+     "name": "idle",
+     "from": 0,
+     "to": 0
+    },
+    {
+     "name": "attack",
+     "from": 1,
+     "to": 5
+    },
+    {
+     "name": "cast",
+     "from": 6,
+     "to": 9
+    },
+    {
+     "name": "hit",
+     "from": 10,
+     "to": 10
+    },
+    {
+     "name": "death",
+     "from": 11,
+     "to": 13
+    }
+   ],
+   "durations": [
+    600,
+    80,
+    80,
+    80,
+    80,
+    80,
+    160,
+    160,
+    160,
+    160,
+    200,
+    220,
+    220,
+    220
+   ]
+  },
+  "creature:peat_golem": {
+   "tags": [
+    {
+     "name": "idle",
+     "from": 0,
+     "to": 1
+    },
+    {
+     "name": "attack",
+     "from": 2,
+     "to": 8
+    },
+    {
+     "name": "cast",
+     "from": 9,
+     "to": 15
+    },
+    {
+     "name": "hit",
+     "from": 16,
+     "to": 16
+    },
+    {
+     "name": "death",
+     "from": 17,
+     "to": 23
+    }
+   ],
+   "durations": [
+    700,
+    700,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    200,
+    150,
+    150,
+    150,
+    150,
+    150,
+    150,
+    150
+   ]
+  },
+  "creature:bog_spider": {
+   "tags": [
+    {
+     "name": "idle",
+     "from": 0,
+     "to": 1
+    },
+    {
+     "name": "attack",
+     "from": 2,
+     "to": 6
+    },
+    {
+     "name": "cast",
+     "from": 7,
+     "to": 11
+    },
+    {
+     "name": "hit",
+     "from": 12,
+     "to": 12
+    },
+    {
+     "name": "death",
+     "from": 13,
+     "to": 16
+    }
+   ],
+   "durations": [
+    400,
+    400,
+    90,
+    90,
+    90,
+    90,
+    90,
+    90,
+    90,
+    90,
+    90,
+    90,
+    200,
+    180,
+    180,
+    180,
+    180
+   ]
+  },
+  "creature:moor_rat": {
    "tags": [
     {
      "name": "idle",
@@ -647,55 +840,237 @@
      "to": 4
     },
     {
-     "name": "shoot",
+     "name": "cast",
      "from": 5,
      "to": 7
     },
     {
-     "name": "cast",
+     "name": "hit",
      "from": 8,
-     "to": 10
+     "to": 8
+    },
+    {
+     "name": "death",
+     "from": 9,
+     "to": 9
+    }
+   ],
+   "durations": [
+    500,
+    500,
+    110,
+    110,
+    110,
+    110,
+    110,
+    110,
+    200,
+    400
+   ]
+  },
+  "creature:carrion_bat": {
+   "tags": [
+    {
+     "name": "idle",
+     "from": 0,
+     "to": 3
+    },
+    {
+     "name": "attack",
+     "from": 4,
+     "to": 6
+    },
+    {
+     "name": "cast",
+     "from": 7,
+     "to": 9
     },
     {
      "name": "hit",
+     "from": 10,
+     "to": 10
+    },
+    {
+     "name": "death",
      "from": 11,
-     "to": 11
+     "to": 14
+    }
+   ],
+   "durations": [
+    130,
+    130,
+    130,
+    130,
+    90,
+    90,
+    90,
+    90,
+    90,
+    90,
+    200,
+    150,
+    150,
+    150,
+    150
+   ]
+  },
+  "creature:werewolf": {
+   "tags": [
+    {
+     "name": "idle",
+     "from": 0,
+     "to": 0
     },
     {
-     "name": "block",
-     "from": 12,
-     "to": 12
+     "name": "attack",
+     "from": 1,
+     "to": 6
     },
     {
-     "name": "dodge",
-     "from": 13,
+     "name": "cast",
+     "from": 7,
+     "to": 13
+    },
+    {
+     "name": "hit",
+     "from": 14,
      "to": 14
     },
     {
      "name": "death",
      "from": 15,
-     "to": 17
+     "to": 20
     }
    ],
    "durations": [
-    420,
-    420,
-    90,
-    90,
-    180,
+    600,
+    80,
+    80,
+    80,
+    80,
+    80,
+    80,
+    110,
+    110,
+    110,
+    110,
+    110,
+    110,
+    110,
+    200,
+    140,
+    140,
+    140,
+    140,
+    140,
+    140
+   ]
+  },
+  "creature:will_o_wisp": {
+   "tags": [
+    {
+     "name": "idle",
+     "from": 0,
+     "to": 3
+    },
+    {
+     "name": "attack",
+     "from": 4,
+     "to": 7
+    },
+    {
+     "name": "cast",
+     "from": 8,
+     "to": 11
+    },
+    {
+     "name": "hit",
+     "from": 12,
+     "to": 12
+    },
+    {
+     "name": "death",
+     "from": 13,
+     "to": 16
+    }
+   ],
+   "durations": [
+    170,
+    170,
+    170,
+    170,
+    80,
+    80,
+    80,
+    80,
     120,
-    220,
-    160,
+    120,
+    120,
     120,
     200,
+    150,
+    150,
+    150,
+    150
+   ]
+  },
+  "creature:willow_mother": {
+   "tags": [
+    {
+     "name": "idle",
+     "from": 0,
+     "to": 5
+    },
+    {
+     "name": "attack",
+     "from": 6,
+     "to": 12
+    },
+    {
+     "name": "cast",
+     "from": 13,
+     "to": 18
+    },
+    {
+     "name": "hit",
+     "from": 19,
+     "to": 19
+    },
+    {
+     "name": "death",
+     "from": 20,
+     "to": 27
+    }
+   ],
+   "durations": [
+    260,
+    260,
+    260,
+    260,
+    260,
+    260,
+    90,
+    90,
+    90,
+    90,
+    90,
+    90,
+    90,
+    170,
+    170,
+    170,
+    170,
+    170,
+    170,
+    200,
     160,
-    260,
-    260,
-    110,
-    130,
     160,
-    260,
-    700
+    160,
+    160,
+    160,
+    160,
+    160,
+    160
    ]
   }
  },
@@ -2266,22 +2641,157 @@
     94
    ]
   },
-  "moor_rat": {
-   "file": "enemy/moor_rat.png",
-   "layout": "beast",
+  "drowned": {
+   "file": "enemy/drowned.png",
+   "layout": "hero",
+   "frame": 128,
+   "anchor": [
+    64,
+    94
+   ]
+  },
+  "deserter": {
+   "file": "enemy/deserter.png",
+   "layout": "hero",
+   "frame": 128,
+   "anchor": [
+    64,
+    94
+   ]
+  },
+  "highwayman": {
+   "file": "enemy/highwayman.png",
+   "layout": "hero",
+   "frame": 128,
+   "anchor": [
+    64,
+    94
+   ]
+  },
+  "reeve_ruprecht": {
+   "file": "enemy/reeve_ruprecht.png",
+   "layout": "hero",
+   "frame": 128,
+   "anchor": [
+    64,
+    94
+   ]
+  },
+  "raven_witch": {
+   "file": "enemy/raven_witch.png",
+   "layout": "hero",
+   "frame": 128,
+   "anchor": [
+    64,
+    94
+   ]
+  },
+  "drowned_knight": {
+   "file": "enemy/drowned_knight.png",
+   "layout": "hero",
+   "frame": 128,
+   "anchor": [
+    64,
+    94
+   ]
+  },
+  "grey_soldier": {
+   "file": "enemy/grey_soldier.png",
+   "layout": "hero",
+   "frame": 128,
+   "anchor": [
+    64,
+    94
+   ]
+  },
+  "burnt_knight": {
+   "file": "enemy/burnt_knight.png",
+   "layout": "hero",
+   "frame": 128,
+   "anchor": [
+    64,
+    94
+   ]
+  },
+  "wolf": {
+   "file": "enemy/wolf.png",
+   "layout": "creature:wolf",
    "frame": 64,
    "anchor": [
     32,
-    60
+    64
+   ]
+  },
+  "pale_wolf": {
+   "file": "enemy/pale_wolf.png",
+   "layout": "creature:pale_wolf",
+   "frame": 64,
+   "anchor": [
+    32,
+    64
+   ]
+  },
+  "peat_golem": {
+   "file": "enemy/peat_golem.png",
+   "layout": "creature:peat_golem",
+   "frame": 96,
+   "anchor": [
+    48,
+    94
+   ]
+  },
+  "bog_spider": {
+   "file": "enemy/bog_spider.png",
+   "layout": "creature:bog_spider",
+   "frame": 64,
+   "anchor": [
+    32,
+    52
+   ]
+  },
+  "moor_rat": {
+   "file": "enemy/moor_rat.png",
+   "layout": "creature:moor_rat",
+   "frame": 32,
+   "anchor": [
+    16,
+    32
+   ]
+  },
+  "carrion_bat": {
+   "file": "enemy/carrion_bat.png",
+   "layout": "creature:carrion_bat",
+   "frame": 48,
+   "anchor": [
+    24,
+    27
+   ]
+  },
+  "werewolf": {
+   "file": "enemy/werewolf.png",
+   "layout": "creature:werewolf",
+   "frame": 64,
+   "anchor": [
+    32,
+    62
    ]
   },
   "will_o_wisp": {
    "file": "enemy/will_o_wisp.png",
-   "layout": "beast",
-   "frame": 64,
+   "layout": "creature:will_o_wisp",
+   "frame": 48,
    "anchor": [
-    32,
-    44
+    24,
+    33
+   ]
+  },
+  "willow_mother": {
+   "file": "enemy/willow_mother.png",
+   "layout": "creature:willow_mother",
+   "frame": 160,
+   "anchor": [
+    80,
+    160
    ]
   }
  },
@@ -2700,7 +3210,22 @@
  "enemies": {
   "grey_one": "grey_one",
   "training_shade": "training_shade",
+  "drowned": "drowned",
+  "deserter": "deserter",
+  "highwayman": "highwayman",
+  "reeve_ruprecht": "reeve_ruprecht",
+  "raven_witch": "raven_witch",
+  "drowned_knight": "drowned_knight",
+  "grey_soldier": "grey_soldier",
+  "burnt_knight": "burnt_knight",
+  "wolf": "wolf",
+  "pale_wolf": "pale_wolf",
+  "peat_golem": "peat_golem",
+  "bog_spider": "bog_spider",
   "moor_rat": "moor_rat",
-  "will_o_wisp": "will_o_wisp"
+  "carrion_bat": "carrion_bat",
+  "werewolf": "werewolf",
+  "will_o_wisp": "will_o_wisp",
+  "willow_mother": "willow_mother"
  }
 }

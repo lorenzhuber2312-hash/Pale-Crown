@@ -56,6 +56,7 @@ Alle Inhalte liegen in `data/` als YAML. Nach jeder Änderung: `npm run validate
 | Item geben/nehmen | `{ item: healing_potion, count: 2 }`, `{ removeItem: lockpicks }` |
 | Merker | `{ flag: wm_saw_children }`, `{ clearFlag: … }` |
 | Kampf | `{ combat: { enemies: [grey_one], win: { text: …, effects: […] }, flee: { … }, canFlee: false } }` |
+| Zufallskampf | `{ combat: { encounter: { family: [beast], count: [1, 2], danger: 1 }, win: … } }` – Gegner der Region, Gefahrstufe nach Etappe (`dangerByStage` in `config.yaml`); Familien: beast, human, undead, spirit, grey |
 | Begleiter | `{ companion: ilka }`, `{ removeCompanion: true }` |
 | Reisen, Zeit, Rast | `{ travel: grenzmark }`, `{ time: 2 }`, `{ rest: true }` |
 | Tagebuch | `{ journal: "Text" }` |

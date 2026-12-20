@@ -1,4 +1,4 @@
-import { button, h } from '../dom.ts';
+import { button, h, paragraphs } from '../dom.ts';
 import type { App } from '../app.ts';
 import { heroClassName } from '../format.ts';
 import { portraitCanvas } from './common.ts';
@@ -18,7 +18,7 @@ export function endScreen(app: App): HTMLElement {
         portraitCanvas(app, run.hero.heroId, 8, victory ? 'gold' : 'ink', run.hero.equipment),
         h('h1', null, victory ? (ending?.title ?? 'Sieg') : `${run.hero.name} ist tot.`),
         h('p', { class: 'small' }, `${heroClassName(app.c, run.hero)} · Stufe ${run.hero.level} · ${run.day} Tage`),
-        h('p', null, victory ? (ending?.text ?? '') : run.ended?.cause ?? ''),
+        h('div', { class: 'end-text' }, paragraphs(victory ? (ending?.text ?? '') : run.ended?.cause ?? '')),
         h('p', { class: 'score' }, `${run.score} Punkte`),
         h('p', { class: rank >= 0 ? 'rank' : 'small' }, rankText),
       ),

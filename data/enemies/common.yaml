@@ -4,6 +4,7 @@
   description: Ein Mensch, der eingeschlafen und nicht als er selbst erwacht ist. Langsam, still und stärker, als er aussieht.
   tier: 2
   rarity: common
+  family: grey
   regions: [any]
   hp: 20
   armor: 1
@@ -31,3 +32,77 @@
     - { id: heavy, name: Wuchtschlag, power: 6, defense: { kind: hold, timing: 1400, perfect: mana }, anim: slash }
     - { id: flurry, name: Hagel aus Hieben, power: 2, defense: { kind: sequence, beats: 4, timing: 380, perfect: counter }, anim: slash }
   loot: []
+
+- id: carrion_bat
+  name: Aasfledermaus
+  description: Groß wie ein Rabe, mit Krallen an den Flügeln. Sie folgt den Grauen, weil hinter ihnen immer etwas liegen bleibt.
+  tier: 2
+  rarity: common
+  family: beast
+  regions: [fennmoor, grenzmark, aschezinnen]
+  hp: 14
+  armor: 0
+  evasion: 15
+  xp: 14
+  weaknesses: [lightning]
+  attacks:
+    - { id: dive, name: Sturzflug, power: 5, defense: { kind: swipe, directions: [left, right], timing: 650, perfect: counter }, anim: lunge }
+    - { id: claws, name: Krallenwirbel, power: 2, defense: { kind: sequence, beats: 3, timing: 300, perfect: counter }, anim: lunge, weight: 1 }
+  loot:
+    - { gold: [0, 3], chance: 30 }
+
+- id: wolf
+  name: Hungerwolf
+  description: Seit die Dörfer leer stehen, gibt es zu viele Wölfe und zu wenig Wild. Dieser hier hat die Scheu vor Menschen verloren.
+  tier: 3
+  rarity: common
+  family: beast
+  regions: [fennmoor, grenzmark, silberau]
+  hp: 26
+  armor: 1
+  xp: 22
+  weaknesses: [fire]
+  attacks:
+    - { id: bite, name: Biss, power: 7, defense: { kind: tap, timing: 700, perfect: counter }, anim: lunge }
+    - { id: pounce, name: Anspringen, power: 8, defense: { kind: swipe, directions: [left, right, up], timing: 650, perfect: counter }, anim: lunge }
+    - { id: howl, name: Heulen, power: 4, defense: { kind: hold, timing: 1200, perfect: mana }, anim: cast, weight: 1 }
+  loot:
+    - { gold: [0, 2], chance: 20 }
+    - { item: herb_pouch, chance: 8 }
+
+- id: pale_wolf
+  name: Bleicher Wolf
+  description: Ein Wolf mit aschegrauem Fell und Augen wie trübes Glas. Er frisst, was die Grauen zurücklassen, und das Ergrauen ist in ihn übergegangen.
+  tier: 5
+  rarity: uncommon
+  family: beast
+  regions: [fennmoor, grenzmark, graue_ebene]
+  hp: 44
+  armor: 2
+  xp: 45
+  weaknesses: [holy, fire]
+  attacks:
+    - { id: bite, name: Grauer Biss, power: 11, defense: { kind: tap, timing: 620, perfect: counter }, anim: lunge }
+    - { id: rend, name: Reißen, power: 4, defense: { kind: sequence, beats: 3, timing: 280, perfect: counter }, anim: lunge }
+    - { id: howl, name: Totenheulen, power: 9, defense: { kind: hold, timing: 1300, perfect: mana }, anim: cast, weight: 1 }
+  loot:
+    - { gold: [2, 8], chance: 40 }
+    - { item: mana_tonic, chance: 10 }
+
+- id: highwayman
+  name: Wegelagerer
+  description: Früher Knecht oder Fuhrmann, jetzt einer von vielen, die an den Straßen warten. Er will dein Geld, nicht dein Leben – solange du dich nicht wehrst.
+  tier: 3
+  rarity: common
+  family: human
+  regions: [grenzmark, fennmoor]
+  hp: 28
+  armor: 2
+  xp: 24
+  attacks:
+    - { id: stab, name: Dolchstoß, power: 7, defense: { kind: tap, timing: 680, perfect: counter }, anim: slash }
+    - { id: feint, name: Finte, power: 8, defense: { kind: swipe, directions: [left, right, down], timing: 620, perfect: counter }, anim: slash }
+  loot:
+    - { gold: [6, 16], chance: 90 }
+    - { item: healing_potion, chance: 12 }
+    - { item: slim_dagger, chance: 4 }

@@ -18,6 +18,25 @@
   loot:
     - { gold: [80, 120], chance: 100 }
 
+- id: willow_mother_bound
+  name: Die Weidenmutter
+  description: Die Kinder sind wach, und ihr Lied hat keine Stimmen mehr. Sie ist alt und müde und kämpft trotzdem.
+  sprite: willow_mother
+  tier: 8
+  rarity: legendary
+  regions: [fennmoor]
+  boss: final
+  hp: 170
+  armor: 4
+  xp: 400
+  weaknesses: [fire]
+  resistances: [ice]
+  attacks:
+    - { id: roots, name: Wurzelpeitsche, power: 12, defense: { kind: swipe, directions: [left, right, down], timing: 700, perfect: counter }, anim: lunge }
+    - { id: thorns, name: Dornenregen, power: 5, defense: { kind: sequence, beats: 4, timing: 320, perfect: counter }, anim: cast }
+  loot:
+    - { gold: [80, 120], chance: 100 }
+
 - id: irmgard_stahl
   name: Hauptfrau Irmgard Stahl
   description: Die Anführerin der Grauen Kompanie. Der Eisenstein in ihrer Brust macht ihre Haut zu Eisen. Sie glaubt, das Brennen rette das Reich.

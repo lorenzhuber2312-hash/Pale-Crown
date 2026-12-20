@@ -27,12 +27,14 @@ const EFFECT_KEYS: Record<string, string[]> = {
   unlockSlot: [], bagSlots: [], score: ['reason'], achievement: [], learnSkill: [], shop: [], forge: [], purify: [],
   secret: [], strandFail: [], hold: [], endRun: [],
 };
-const CONFIG_KEYS = ['eventsBetweenStages', 'sideStrandsPerRun', 'strandMix', 'recentBlock', 'bagSlots', 'pointsPerLevel', 'startFreePoints', 'maxLevel', 'statCap', 'weatherChangeEvery', 'earlyDangerChance'];
+const ENEMY_FAMILIES = ['beast', 'human', 'undead', 'spirit', 'grey'];
+const CONFIG_KEYS = ['eventsBetweenStages', 'sideStrandsPerRun', 'strandMix', 'recentBlock', 'bagSlots', 'pointsPerLevel', 'startFreePoints', 'maxLevel', 'statCap', 'weatherChangeEvery', 'earlyDangerChance', 'dangerByStage'];
 /** highest stat value a hero can plausibly reach (cap + gear) */
 const MAX_REACHABLE_STAT = 45;
 
 /** spriteParts: keys of assets/sprites/manifest.json `parts` (e.g. "weapon:spear:m"); checks item sprites when given. */
-export function validateContent(c: Content, spriteParts?: Iterable<string>): Finding[] {
+/** spriteParts: manifest part keys (slot:sprite:m); enemySprites: manifest enemy keys – both optional (tests skip them). */
+export function validateContent(c: Content, spriteParts?: Iterable<string>, enemySprites?: Iterable<string>): Finding[] {
   const parts = spriteParts ? new Set(spriteParts) : null;
   const out: Finding[] = [];
   const err = (file: string, where: string, message: string) => out.push({ level: 'error', file, where, message });
@@ -159,10 +161,21 @@ export function validateContent(c: Content, spriteParts?: Iterable<string>): Fin
         if (story && !story.endings?.some((en) => en.id === v)) err(file, where, `Ende "${v}" ist in Story "${story.id}" nicht definiert`);
       }
       if (k === 'combat') {
-        if (!isObj(v) || !Array.isArray(v.enemies) || v.enemies.length === 0) err(file, where, 'combat braucht enemies: [...]');
+        if (!isObj(v)) err(file, where, 'combat muss ein Objekt sein');
         else {
-          for (const en of v.enemies) if (!c.enemies[String(en)]) err(file, where, `Gegner "${en}" existiert nicht`);
-          unknownKeys(v, ['enemies', 'win', 'flee', 'canFlee'], file, `${where} → combat`);
+          const fixed = Array.isArray(v.enemies) && v.enemies.length > 0;
+          if (!fixed && !isObj(v.encounter)) err(file, where, 'combat braucht enemies: [...] oder encounter: {...}');
+          if (fixed && v.encounter) err(file, where, 'combat: enemies und encounter schließen sich aus');
+          for (const en of fixed ? (v.enemies as unknown[]) : []) if (!c.enemies[String(en)]) err(file, where, `Gegner "${en}" existiert nicht`);
+          if (isObj(v.encounter)) {
+            const enc = v.encounter;
+            unknownKeys(enc, ['count', 'family', 'pool', 'danger'], file, `${where} → encounter`);
+            if (enc.count !== undefined && (!isRange(enc.count) || (enc.count as number[])[0] < 1 || (enc.count as number[])[1] > 3)) err(file, where, 'encounter.count muss [min, max] mit 1–3 sein');
+            for (const fam of (enc.family as string[] | undefined) ?? []) if (!ENEMY_FAMILIES.includes(fam)) err(file, where, `Gegnerfamilie "${fam}" unbekannt (${ENEMY_FAMILIES.join(', ')})`);
+            for (const en of (enc.pool as string[] | undefined) ?? []) if (!c.enemies[en]) err(file, where, `Gegner "${en}" existiert nicht`);
+            if (enc.danger !== undefined && !isNum(enc.danger)) err(file, where, 'encounter.danger muss eine Zahl sein');
+          }
+          unknownKeys(v, ['enemies', 'encounter', 'win', 'flee', 'canFlee'], file, `${where} → combat`);
           if (v.win) checkOutcome(v.win as Outcome, file, `${where} → Kampf gewonnen`, ev);
           if (v.flee) checkOutcome(v.flee as Outcome, file, `${where} → Flucht`, ev);
         }
@@ -317,9 +330,13 @@ export function validateContent(c: Content, spriteParts?: Iterable<string>): Fin
     for (const p of [sk.power, sk.heal]) if (p && !(STAT_KEYS as readonly string[]).includes(p.stat)) err(f, w, `stat "${p.stat}" unbekannt`);
   }
 
+  const enemySet = enemySprites ? new Set(enemySprites) : undefined;
   for (const en of Object.values(c.enemies)) {
     const f = 'enemies', w = `Gegner ${en.id}`;
-    unknownKeys(en, ['id', 'name', 'description', 'tier', 'rarity', 'regions', 'hp', 'armor', 'evasion', 'xp', 'weaknesses', 'resistances', 'attacks', 'loot', 'boss', 'sprite'], f, w);
+    unknownKeys(en, ['id', 'name', 'description', 'tier', 'rarity', 'regions', 'hp', 'armor', 'evasion', 'xp', 'weaknesses', 'resistances', 'attacks', 'loot', 'boss', 'family', 'sprite'], f, w);
+    if (enemySet && !enemySet.has(en.sprite ?? en.id) && (en.boss || en.regions?.length)) warn(f, w, `kein Sprite "${en.sprite ?? en.id}" – im Kampf erscheint ein Platzhalter`);
+    if (en.family !== undefined && !ENEMY_FAMILIES.includes(en.family)) err(f, w, `Familie "${en.family}" unbekannt (${ENEMY_FAMILIES.join(', ')})`);
+    if (!en.boss && en.regions?.length && !en.family) warn(f, w, 'keine family – Begegnungen mit Familienfilter finden diesen Gegner nie');
     if (!isNum(en.tier) || en.tier < 1 || en.tier > 10) err(f, w, 'tier muss 1–10 sein');
     if (!(RARITIES as readonly string[]).includes(en.rarity) || en.rarity === ('cursed' as string)) err(f, w, `rarity "${en.rarity}" ungültig`);
     for (const r of en.regions ?? []) if (r !== 'any' && !c.regions[r]) err(f, w, `Region "${r}" existiert nicht`);
@@ -338,6 +355,14 @@ export function validateContent(c: Content, spriteParts?: Iterable<string>): Fin
   for (const r of Object.values(c.regions)) {
     for (const k of Object.keys(r.weather ?? {})) if (!(WEATHERS as readonly string[]).includes(k)) err('regions.yaml', `Region ${r.id}`, `Wetter "${k}" unbekannt`);
     if (!r.weather || Object.keys(r.weather).length === 0) err('regions.yaml', `Region ${r.id}`, 'keine Wettertabelle');
+    // random encounters: every danger window of a playable route should have enemies here
+    const onRoute = Object.values(c.stories).some((s) => s.route?.includes(r.id) && Object.values(c.events).some((e) => e.story === s.id));
+    const windows = c.config.dangerByStage;
+    if (onRoute && Array.isArray(windows)) {
+      const tiers = Object.values(c.enemies).filter((e) => !e.boss && (e.regions.includes(r.id) || e.regions.includes('any'))).map((e) => e.tier);
+      const gaps = windows.filter(([lo, hi]) => !tiers.some((t) => t >= lo && t <= hi)).map(([lo, hi]) => `${lo}–${hi}`);
+      if (gaps.length) warn('regions.yaml', `Region ${r.id}`, `keine Zufallsgegner in Gefahrstufe ${gaps.join(', ')}`);
+    }
   }
 
   for (const s of Object.values(c.stories)) {

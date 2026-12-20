@@ -99,7 +99,7 @@ export function buildContent(files: DataFile[]): { content: Content; issues: Bui
       if (Array.isArray(stages)) {
         stages.forEach((st, i) => addEvents([st], f.path, { kind: 'stage', story: story.id, stage: i + 1 }, 'stage'));
       } else issues.push({ file: f.path, message: 'Story ohne stages-Liste' });
-      addEvents(subEvents, f.path, { kind: 'sub' }, 'sub');
+      addEvents(subEvents, f.path, { kind: 'sub', story: story.id }, 'sub');
     } else if (top === 'strands') {
       if (!isObj(d)) {
         issues.push({ file: f.path, message: 'Strang-Datei muss ein Objekt sein' });

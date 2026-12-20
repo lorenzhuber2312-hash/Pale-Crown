@@ -74,6 +74,7 @@ export function gameScreen(app: App): HTMLElement {
     return battleScreen(app, run, {
       enemies: pending.spec.enemies,
       canFlee: pending.spec.canFlee,
+      strong: pending.spec.strong,
       state: pending.battle,
       onTurn: (b) => {
         pending.battle = b;

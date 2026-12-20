@@ -20,6 +20,8 @@ import { bar } from './common.ts';
 export interface BattleOptions {
   enemies: string[];
   canFlee?: boolean;
+  /** an early, clearly stronger enemy: warn at the start */
+  strong?: boolean;
   training?: boolean;
   /** called when the battle screen is done (after the result panel) */
   onDone: (result: 'win' | 'flee' | 'death', cause: string) => void;
@@ -38,7 +40,7 @@ const KIND_HINT: Record<string, [string, string]> = {
 const QUALITY_TEXT: Record<Quality, string> = { perfect: 'Perfekt!', good: 'Abgewehrt', miss: 'Getroffen' };
 
 function enemyAnim(anim: string | undefined): string {
-  return anim === 'cast' ? 'cast' : anim === 'shoot' ? 'shoot' : 'attack';
+  return anim === 'cast' ? 'cast' : anim === 'shoot' ? 'shoot' : anim === 'thrust' ? 'thrust' : 'attack';
 }
 
 function skillAnim(anim: string | undefined): string {
@@ -480,7 +482,11 @@ export function battleScreen(app: App, run: RunState, opts: BattleOptions): HTML
     if (!alive) return;
     b.phase = 'player';
     opts.onTurn?.(b);
-    say(b.round === 1 && !log.textContent ? `${defs.map((d) => d.name).join(', ')} stellt sich dir entgegen.` : log.textContent ?? '');
+    if (b.round === 1 && !log.textContent) {
+      const names = defs.map((d) => d.name).join(', ');
+      const many = defs.length > 1;
+      say(opts.strong ? `Vorsicht: ${names} ${many ? 'sind' : 'ist'} dir weit überlegen. Flucht ist keine Schande.` : `${names} ${many ? 'stellen' : 'stellt'} sich dir entgegen.`);
+    }
     updateBars();
     const flee = b.canFlee ? fleeChance(c, run, b) : 0;
     actions.replaceChildren(
@@ -567,7 +573,7 @@ export function battleScreen(app: App, run: RunState, opts: BattleOptions): HTML
 
   // ------------------------------------------------------------ boot
   void (async () => {
-    const [heroS, ...enemyS] = await Promise.all([heroSheet(c, run.hero), ...b.enemies.map((e) => enemySheet(e.id))]);
+    const [heroS, ...enemyS] = await Promise.all([heroSheet(c, run.hero), ...b.enemies.map((e) => enemySheet(c.enemies[e.id].sprite ?? e.id))]);
     if (!alive) return;
     view.setActors({ sheet: heroS, hp: b.hero.hp, maxHp: b.hero.maxHp }, b.enemies.map((e, i) => ({ sheet: enemyS[i], hp: e.hp, maxHp: e.maxHp })));
     b.enemies.forEach((e, i) => {

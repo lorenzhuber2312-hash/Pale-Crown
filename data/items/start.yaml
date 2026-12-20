@@ -207,3 +207,16 @@
   description: Ein Siegel des Hauses Wendelstein, fast echt. Öffnet Türen – solange niemand genau hinsieht.
   rarity: uncommon
   story: true
+
+# --- story A (Weidenmutter) ---
+- id: marwe_doll
+  name: Puppe „Marwe“
+  description: Aus Leinen und Torfmoos, dreihundert Jahre alt und kaum verrottet. Auf den Bauch ist mit rotem Garn ein Name gestickt.
+  rarity: rare
+  story: true
+
+- id: lullaby_copy
+  name: Abschrift des Wiegenlieds
+  description: Von Schwester Adelheid aus der Seuchenchronik abgeschrieben. Unter den Noten steht in kleiner Schrift, wie man den Bann wieder löst.
+  rarity: rare
+  story: true

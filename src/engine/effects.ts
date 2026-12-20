@@ -6,6 +6,10 @@ import { rollWeather } from './state.ts';
 import { itemCount } from './conditions.ts';
 
 export const SECRET_POINTS = 150;
+/** reaching an ending: +2000, a companion who lived to see it +300, then the run's score × 1.25 */
+export const ENDING_POINTS = 2000;
+export const COMPANION_POINTS = 300;
+export const ENDING_FACTOR = 1.25;
 
 export function addScore(run: RunState, amount: number, reason: string, log: Change[]): void {
   if (amount <= 0) return;
@@ -153,6 +157,9 @@ export function applyEffects(c: Content, run: RunState, rng: Rng, effects: Effec
       }
       log.push({ type: 'purify', count });
     } else if ('endRun' in e) {
+      addScore(run, ENDING_POINTS, 'ending', log);
+      if (h.companion && h.companion.hp > 0) addScore(run, COMPANION_POINTS, 'companion', log);
+      addScore(run, Math.round(run.score * (ENDING_FACTOR - 1)), 'ending', log);
       run.ended = { reason: 'victory', cause: e.endRun, ending: e.endRun };
     }
     // strandFail and hold are read by the session when the event finishes.

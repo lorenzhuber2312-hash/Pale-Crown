@@ -64,8 +64,24 @@ export interface Check {
 
 // ---------- Effects ----------
 
+/** Random enemies of the current region, drawn from the danger window of the current stage. */
+export interface EncounterSpec {
+  /** number of enemies [min, max], default [1, 1] */
+  count?: [number, number];
+  /** only enemies of these families (beast, human, undead, spirit, grey) */
+  family?: string[];
+  /** only these enemies (the danger window still applies if possible) */
+  pool?: string[];
+  /** shift of the danger window, e.g. -1 for a weak, +2 for a strong encounter */
+  danger?: number;
+}
+
 export interface CombatSpec {
-  enemies: string[];
+  /** fixed enemies; the engine fills this in for `encounter` */
+  enemies?: string[];
+  encounter?: EncounterSpec;
+  /** set by the engine: an early, clearly stronger enemy (shown with a warning) */
+  strong?: boolean;
   /** shown after a win, before the next event */
   win?: Outcome;
   flee?: Outcome;
@@ -261,6 +277,8 @@ export interface EnemyDef {
   attacks: EnemyAttack[];
   loot: LootEntry[];
   boss?: 'mini' | 'final';
+  /** beast, human, undead, spirit, grey – for encounter filters */
+  family?: string;
   sprite?: string;
 }
 
@@ -328,6 +346,8 @@ export interface GameConfig {
   statCap: number;
   weatherChangeEvery: [number, number];
   earlyDangerChance: number;
+  /** danger (tier) window of random encounters by completed stages: index 0 = before stage 1 */
+  dangerByStage: [number, number][];
 }
 
 export interface Content {
@@ -438,7 +458,8 @@ export interface StrandProgress {
 }
 
 export interface PendingCombat {
-  spec: CombatSpec;
+  /** resolved: `enemies` is always filled */
+  spec: CombatSpec & { enemies: string[] };
   sourceEvent: string;
   /** battle in progress, saved at the start of each player turn */
   battle?: import('./combat/battle.ts').BattleState;

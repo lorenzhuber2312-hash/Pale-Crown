@@ -1,0 +1,58 @@
+# Enemies of the Grenzmark: deserters, the Grey Company's soldiers and what the war burnt.
+- id: deserter
+  name: Deserteur
+  description: Er ist aus der Grauen Kompanie weggelaufen und hat den Spieß mitgenommen. Zurück kann er nicht, und nach vorn will er nicht.
+  tier: 4
+  rarity: common
+  family: human
+  regions: [grenzmark]
+  hp: 38
+  armor: 3
+  xp: 34
+  attacks:
+    - { id: thrust, name: Spießstoß, power: 10, defense: { kind: tap, timing: 640, perfect: counter }, anim: thrust }
+    - { id: sweep, name: Schwung, power: 11, defense: { kind: swipe, directions: [left, right], timing: 620, perfect: counter }, anim: thrust }
+  loot:
+    - { gold: [4, 14], chance: 80 }
+    - { item: kettle_hat, chance: 6 }
+    - { item: healing_potion, chance: 12 }
+
+- id: grey_soldier
+  name: Grauer Söldner
+  description: Er hat noch das Kettenhemd an, in dem er eingeschlafen ist. Kämpfen kann er immer noch, nur weiß er nicht mehr, wofür.
+  tier: 6
+  rarity: uncommon
+  family: grey
+  regions: [grenzmark]
+  hp: 64
+  armor: 5
+  xp: 70
+  weaknesses: [holy, fire]
+  attacks:
+    - { id: thrust, name: Stumpfer Stoß, power: 14, defense: { kind: tap, timing: 600, perfect: counter }, anim: thrust }
+    - { id: flurry, name: Wirbel, power: 5, defense: { kind: sequence, beats: 4, timing: 280, perfect: counter }, anim: thrust }
+    - { id: grasp, name: Grauer Griff, power: 12, defense: { kind: hold, timing: 1300, perfect: mana }, anim: cast, weight: 1 }
+  loot:
+    - { gold: [6, 18], chance: 70 }
+    - { item: chain_shirt, chance: 6 }
+
+- id: burnt_knight
+  name: Brandritter
+  description: Er hat mit der Grauen Kompanie die Dörfer angezündet, bis das Feuer auch ihn erwischte. Unter dem Helm ist nicht mehr viel Gesicht, aber er reitet weiter seine Runde.
+  tier: 8
+  rarity: rare
+  family: human
+  regions: [grenzmark]
+  hp: 105
+  armor: 9
+  xp: 130
+  weaknesses: [ice]
+  resistances: [fire]
+  attacks:
+    - { id: cleave, name: Brandhieb, power: 21, defense: { kind: swipe, directions: [left, right, up, down], timing: 560, perfect: counter }, anim: slash, element: fire }
+    - { id: combo, name: Klingenfolge, power: 6, defense: { kind: sequence, beats: 5, timing: 260, perfect: counter }, anim: slash }
+    - { id: bash, name: Helmstoß, power: 17, defense: { kind: tap, timing: 520, perfect: counter }, anim: lunge }
+  loot:
+    - { gold: [20, 45], chance: 90 }
+    - { item: plate_harness, chance: 10 }
+    - { item: crimson_mantle, chance: 8 }

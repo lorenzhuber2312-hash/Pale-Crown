@@ -2,12 +2,13 @@
 import { loadContent } from './lib/data.ts';
 import { readFileSync } from 'node:fs';
 import { validateContent, type Finding } from '../src/content/validate.ts';
+const manifest = JSON.parse(readFileSync('assets/sprites/manifest.json', 'utf8')) as { parts: object; enemies: object };
 
 const quiet = process.argv.includes('--quiet');
 const { content, issues } = loadContent();
 const findings: Finding[] = [
   ...issues.map((i) => ({ level: 'error' as const, file: i.file, where: '', message: i.message })),
-  ...(issues.length === 0 || content.config ? validateContent(content, Object.keys(JSON.parse(readFileSync('assets/sprites/manifest.json', 'utf8')).parts)) : []),
+  ...(issues.length === 0 || content.config ? validateContent(content, Object.keys(manifest.parts), Object.keys(manifest.enemies)) : []),
 ];
 
 const errors = findings.filter((f) => f.level === 'error');

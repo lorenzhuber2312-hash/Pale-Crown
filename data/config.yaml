@@ -10,3 +10,5 @@ maxLevel: 20
 statCap: 30
 weatherChangeEvery: [3, 6]     # events until the weather changes
 earlyDangerChance: 2           # percent chance for an early strong enemy
+# danger window [min, max] of random encounters, by completed main story stages (0 = before stage 1)
+dangerByStage: [[1, 2], [1, 2], [2, 3], [3, 5], [4, 6], [5, 7], [7, 9], [8, 10]]
